@@ -3,6 +3,22 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-11-29 (kechki run)
+
+**Raqamlar (jonli):** sitemap **2185** (3 so'rovda bir xil, o'zgarmagan) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 ·
+www/http → 301 · robots/sitemap/llms.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 ·
+TTFB `/uz` ≈ 0.65–1.1 s · CI/IndexNow yashil.
+
+**XATO davom etmoqda — deploy 4 kundan beri to'xtagan:** jonli sayt hali #50 holatida. #51–#55 main'da, lekin jonli emas
+(#52 va #55 maqolalari — 8 URL, 8/8 so'rovda 404; aralash versiya yo'q). Coolify'da qo'lda **Redeploy** (oxirgi main) kerak.
+
+**Qilingan:** `/llms-full.txt` — butun katalog (617 pozitsiya) bitta matn faylida AI yordamchilar uchun (ru): nomi ru/en/uz,
+URL, SKU, shakl, qadoq, haqiqiy doza, mavjudlik, qo'llanish + `product-facts` dan qisqa texnik tavsif (~200 pozitsiya).
+Sertifikat belgilari (shablon) va aroma kimyosi shakli (hammasi "suyuq" shablon) atayin chiqarilmaydi. `/llms.txt` dan havola.
+
+**Raqobat/AI:** 7 so'rovda gulfflavours.uz chiqmadi (prom.uz, goldenpages, yellowpages, glotr, top.uz, uzum, olx).
+Yangi nom: "LAZZATLI TAOM ZIRAVORLARI" ООО (goldenpages, ziravor/aromatizator).
+
 ## 2026-11-26 (kechki run)
 
 **Raqamlar (jonli):** sitemap **2185** (3 so'rovda bir xil) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 ·
