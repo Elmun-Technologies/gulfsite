@@ -52,6 +52,9 @@ export async function GET(): Promise<Response> {
   lines.push(`- [Narx so‘rash](${SITE_URL}/uz/quote)`);
   lines.push(`- [Kompaniya haqida](${SITE_URL}/uz/about)`);
   lines.push(`- [Aloqa](${SITE_URL}/uz/contact)`);
+  lines.push(
+    `- [To‘liq katalog — barcha ${allProducts().length} pozitsiya bitta faylda (ru)](${SITE_URL}/llms-full.txt)`,
+  );
   lines.push('');
 
   lines.push('## Kategoriyalar');

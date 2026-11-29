@@ -448,6 +448,9 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
   keyin (Coolify deploy) va har dushanba sitemap'ni yuboradi. Kalit faylini o'chirmang/o'zgartirmang.
 - **`/llms.txt`** endi: buyurtma qadamlari, FAQ (uz+ru, lug'atdagi `faq.*` — sayt bilan bir xil
   manba, to'qilgan da'vo yo'q), ruscha bo'lim va RU maqolalar, Telegram/Instagram.
+- **`/llms-full.txt`** (2026-11-29, `src/app/llms-full.txt/route.ts`) — butun katalog bitta faylda (ru, nomlar ru/en/uz):
+  SKU, shakl, qadoq, haqiqiy doza (`doseRange`), mavjudlik, qo'llanish, `productFacts`. Sertifikat `features` va aroma
+  kimyosining `form` i chiqarilmaydi (build-catalog shabloni) — haqiqiy ma'lumot kelguncha shunday qoldiring.
 
 ### 4.17 Coolify hodisasi: osilgan deploy → aralash versiyalar va 5xx (2026-11-22)
 
