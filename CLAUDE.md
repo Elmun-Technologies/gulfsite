@@ -459,9 +459,13 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
 - **Sabab:** 20-noyabrdagi deploylar (#19, #21) bekor qilinganda yangi konteynerlar ishlab
   qolgan, eski konteyner esa o'chirilmagan; server CPU'si 2 kun 400% (4/4 yadro) da qolgan.
   Reboot + toza **Redeploy** (oxirgi `main`) hal qildi; CPU ~50–100% ga tushdi.
-- **Auto-deploy YO'Q** (deploy key bilan ulangan, GitHub webhook sozlanmagan): `main`'ga
-  merge qilingach Coolify'da qo'lda **Redeploy** kerak. Webhook — Coolify → Webhooks → GitHub
-  secret + repo Settings → Webhooks (secret'ni egasi kiritadi).
+- **Auto-deploy BOR (2026-11-30 dan):** `main`'ga merge → Coolify GitHub webhook orqali o'zi deploy
+  qiladi (~12 daqiqa, Deployments'da "Webhook"). Qo'lda Redeploy faqat env o'zgarganda kerak.
+- **Coolify env (gulfsite-gff):** `TRUSTED_IP_HEADER=x-forwarded-for` qo'shildi (Traefik). Telegram token/chat ID
+  env'da EMAS — admin → Sozlamalar (§4.19). Google/Yandex tasdiq kodlari admin → Integratsiyalar'da.
+  Bing Webmaster ulangan (GSC importi, meta kod kerak emas — panelda qizil qolishi normal).
+- **Eski fly ilovasi** `gff-uzbekistan` (fly.io, alibazarmedia akkaunti): ommaviy sahifalar gulfflavours.uz'ga 308;
+  Telegram webhook endi gulfflavours.uz'da. Volume'da eski arizalar bo'lishi mumkin (ular Telegram guruhiga ham ketgan).
 - **Deploy'dan keyin tekshiruv** (bitta versiya ishlashi):
   ```bash
   for i in $(seq 10); do curl -s -o /dev/null -w '%{http_code} ' https://gulfflavours.uz/google0d999169f3dd0459.html; done  # hammasi 200
