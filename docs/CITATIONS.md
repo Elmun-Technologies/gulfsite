@@ -43,7 +43,7 @@ bir xil bo'lishi qidiruv tizimlari va AI uchun muhim. Faqat saytdagi haqiqiy ma'
 | 3 | **2GIS** (2gis.uz → "Добавить организацию") | Bepul kartochka | "Пищевое сырьё", "Парфюмерно-косметическое сырьё" |
 | 4 | **goldenpages.uz** | "Добавить компанию" → bepul kartochka, sayt havolasi | "Ароматизаторы пищевые", "Отдушки", "Эфирные масла" |
 | 5 | **prom.uz** | Sotuvchi akkaunti → kompaniya sahifasi → 20–30 ta asosiy pozitsiya ("Цена договорная", har biri saytdagi kartochkaga havola bilan) | "Ароматизаторы и ароматизирующие вещества", "Отдушки косметические", "Эфирные масла" |
-| 6 | **yellowpages.uz** | Kompaniya qo'shish | "Пищевые ароматизаторы" |
+| 6 | **yellowpages.uz** | ✅ 2026-11-30 holatiga kartochka bor ("Пищевые ароматизаторы / Ташкент", sayt havolasi bilan) — "Отдушки", "Эфирные масла" rubrikalariga ham qo'shish | "Пищевые ароматизаторы" |
 | 7 | **Bing Places** (bingplaces.com) | Google profilidan import | — (ChatGPT qidiruvi Bing indeksiga tayanadi) |
 | 8 | **top.uz** | Kompaniya kartochkasi | "Ароматизаторы, вкусовые добавки" |
 | 9 | **glotr.uz** (B2B marketplace) | Sotuvchi sifatida ro'yxatdan o'tish → "витрина" → 20–30 asosiy pozitsiya (vanilin, efir moylari, aromatizatorlar), har biri saytdagi kartochkaga havola bilan | "Ароматизаторы", "Эфирные масла", "Сырьё" (2026-11-22: "vanilin", "эфирные масла" so'rovlarida chiqyapti) |

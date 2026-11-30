@@ -3,6 +3,28 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-11-30 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **2197** (+12: #52, #55, #57 maqolalari endi jonli — deploy to'xtashi hal bo'lgan) ·
+64 URL (60 tasodifiy + 4 yangi maqola): 0 muammo · `/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 ·
+`/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 · TTFB `/uz` ≈ 0.54–1.2 s · CI/IndexNow yashil.
+
+**Hodisa:** ~10:40–11:35 (Toshkent) sayt monitoringdan ochilmadi ("connection reset", boshqa .uz saytlar ochilardi), keyin
+o'zi tiklandi. Sabab noma'lum (server yoki tarmoq) — egasiga xabar berildi; takrorlansa Coolify server yuklamasini tekshirish.
+
+**Qilingan:** aromatizator mahsulot sahifalari (354 × 3 til) — "01 · Qo'llanilishi" ichida guruh bo'yicha texnologik izoh
+(`lib/flavour-group-notes.ts`, 19 guruh: kislota bilan ochilish, sitrus moylarining oksidlanishi, gulli notada past doza,
+spirtli ta'm alkogolsiz mahsulotda, sepma orqali snack…). Umumiy texnologiya — GFF mahsuloti tarkibi/sertifikati da'vosi YO'Q.
+`/llms-full.txt` da ham har aromatizator guruhi ostida.
+
+**Raqobat/AI:** 7 so'rovda gulfflavours.uz SERP'da yo'q (prom.uz, goldenpages, yellowpages, glotr, top.uz, uzum, olx).
+**Yangi:** yellowpages.uz "Пищевые ароматизаторы / Ташкент" rubrikasida **GFF Uzbekistan** kartochkasi bor (9 kompaniya, sayt havolasi bilan).
+Balero (prom.uz): ~22 pozitsiya, hammasi "Нет в наличии", "Цена договорная", texnik ma'lumot yo'q; goldenpages "Отдушки для мыла" —
+1 kompaniya (FIRSOV AND TRADE PARTNERS), mahsulotsiz. Ustunlik: namuna qutisi, doza/shakl/qadoq, mavjudlik belgisi.
+
+**Ochiq (egasi):** aromatizator/atir shablon matnida tekshirilmagan da'volar ("термостабильный… UHT" hamma aromatizatorga,
+"каждая партия гарантирует…") — tasdiqlanmasa yumshatish kerak · prom.uz/goldenpages/2GIS/Yandex/GBP kartochkalari (`docs/CITATIONS.md`).
+
 ## 2026-11-29 (kechki run)
 
 **Raqamlar (jonli):** sitemap **2185** (3 so'rovda bir xil, o'zgarmagan) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 ·

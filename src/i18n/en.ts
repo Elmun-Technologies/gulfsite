@@ -1147,6 +1147,7 @@ export const en: Dict = {
   'product.gram': 'g',
   'product.dosageAdvice': 'Recommended dosage {dosage}. Our technologist will fine-tune it for your recipe.',
   'product.dosageAdviceRecipe': 'The right amount depends on your formulation and process — our technologist will calculate it for your recipe.',
+  'product.groupNote': 'Working with flavours: {group}',
   'product.docsNote': 'All documents are also included in the sample box as printed copies.',
   'product.boxCta': 'Collect several samples in one box — delivery is free.',
   'product.docSpec': 'Specification',
