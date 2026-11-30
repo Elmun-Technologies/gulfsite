@@ -10,6 +10,17 @@ function str(key: string, fallback = ''): string {
   return v && v.trim() ? v.trim() : fallback;
 }
 
+/**
+ * Admin paneldan saqlangan sozlama (server-only `lib/runtime-secrets.ts` o'zini
+ * `globalThis` ga ro'yxatdan o'tkazadi). Bu fayl klientga ham tushadi, shuning
+ * uchun `node:fs` bu yerda import QILINMAYDI; klientda har doim ''.
+ */
+function runtimeSecret(key: string): string {
+  const read = (globalThis as { __gffRuntimeSecrets?: () => Record<string, string> }).__gffRuntimeSecrets;
+  const v = read?.()[key];
+  return typeof v === 'string' ? v.trim() : '';
+}
+
 function num(key: string, fallback: number): number {
   const v = Number(process.env[key]);
   return Number.isFinite(v) && v > 0 ? v : fallback;
@@ -200,13 +211,24 @@ export const serverConfig = {
     },
   },
 
+  /**
+   * Admin → Sozlamalar'da kiritilgan qiymat (DATA_DIR/secure, `lib/runtime-secrets.ts`)
+   * env'dan USTUN turadi; admin'da bo'sh bo'lsa — env. Getter: saqlangandan keyin
+   * qayta ishga tushirishsiz kuchga kiradi.
+   */
   telegram: {
-    botToken: str('TELEGRAM_BOT_TOKEN'),
-    chatIds: str('TELEGRAM_CHAT_ID')
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean),
-    topicId: str('TELEGRAM_TOPIC_ID'),
+    get botToken(): string {
+      return runtimeSecret('telegramBotToken') || str('TELEGRAM_BOT_TOKEN');
+    },
+    get chatIds(): string[] {
+      return (runtimeSecret('telegramChatId') || str('TELEGRAM_CHAT_ID'))
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+    },
+    get topicId(): string {
+      return runtimeSecret('telegramTopicId') || str('TELEGRAM_TOPIC_ID');
+    },
     get isEnabled(): boolean {
       return Boolean(this.botToken && this.chatIds.length);
     },

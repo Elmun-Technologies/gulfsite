@@ -19,7 +19,7 @@ interface Status {
 const COPY = {
   uz: {
     title: 'Telegram do‘kon (Mini App)',
-    noToken: 'TELEGRAM_BOT_TOKEN sozlanmagan — fly secrets set TELEGRAM_BOT_TOKEN=…',
+    noToken: 'Bot tokeni kiritilmagan — yuqoridagi “Telegram arizalari” bo‘limida kiriting',
     bot: 'Bot',
     webhook: 'Webhook',
     notSet: 'sozlanmagan',
@@ -33,7 +33,7 @@ const COPY = {
   },
   ru: {
     title: 'Telegram-магазин (Mini App)',
-    noToken: 'TELEGRAM_BOT_TOKEN не задан — fly secrets set TELEGRAM_BOT_TOKEN=…',
+    noToken: 'Токен бота не задан — укажите его в блоке «Заявки в Telegram» выше',
     bot: 'Бот',
     webhook: 'Webhook',
     notSet: 'не настроен',
@@ -47,7 +47,7 @@ const COPY = {
   },
   en: {
     title: 'Telegram shop (Mini App)',
-    noToken: 'TELEGRAM_BOT_TOKEN is not set — fly secrets set TELEGRAM_BOT_TOKEN=…',
+    noToken: 'Bot token is not set — enter it in “Telegram lead alerts” above',
     bot: 'Bot',
     webhook: 'Webhook',
     notSet: 'not set',

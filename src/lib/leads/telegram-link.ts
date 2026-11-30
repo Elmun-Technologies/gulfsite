@@ -4,6 +4,7 @@
  * xodimlar guruhiga ham yuboriladi — hech bir xabar yo'qolmaydi.
  */
 
+import '../runtime-secrets';
 import { serverConfig, SITE_URL } from '../config';
 import { tgApi } from '../telegram';
 import { escapeHtml } from '../utils';

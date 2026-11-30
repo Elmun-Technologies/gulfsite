@@ -482,6 +482,19 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
 - **Tavsiya etilgan doimiy yechim:** Cloudflare proxy (statik va rasmlar yaqin PoP'dan).
   Yoqilsa `TRUSTED_IP_HEADER=cf-connecting-ip` qilinsin.
 
+### 4.19 Telegram tokeni admin paneldan (2026-11-30)
+
+- **Admin → Sozlamalar → "Telegram arizalari"**: bot tokeni va chat ID shu yerdan kiritiladi
+  (`components/admin/TelegramCredentialsCard.tsx`, `/api/admin/telegram/credentials`). Token avval
+  `getMe` bilan tekshiriladi; "Sinov xabari" har bir chatga test yuboradi. Token hech qachon qaytarilmaydi —
+  faqat manba (admin/env) va oxirgi 4 belgi.
+- **Saqlash**: `<DATA_DIR>/secure/settings.json` (0600, `lib/runtime-secrets.ts`) — `content/` dan alohida,
+  ommaviy API unga tegmaydi. Admin qiymati env'dan USTUN, qayta deploy kerak emas.
+- **QOIDA**: `config.ts` klientga ham tushadi → u `node:fs` import qilmaydi; `serverConfig.telegram`
+  getter'lari `globalThis.__gffRuntimeSecrets` orqali o'qiydi. `serverConfig.telegram` ni o'qiydigan yangi
+  server modul yozsangiz — `import '@/lib/runtime-secrets'` qo'shing (aks holda faqat env ko'rinadi).
+- Sayt Coolify'da (Vercel/fly UZILGAN) — §4.10/§4.12 dagi fly/Vercel izohlari tarixiy.
+
 ---
 
 ## 5. Dizayn tizimi (qisqa xulosa — to'liq ro'yxat `/styleguide` da)
