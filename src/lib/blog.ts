@@ -27,6 +27,8 @@ import { ARTICLES_2026_11_H } from './blog-articles-2026-11-h';
 import { ARTICLES_2026_11_I } from './blog-articles-2026-11-i';
 import { ARTICLES_2026_11_J } from './blog-articles-2026-11-j';
 import { ARTICLES_2026_11_K } from './blog-articles-2026-11-k';
+import { ARTICLES_2026_11_L } from './blog-articles-2026-11-l';
+import { ARTICLES_2026_11_M } from './blog-articles-2026-11-m';
 
 export const BLOG_LOCALES = ['uz', 'ru'] as const;
 export type BlogLocale = (typeof BLOG_LOCALES)[number];
@@ -413,6 +415,8 @@ const ARTICLES: BlogArticle[] = [
   ...ARTICLES_2026_11_I,
   ...ARTICLES_2026_11_J,
   ...ARTICLES_2026_11_K,
+  ...ARTICLES_2026_11_L,
+  ...ARTICLES_2026_11_M,
 ];
 
 export function blogArticles(locale: string): BlogArticle[] {
