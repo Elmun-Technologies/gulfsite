@@ -15,6 +15,7 @@
  */
 
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
+import './runtime-secrets';
 import { serverConfig, siteConfig } from './config';
 
 export interface TgUser {

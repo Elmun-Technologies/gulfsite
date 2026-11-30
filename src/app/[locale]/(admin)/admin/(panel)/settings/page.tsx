@@ -1,5 +1,5 @@
 /**
- * ADMIN — TIZIM HOLATI: saqlash (fly.io volume), bildirishnoma kanallari,
+ * ADMIN — TIZIM HOLATI: saqlash (Coolify Persistent Storage), bildirishnoma kanallari,
  * xavfsizlik va launch tekshiruvlari, analitika hajmi, eksportlar.
  * Maxfiy qiymatlar (token, parol) KO'RSATILMAYDI — faqat "sozlangan/yo'q".
  */
@@ -16,6 +16,8 @@ import { availableDays } from '@/lib/analytics-store';
 import { getStats } from '@/lib/leads/store';
 import { AdminCard, PageTitle } from '@/components/admin/AdminUi';
 import { TelegramBotCard } from '@/components/admin/TelegramBotCard';
+import { TelegramCredentialsCard } from '@/components/admin/TelegramCredentialsCard';
+import { secretSource } from '@/lib/runtime-secrets';
 import { botStatus, miniAppUrl } from '@/lib/telegram';
 import { effectiveIntegrations, getContent } from '@/lib/content';
 import { cn } from '@/lib/utils';
@@ -86,18 +88,27 @@ export default async function AdminSettingsPage({ params }: { params: Promise<{ 
 
         <AdminCard title={c.settings.channels}>
           <ul>
-            <Check ok={ch.telegram} label="Telegram bot (TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID)" />
+            <Check ok={ch.telegram} label="Telegram bot (token + chat ID)" />
             <Check ok={ch.email} label="E-mail (SMTP_* / RESEND_API_KEY + LEAD_EMAIL_TO)" />
             <Check ok={ch.webhook} label="Webhook / CRM (LEAD_WEBHOOK_URL)" />
           </ul>
         </AdminCard>
+
+        <TelegramCredentialsCard
+          locale={locale}
+          initial={{
+            token: secretSource('telegramBotToken', 'TELEGRAM_BOT_TOKEN'),
+            chatId: secretSource('telegramChatId', 'TELEGRAM_CHAT_ID'),
+            enabled: serverConfig.telegram.isEnabled,
+          }}
+        />
 
         <TelegramBotCard initial={bot} shopUrl={miniAppUrl(locale)} locale={locale} />
 
         <AdminCard title={c.settings.security}>
           <ul>
             <Check ok={serverConfig.admin.isConfigured} label="ADMIN_PASSWORD + ADMIN_SECRET" />
-            <Check ok={env('TRUSTED_IP_HEADER')} label="TRUSTED_IP_HEADER" hint="fly.io → fly-client-ip" />
+            <Check ok={env('TRUSTED_IP_HEADER')} label="TRUSTED_IP_HEADER" hint="Coolify (Traefik) → x-forwarded-for · Cloudflare → cf-connecting-ip" />
             <Check ok={serverConfig.antispam.turnstileEnabled} label="Cloudflare Turnstile" />
           </ul>
         </AdminCard>

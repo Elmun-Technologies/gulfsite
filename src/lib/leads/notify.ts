@@ -16,6 +16,7 @@ import { createHmac } from 'node:crypto';
 import type { LeadRecord } from '../types';
 import { LEAD_STATUSES, LEAD_TYPES, UZ_REGIONS, BUSINESS_TYPES, tr } from '../taxonomy';
 import { escapeHtml, sanitizeLog } from '../utils';
+import '../runtime-secrets';
 import { serverConfig, siteConfig, SITE_URL } from '../config';
 import { qualityOf, scoreLead } from './schema';
 
