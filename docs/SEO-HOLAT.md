@@ -5,10 +5,12 @@ Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl
 
 ## 2026-11-30 (ertalabki run)
 
-**OGOHLANTIRISH — sayt monitoringdan ochilmadi:** 10:3x (Toshkent) da `/` → `/uz` 307, robots/sitemap/llms.txt/llms-full.txt 200
-(ya'ni #56 jonli — 4 kunlik deploy to'xtashi hal bo'lgan), keyin ~40+ daqiqa barcha so'rovlar "connection reset"
-(boshqa .uz saytlar ochiladi). 60 URL tekshiruvi, TTFB, 404 tekshiruvlari bajarilmadi. Egasiga xabar berildi.
-CI/IndexNow (11-30 00:58 UTC) yashil.
+**Raqamlar (jonli):** sitemap **2197** (+12: #52, #55, #57 maqolalari endi jonli — deploy to'xtashi hal bo'lgan) ·
+64 URL (60 tasodifiy + 4 yangi maqola): 0 muammo · `/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 ·
+`/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 · TTFB `/uz` ≈ 0.54–1.2 s · CI/IndexNow yashil.
+
+**Hodisa:** ~10:40–11:35 (Toshkent) sayt monitoringdan ochilmadi ("connection reset", boshqa .uz saytlar ochilardi), keyin
+o'zi tiklandi. Sabab noma'lum (server yoki tarmoq) — egasiga xabar berildi; takrorlansa Coolify server yuklamasini tekshirish.
 
 **Qilingan:** aromatizator mahsulot sahifalari (354 × 3 til) — "01 · Qo'llanilishi" ichida guruh bo'yicha texnologik izoh
 (`lib/flavour-group-notes.ts`, 19 guruh: kislota bilan ochilish, sitrus moylarining oksidlanishi, gulli notada past doza,
