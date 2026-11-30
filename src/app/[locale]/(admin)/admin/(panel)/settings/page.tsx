@@ -103,7 +103,7 @@ export default async function AdminSettingsPage({ params }: { params: Promise<{ 
           }}
         />
 
-        <TelegramBotCard initial={bot} shopUrl={miniAppUrl(locale)} locale={locale} />
+        <TelegramBotCard key={`${bot.enabled}-${bot.webhookUrl ?? ''}`} initial={bot} shopUrl={miniAppUrl(locale)} locale={locale} />
 
         <AdminCard title={c.settings.security}>
           <ul>
