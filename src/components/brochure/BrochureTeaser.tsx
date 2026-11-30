@@ -33,11 +33,11 @@ export function BrochureTeaser({ locale, t }: { locale: AppLocale; t: Translator
         >
           {spread ? (
             <span className="absolute right-0 top-[6%] block h-[82%] w-[88%] overflow-hidden rounded-media border border-line bg-white transition-transform duration-500 group-hover:translate-x-2">
-              <Image src={spread.src} alt="" fill sizes="(max-width: 768px) 90vw, 460px" className="object-cover" unoptimized />
+              <Image src={spread.src} alt="" fill sizes="(max-width: 768px) 90vw, 460px" className="object-cover" />
             </span>
           ) : null}
           <span className="absolute bottom-0 left-0 block h-full w-[48%] overflow-hidden rounded-media border border-navy/20 transition-transform duration-500 group-hover:-translate-y-1 group-hover:-rotate-2">
-            <Image src={cover.src} alt={t('brochure.title')} fill sizes="(max-width: 768px) 45vw, 250px" className="object-cover" unoptimized />
+            <Image src={cover.src} alt={t('brochure.title')} fill sizes="(max-width: 768px) 45vw, 250px" className="object-cover" />
           </span>
         </Link>
 

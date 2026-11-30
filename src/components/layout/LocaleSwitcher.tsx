@@ -75,6 +75,7 @@ export function LocaleSwitcher({
           <Link
             key={l}
             href={href}
+            prefetch={false}
             lang={meta.htmlLang}
             hrefLang={meta.lang}
             aria-current={active ? 'true' : undefined}

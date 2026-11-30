@@ -470,6 +470,18 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
 - **Search Console:** asosiy property endi `https://gulfflavours.uz/` (HTML fayl bilan tasdiqlangan,
   sitemap yuborilgan). `www` property — tarixiy ma'lumot uchun (www → non-www 301).
 
+### 4.18 "Sayt sekin" shikoyati: O'zbekiston → Hetzner Helsinki yo'li (2026-11-30)
+
+- **O'lchov:** server sog'lom (HTML TTFB ~0,15 s, ISR `HIT`, gzip, HTTP/2, bitta versiya).
+  Lekin Toshkentdagi foydalanuvchi tarmog'idan serverga (2.29.137.243, Hetzner HEL1)
+  tezlik **~33 KB/s**, xuddi shu tarmoqdan Cloudflare **~480 KB/s**. check-host: KZ/DE/TR/SPb OK,
+  Moskva timeout. Ya'ni tor joy — xalqaro yo'nalish, kod emas. Bitta IP'da govita/spsplast/launch-cv ham bor.
+- **Natija:** sahifa og'irligi to'g'ridan-to'g'ri yuklanish vaqtiga teng. `next/image` da
+  `unoptimized` ishlatmang (tizerdagi 2200 px webp 260 KB edi); til almashtirgich `prefetch={false}`
+  (har sahifada /ru va /en payload'i ~50 KB yuklanardi).
+- **Tavsiya etilgan doimiy yechim:** Cloudflare proxy (statik va rasmlar yaqin PoP'dan).
+  Yoqilsa `TRUSTED_IP_HEADER=cf-connecting-ip` qilinsin.
+
 ---
 
 ## 5. Dizayn tizimi (qisqa xulosa — to'liq ro'yxat `/styleguide` da)
