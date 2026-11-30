@@ -3,6 +3,26 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-11-30 (ertalabki run)
+
+**OGOHLANTIRISH — sayt monitoringdan ochilmadi:** 10:3x (Toshkent) da `/` → `/uz` 307, robots/sitemap/llms.txt/llms-full.txt 200
+(ya'ni #56 jonli — 4 kunlik deploy to'xtashi hal bo'lgan), keyin ~40+ daqiqa barcha so'rovlar "connection reset"
+(boshqa .uz saytlar ochiladi). 60 URL tekshiruvi, TTFB, 404 tekshiruvlari bajarilmadi. Egasiga xabar berildi.
+CI/IndexNow (11-30 00:58 UTC) yashil.
+
+**Qilingan:** aromatizator mahsulot sahifalari (354 × 3 til) — "01 · Qo'llanilishi" ichida guruh bo'yicha texnologik izoh
+(`lib/flavour-group-notes.ts`, 19 guruh: kislota bilan ochilish, sitrus moylarining oksidlanishi, gulli notada past doza,
+spirtli ta'm alkogolsiz mahsulotda, sepma orqali snack…). Umumiy texnologiya — GFF mahsuloti tarkibi/sertifikati da'vosi YO'Q.
+`/llms-full.txt` da ham har aromatizator guruhi ostida.
+
+**Raqobat/AI:** 7 so'rovda gulfflavours.uz SERP'da yo'q (prom.uz, goldenpages, yellowpages, glotr, top.uz, uzum, olx).
+**Yangi:** yellowpages.uz "Пищевые ароматизаторы / Ташкент" rubrikasida **GFF Uzbekistan** kartochkasi bor (9 kompaniya, sayt havolasi bilan).
+Balero (prom.uz): ~22 pozitsiya, hammasi "Нет в наличии", "Цена договорная", texnik ma'lumot yo'q; goldenpages "Отдушки для мыла" —
+1 kompaniya (FIRSOV AND TRADE PARTNERS), mahsulotsiz. Ustunlik: namuna qutisi, doza/shakl/qadoq, mavjudlik belgisi.
+
+**Ochiq (egasi):** aromatizator/atir shablon matnida tekshirilmagan da'volar ("термостабильный… UHT" hamma aromatizatorga,
+"каждая партия гарантирует…") — tasdiqlanmasa yumshatish kerak · prom.uz/goldenpages/2GIS/Yandex/GBP kartochkalari (`docs/CITATIONS.md`).
+
 ## 2026-11-29 (kechki run)
 
 **Raqamlar (jonli):** sitemap **2185** (3 so'rovda bir xil, o'zgarmagan) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 ·

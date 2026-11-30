@@ -51,6 +51,7 @@ import { ProductStickyBar } from '@/components/product/ProductStickyBar';
 import { ensureCatalog } from '@/lib/catalog-live';
 import { productFacts } from '@/lib/product-facts';
 import { doseRange } from '@/lib/dosage';
+import { flavourGroupNote } from '@/lib/flavour-group-notes';
 
 const MAX_RELATED = 4;
 
@@ -164,6 +165,7 @@ export default async function ProductPage({ params }: Props) {
     .filter((a) => a.label !== a.id);
 
   const related = relatedProducts(product, MAX_RELATED, L);
+  const groupNote = flavourGroupNote(product.category, product.group, L);
   const benefits = benefitsFor(product.category, L);
   const storage = storageText(product.category, L);
   const gallery = buildGallery(product.category, product.applications, name, t, product.image);
@@ -302,6 +304,14 @@ export default async function ProductPage({ params }: Props) {
               </Reveal>
             ))}
           </div>
+        ) : null}
+
+        {/* aromatizator guruhi bo'yicha texnologik izoh — 354 ta shablon sahifani farqlaydi */}
+        {groupNote ? (
+          <Reveal y={16} className="mt-3 flex flex-col gap-3 rounded-card border border-line p-[clamp(20px,2.4vw,32px)]">
+            <h3 className="m-0 text-h5">{t('product.groupNote', { group: groupName(product.group, L) })}</h3>
+            <p className="m-0 max-w-[900px] text-body-l text-body">{groupNote}</p>
+          </Reveal>
         ) : null}
 
         {/* dozirovka tavsiyasi — navy kapsula */}
