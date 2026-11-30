@@ -3,6 +3,21 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-11-30 (kechki run)
+
+**Raqamlar (jonli):** sitemap **2207** (+10: #61 maqolalari) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 ·
+www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · CI/IndexNow yashil.
+
+**Hodisa (2-marta bugun):** ~22:38–22:46 (Toshkent) sayt ochilmadi — ping va TCP:443 javob berdi, lekin HTTP(S) 25 s timeout
+(check-host: PL/BG/TR/UA/IR — hammasi timeout). Shu serverdagi govita.uz, spsplast.uz, launch-cv.uz ham ochilmadi → server
+darajasi (Traefik/CPU), kod emas. ~22:47 o'zi tiklandi, keyin ham qisqa uzilishlar. Takrorlanmoqda — server yuklamasini tekshirish kerak.
+
+**Qilingan:** mahsulot tavsifi shablonlaridan (`lib/catalog-copy.ts`, meta description'ga ham tushadi) tasdiqlanmagan
+kafolatlar olib tashlandi: aromatizatorda "UHT/ekstruziyadan keyin saqlanadi", atirda "har bir partiya bir xil profilni
+kafolatlaydi", efir moyida "har bir partiya GC/MS", qo'shimchalarda "ISO 22000, EAC ga javob beradi"/"sertifikatlangan".
+O'rniga — katalog belgisi + "bepul namunada sinab ko'ring" / "hujjatlar so'rovda". Dizayndagi kompaniya faktlari
+(Halal, ISO 22000, HACCP, 4000+ xomashyo) tegilmadi.
+
 ## 2026-11-30 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **2197** (+12: #52, #55, #57 maqolalari endi jonli — deploy to'xtashi hal bo'lgan) ·

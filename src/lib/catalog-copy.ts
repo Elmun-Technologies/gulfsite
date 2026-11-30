@@ -47,50 +47,50 @@ const TEMPLATES: Record<CategoryId, CopyTemplate> = {
   flavours: {
     uz: [
       '{name} — Gulf Flavours & Fragrances (GFF) laboratoriyasida ishlab chiqilgan yuqori konsentratsiyali oziq-ovqat aromatizatori. {apps} ishlab chiqarishida barqaror va aniq ta‘m profilini beradi. Yuqori konsentratsiya kichik dozada ham kuchli ta‘m beradi — bu tayyor mahsulot tannarxini sezilarli pasaytiradi.',
-      '{name} — issiqlikka chidamli formulaga ega aromatizator. Pasterizatsiya, pishirish, ekstruziya va UHT jarayonlaridan keyin ham ta‘m va hid saqlanib qoladi. Asosiy yo‘nalishlari: {apps}. GFF texnologlari sizning retsepturangiz uchun dozani bepul hisoblab beradi.',
+      '{name} — katalogda «Issiqqa chidamli» deb belgilangan aromatizator. Asosiy yo‘nalishlari: {apps}. Pishirish, pasterizatsiya yoki sterilizatsiyadan keyingi natija retseptura va rejimga bog‘liq — bepul namunani o‘z jarayoningizda sinab ko‘ring, GFF texnologlari dozani hisoblashda yordam beradi.',
       '{name} — Dubaydagi Jebel Ali erkin iqtisodiy zonasidagi zavodda ishlab chiqariladigan professional aromatizator. {apps} uchun mo‘ljallangan. Mahsulotning o‘z ta‘mini niqoblamaydi, aksincha to‘ldiradi va yorqinlashtiradi; xom-ashyodagi keraksiz ta‘mni yopishga yordam beradi.',
     ],
     ru: [
       '{name} — высококонцентрированный пищевой ароматизатор, разработанный в лаборатории Gulf Flavours & Fragrances (GFF). Обеспечивает стабильный и точный вкусовой профиль в производстве: {apps}. Высокая концентрация даёт сильный вкус при малой дозировке и заметно снижает себестоимость готового продукта.',
-      '{name} — термостабильный ароматизатор. Вкус и аромат сохраняются после пастеризации, выпечки, экструзии и UHT-обработки. Основные направления: {apps}. Технологи GFF бесплатно рассчитают дозировку под вашу рецептуру.',
+      '{name} — ароматизатор с отметкой «Термостабильный» в каталоге. Основные направления: {apps}. Результат после выпечки, пастеризации или стерилизации зависит от рецептуры и режима — проверьте бесплатный образец в своём процессе, технологи GFF помогут рассчитать дозировку.',
       '{name} — профессиональный ароматизатор производства завода в свободной экономической зоне Джебель-Али (Дубай). Предназначен для: {apps}. Не маскирует собственный вкус продукта, а дополняет и усиливает его, помогая скрыть посторонние привкусы сырья.',
     ],
     en: [
       '{name} is a high-concentration food flavour developed in the Gulf Flavours & Fragrances (GFF) laboratory. It delivers a stable, precise taste profile for {apps}. The high concentration gives a strong flavour at a low dose, meaningfully reducing your cost-in-use.',
-      '{name} is a heat-stable flavour. Taste and aroma survive pasteurisation, baking, extrusion and UHT processing. Primary applications: {apps}. GFF technologists will calculate the dosage for your recipe free of charge.',
+      '{name} is a flavour marked “Heat stable” in the catalogue. Primary applications: {apps}. Performance after baking, pasteurisation or sterilisation depends on the recipe and process — test a free sample in your own process; GFF technologists will help with the dosage.',
       '{name} is a professional flavour manufactured at the Jebel Ali Free Zone plant in Dubai, designed for {apps}. It complements rather than masks the product’s own taste and helps cover raw-material off-notes.',
     ],
   },
   fragrances: {
     uz: [
-      '{name} — GFF parfumerlari tomonidan yaratilgan atir kompozitsiyasi. {apps} mahsulotlari uchun mo‘ljallangan. Hid barqaror, tayyor mahsulot matritsasida o‘zgarmaydi va uzoq saqlanadi.',
+      '{name} — GFF parfumerlari tomonidan yaratilgan atir kompozitsiyasi. {apps} mahsulotlari uchun mo‘ljallangan. Tayyor mahsulot matritsasidagi barqarorlikni bepul namunada tekshirib ko‘ring.',
       '{name} — premium klassdagi atir kompozitsiyasi. {apps} uchun ishlab chiqilgan; yuqori diffuziya, uzoq muddatli barqarorlik va aniq «ochilish piramidasi» bilan ajralib turadi.',
-      '{name} — avtomatlashtirilgan sinov tizimida tekshirilgan atir kompozitsiyasi. {apps} uchun. Har bir partiya bir xil hid profilini kafolatlaydi, bu yirik seriyali ishlab chiqarishda muhim.',
+      '{name} — {apps} uchun atir kompozitsiyasi. Hid sovun, shampun yoki yuvish vositasi asosida turlicha ochilishi mumkin — seriyaga chiqishdan oldin bepul namunani o‘z asosingizda sinab ko‘ring.',
     ],
     ru: [
-      '{name} — парфюмерная композиция, созданная парфюмерами GFF. Предназначена для продукции: {apps}. Аромат стойкий, не меняется в матрице готового продукта и хорошо хранится.',
+      '{name} — парфюмерная композиция, созданная парфюмерами GFF. Предназначена для продукции: {apps}. Стабильность в матрице готового продукта проверьте на бесплатном образце.',
       '{name} — парфюмерная композиция премиум-класса для {apps}. Отличается высокой диффузией, длительной стойкостью и чёткой пирамидой раскрытия.',
-      '{name} — парфюмерная композиция, проверенная на автоматизированной испытательной системе, для {apps}. Каждая партия гарантирует идентичный профиль аромата, что критично для серийного производства.',
+      '{name} — парфюмерная композиция для {apps}. В основе мыла, шампуня или моющего средства аромат может раскрываться по-разному — перед запуском серии проверьте бесплатный образец в своей основе.',
     ],
     en: [
-      '{name} is a fragrance composition created by GFF perfumers for {apps} products. The scent is tenacious, stable in the finished matrix and stores well.',
+      '{name} is a fragrance composition created by GFF perfumers for {apps} products. Check stability in your finished matrix with a free sample.',
       '{name} is a premium-grade fragrance composition for {apps}, with high diffusion, long-lasting performance and a clear olfactory pyramid.',
-      '{name} is a fragrance composition validated on an automated testing system for {apps}. Every batch guarantees an identical scent profile — critical for serial production.',
+      '{name} is a fragrance composition for {apps}. A scent can open differently in a soap, shampoo or detergent base — test a free sample in your own base before scaling up.',
     ],
   },
   'essential-oils': {
     uz: [
-      '{name} — 100% tabiiy efir moyi, bug‘ distillash yoki sovuq presslash usulida olingan. {apps} sohalarida qo‘llanadi. Har bir partiya GC/MS tahlili bilan tasdiqlanadi va pasport bilan birga yetkaziladi.',
+      '{name} — 100% tabiiy efir moyi, bug‘ distillash yoki sovuq presslash usulida olingan. {apps} sohalarida qo‘llanadi. Spetsifikatsiya va tahlil hujjatlarini so‘rovda yuboramiz.',
       '{name} — tabiiy efir moyi. Aromaterapiya, oziq-ovqat va kosmetika ({apps}) uchun yaroqli. Soflik darajasi va tarkib barqarorligi laboratoriya nazoratida.',
       '{name} — GFF tomonidan yetkazib beriladigan tabiiy efir moyi. {apps} uchun. Kelib chiqish davlati, hosil mavsumi va ekstraktsiya usuli haqidagi ma‘lumot so‘rovda taqdim etiladi.',
     ],
     ru: [
-      '{name} — 100% натуральное эфирное масло, полученное паровой дистилляцией или холодным отжимом. Применяется в: {apps}. Каждая партия подтверждается GC/MS-анализом и поставляется с паспортом.',
+      '{name} — 100% натуральное эфирное масло, полученное паровой дистилляцией или холодным отжимом. Применяется в: {apps}. Спецификацию и документы анализа высылаем по запросу.',
       '{name} — натуральное эфирное масло для ароматерапии, пищевой промышленности и косметики ({apps}). Степень чистоты и стабильность состава под лабораторным контролем.',
       '{name} — натуральное эфирное масло от GFF для {apps}. Информация о стране происхождения, сезоне сбора и методе экстракции предоставляется по запросу.',
     ],
     en: [
-      '{name} is a 100% natural essential oil obtained by steam distillation or cold pressing, used in {apps}. Every batch is confirmed by GC/MS analysis and supplied with a certificate.',
+      '{name} is a 100% natural essential oil obtained by steam distillation or cold pressing, used in {apps}. Specification and analysis documents are available on request.',
       '{name} is a natural essential oil suitable for aromatherapy, food and cosmetics ({apps}). Purity and compositional stability are under laboratory control.',
       '{name} is a natural essential oil supplied by GFF for {apps}. Country of origin, harvest season and extraction method are available on request.',
     ],
@@ -99,33 +99,33 @@ const TEMPLATES: Record<CategoryId, CopyTemplate> = {
     uz: [
       '{name} — parfumeriya va ta‘m kompozitsiyalari uchun yakka aroma kimyoviy moddasi. R&D laboratoriyalari ({apps}) uchun tavsiya etiladi. Yuqori soflik darajasi va barqaror sifat.',
       '{name} — aroma kimyosi monomolekulasi. O‘z retsepturangizni yaratish yoki mavjud kompozitsiyani kuchaytirish uchun. {apps} yo‘nalishlarida qo‘llanadi.',
-      '{name} — GFF ta‘minotidagi aroma kimyoviy moddasi. {apps} uchun. Har bir partiya soflik sertifikati va MSDS bilan birga yetkaziladi.',
+      '{name} — GFF ta‘minotidagi aroma kimyoviy moddasi. {apps} uchun. Soflik sertifikati (CoA) va MSDS so‘rovda yuboriladi.',
     ],
     ru: [
       '{name} — отдельное ароматическое вещество для парфюмерных и вкусовых композиций. Рекомендуется для R&D-лабораторий ({apps}). Высокая степень чистоты и стабильное качество.',
       '{name} — мономолекула аромахимии для создания собственных рецептур или усиления существующих композиций. Применяется в {apps}.',
-      '{name} — аромахимикат от GFF для {apps}. Каждая партия поставляется с сертификатом чистоты и MSDS.',
+      '{name} — аромахимикат от GFF для {apps}. Сертификат анализа (CoA) и MSDS — по запросу.',
     ],
     en: [
       '{name} is a single aroma chemical for perfumery and flavour compositions, recommended for R&D laboratories ({apps}). High purity and consistent quality.',
       '{name} is an aroma-chemistry monomolecule for building your own formulations or boosting existing compositions, used in {apps}.',
-      '{name} is an aroma chemical supplied by GFF for {apps}. Every batch comes with a certificate of purity and an MSDS.',
+      '{name} is an aroma chemical supplied by GFF for {apps}. Certificate of analysis (CoA) and MSDS on request.',
     ],
   },
   'food-ingredients': {
     uz: [
-      '{name} — oziq-ovqat sanoati uchun funksional ingredient. {apps} ishlab chiqarishida qo‘llanadi. Xalqaro va mahalliy me‘yoriy talablarga (ISO 22000, EAC) javob beradi.',
-      '{name} — sertifikatlangan oziq-ovqat qo‘shimchasi. {apps} uchun barqaror sifat va partiyalararo bir xillik kafolatlanadi. Texnik hujjatlar va spetsifikatsiya so‘rovda yuboriladi.',
+      '{name} — oziq-ovqat sanoati uchun funksional ingredient. {apps} ishlab chiqarishida qo‘llanadi. Spetsifikatsiya, SDS va mavjud sertifikat nusxalari so‘rovda yuboriladi.',
+      '{name} — {apps} uchun oziq-ovqat qo‘shimchasi. Texnik hujjatlar va spetsifikatsiya so‘rovda yuboriladi; mosligini bepul namunada tekshirib ko‘ring.',
       '{name} — GFF distribyutorlik zaxirasidan yetkazib beriladigan ingredient. {apps} uchun. Dozani hisoblash va retsepturani optimallashtirish bo‘yicha texnik yordam bepul.',
     ],
     ru: [
-      '{name} — функциональный ингредиент для пищевой промышленности. Применяется в производстве: {apps}. Соответствует международным и местным нормам (ISO 22000, EAC).',
-      '{name} — сертифицированная пищевая добавка для {apps}. Гарантировано стабильное качество и однородность от партии к партии. Техническая документация и спецификация высылаются по запросу.',
+      '{name} — функциональный ингредиент для пищевой промышленности. Применяется в производстве: {apps}. Спецификация, SDS и копии имеющихся сертификатов — по запросу.',
+      '{name} — пищевая добавка для {apps}. Техническая документация и спецификация высылаются по запросу; проверьте пригодность на бесплатном образце.',
       '{name} — ингредиент со складского запаса дистрибьютора GFF для {apps}. Бесплатная техническая поддержка по расчёту дозировки и оптимизации рецептуры.',
     ],
     en: [
-      '{name} is a functional ingredient for the food industry, used in {apps}. Compliant with international and local regulations (ISO 22000, EAC).',
-      '{name} is a certified food additive for {apps} with guaranteed batch-to-batch consistency. Technical documentation and specifications are available on request.',
+      '{name} is a functional ingredient for the food industry, used in {apps}. Specification, SDS and copies of available certificates on request.',
+      '{name} is a food additive for {apps}. Technical documentation and specifications are available on request; check suitability with a free sample.',
       '{name} is an ingredient held in the GFF distributor stock for {apps}. Free technical support on dosage calculation and recipe optimisation.',
     ],
   },
@@ -194,9 +194,9 @@ const BLURBS: Record<CategoryId, { uz: string; ru: string; en: string }> = {
     en: 'Tenacious fragrance composition for {apps}.',
   },
   'essential-oils': {
-    uz: '100% tabiiy efir moyi — GC/MS tasdiqli.',
-    ru: '100% натуральное эфирное масло — подтверждено GC/MS.',
-    en: '100% natural essential oil — GC/MS verified.',
+    uz: 'Tabiiy efir moyi — {apps} uchun.',
+    ru: 'Натуральное эфирное масло для {apps}.',
+    en: 'Natural essential oil for {apps}.',
   },
   'aroma-chemicals': {
     uz: 'R&D uchun sof aroma monomolekulasi.',
@@ -204,9 +204,9 @@ const BLURBS: Record<CategoryId, { uz: string; ru: string; en: string }> = {
     en: 'Pure aroma monomolecule for R&D.',
   },
   'food-ingredients': {
-    uz: 'Sertifikatlangan funksional ingredient — {apps}.',
-    ru: 'Сертифицированный функциональный ингредиент — {apps}.',
-    en: 'Certified functional ingredient — {apps}.',
+    uz: 'Funksional ingredient — {apps} uchun.',
+    ru: 'Функциональный ингредиент для {apps}.',
+    en: 'Functional ingredient for {apps}.',
   },
   commodities: {
     uz: 'Katta hajmdagi baza xom-ashyosi, omborda.',
@@ -268,21 +268,21 @@ export const BENEFITS: Record<CategoryId, { uz: string[]; ru: string[]; en: stri
   flavours: {
     uz: [
       'Yuqori konsentratsiya — kichik doza, past tannarx',
-      'Issiqlikka chidamli: pishirish va pasterizatsiyaga bardosh beradi',
+      '«Issiqqa chidamli» belgisi — natijani o‘z rejimingizda namunada tekshiring',
       '4000+ xom-ashyo bazasi — individual retseptura yaratish imkoni',
       'Xalqaro standartlarga muvofiqlik: ISO 22000, HACCP, Halol',
       'Bepul namuna va texnologik qo‘llab-quvvatlash',
     ],
     ru: [
       'Высокая концентрация — малая дозировка, низкая себестоимость',
-      'Термостабильность: выдерживает выпечку и пастеризацию',
+      'Отметка «Термостабильный» — проверьте образец на своём режиме',
       'База из 4000+ видов сырья — возможность индивидуальной рецептуры',
       'Соответствие международным стандартам: ISO 22000, HACCP, Халяль',
       'Бесплатные образцы и технологическая поддержка',
     ],
     en: [
       'High concentration — low dosage, low cost-in-use',
-      'Heat stable: survives baking and pasteurisation',
+      'Marked “Heat stable” — verify a sample on your own process',
       'Base of 4,000+ raw materials — bespoke formulations possible',
       'Compliant with international standards: ISO 22000, HACCP, Halal',
       'Free samples and technical support',
@@ -314,21 +314,21 @@ export const BENEFITS: Record<CategoryId, { uz: string[]; ru: string[]; en: stri
   'essential-oils': {
     uz: [
       '100% tabiiy, sintetik aralashmasiz',
-      'Har bir partiya GC/MS tahlili bilan tasdiqlanadi',
+      'Spetsifikatsiya va tahlil hujjatlari so‘rovda',
       'Bug‘ distillash va sovuq presslash usullari',
       'Kosmetika, oziq-ovqat va aromaterapiya uchun yaroqli',
       'Kelib chiqish hujjatlari so‘rovda taqdim etiladi',
     ],
     ru: [
       '100% натуральные, без синтетических примесей',
-      'Каждая партия подтверждается GC/MS-анализом',
+      'Спецификация и документы анализа по запросу',
       'Паровая дистилляция и холодный отжим',
       'Подходят для косметики, пищевой промышленности и ароматерапии',
       'Документы о происхождении предоставляются по запросу',
     ],
     en: [
       '100% natural, free of synthetic adulterants',
-      'Every batch confirmed by GC/MS analysis',
+      'Specification and analysis documents on request',
       'Steam distillation and cold pressing',
       'Suitable for cosmetics, food and aromatherapy',
       'Origin documentation available on request',
@@ -337,21 +337,21 @@ export const BENEFITS: Record<CategoryId, { uz: string[]; ru: string[]; en: stri
   'aroma-chemicals': {
     uz: [
       'Yuqori soflik darajasi',
-      'Har bir partiya uchun CoA va MSDS',
+      'CoA va MSDS so‘rovda',
       'R&D va kichik seriyali ishlab chiqarish uchun qulay qadoq',
       'Keng assortiment — monomolekuladan kompozitsiyagacha',
       'Texnik maslahat va formulatsiya yordami',
     ],
     ru: [
       'Высокая степень чистоты',
-      'CoA и MSDS на каждую партию',
+      'CoA и MSDS по запросу',
       'Удобная фасовка для R&D и малосерийного производства',
       'Широкий ассортимент — от мономолекулы до композиции',
       'Техническая консультация и помощь в формулировании',
     ],
     en: [
       'High purity grade',
-      'CoA and MSDS for every batch',
+      'CoA and MSDS on request',
       'Convenient pack sizes for R&D and small-batch production',
       'Broad range — from single molecules to compositions',
       'Technical consultation and formulation support',
@@ -363,21 +363,21 @@ export const BENEFITS: Record<CategoryId, { uz: string[]; ru: string[]; en: stri
       'Ombor zaxirasi — tez yetkazib berish',
       'Partiyalararo barqaror sifat',
       'Dozani hisoblash bo‘yicha texnik yordam',
-      'Halol va EAC talablariga muvofiqlik',
+      'Mavjud sertifikat nusxalari so‘rovda',
     ],
     ru: [
       'Полный пакет документов: декларация, CoA, спецификация',
       'Складской запас — быстрая отгрузка',
       'Стабильное качество от партии к партии',
       'Техническая помощь в расчёте дозировки',
-      'Соответствие требованиям Халяль и EAC',
+      'Копии имеющихся сертификатов по запросу',
     ],
     en: [
       'Full documentation set: declaration, CoA, specification',
       'Warehouse stock — fast dispatch',
       'Consistent batch-to-batch quality',
       'Technical assistance with dosage calculation',
-      'Halal and EAC compliant',
+      'Copies of available certificates on request',
     ],
   },
   commodities: {
