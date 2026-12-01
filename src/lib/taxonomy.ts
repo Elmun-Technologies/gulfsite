@@ -27,7 +27,21 @@ export interface Taxon {
    1. KATEGORIYALAR — mahsulotning yuqori darajasi
    ============================================================ */
 
-export const CATEGORIES: Taxon[] = [
+/**
+ * Sayt FAQAT aromatlarga ixtisoslashgan (2026-12-01, mijoz qarori): oziq-ovqat
+ * qo'shimchalari, efir moylari, aroma-kimyo va komoditi bo'yicha noto'g'ri
+ * murojaatlar (letsitin, emulgator…) kelayotgani uchun bu kategoriyalar
+ * saytdan butunlay olib tashlandi. Ta'riflar `catalog.json` bilan mos qolishi
+ * uchun saqlanadi, lekin `CATEGORIES`, `ALL_GROUPS` va katalogga kirmaydi.
+ * Qaytarish: shu ro'yxatdan id'ni o'chiring.
+ */
+export const RETIRED_CATEGORIES: readonly string[] = ['food-ingredients', 'essential-oils', 'aroma-chemicals', 'commodities'];
+
+export function isRetiredCategory(id: string): boolean {
+  return RETIRED_CATEGORIES.includes(id);
+}
+
+const CATEGORY_DEFS: Taxon[] = [
   {
     id: 'flavours',
     icon: 'flavour',
@@ -105,6 +119,8 @@ export const CATEGORIES: Taxon[] = [
     },
   },
 ];
+
+export const CATEGORIES: Taxon[] = CATEGORY_DEFS.filter((c) => !isRetiredCategory(c.id));
 
 /* ============================================================
    2. TA'M GURUHLARI — aromatizatorlar uchun asosiy filtr
@@ -368,12 +384,8 @@ export type LeadStatus = keyof typeof LEAD_STATUSES;
    Helpers
    ============================================================ */
 
-export const ALL_GROUPS: Taxon[] = [
-  ...FLAVOUR_GROUPS,
-  ...FRAGRANCE_GROUPS,
-  ...INGREDIENT_GROUPS,
-  ...COMMODITY_GROUPS,
-];
+/** Faqat faol kategoriyalar guruhlari (ingredient/komoditi guruhlari — RETIRED_CATEGORIES) */
+export const ALL_GROUPS: Taxon[] = [...FLAVOUR_GROUPS, ...FRAGRANCE_GROUPS];
 
 /**
  * Ro'yxat ichidan id bo'yicha qidirish. Kesh ro'yxat o'zgarganda (admin

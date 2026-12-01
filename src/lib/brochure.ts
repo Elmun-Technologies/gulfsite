@@ -51,10 +51,9 @@ export const BROCHURE_TOC: { sheet: number; key: string }[] = [
   { sheet: 3, key: 'dairy' },
   { sheet: 5, key: 'fragrance' },
   { sheet: 6, key: 'household' },
-  { sheet: 7, key: 'ingredients' },
-  { sheet: 8, key: 'wholesale' },
-  { sheet: 9, key: 'rnd' },
-  { sheet: 10, key: 'assortment' },
-  { sheet: 12, key: 'fragranceList' },
-  { sheet: 13, key: 'clients' },
+  // 'ingredients' va 'wholesale' yoyilmalari olib tashlandi (2026-12-01: sayt faqat aromatlar)
+  { sheet: 7, key: 'rnd' },
+  { sheet: 8, key: 'assortment' },
+  { sheet: 10, key: 'fragranceList' },
+  { sheet: 11, key: 'clients' },
 ];

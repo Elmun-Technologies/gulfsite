@@ -291,9 +291,6 @@ export const ARTICLES_2026_11_B: BlogArticle[] = [
           },
         ],
         links: [
-          { path: '/category/essential-oils', label: 'Efir moylari katalogi' },
-          { path: '/category/essential-oils/citrus', label: 'Sitrus efir moylari' },
-          { path: '/category/essential-oils/herb-spice', label: 'Ziravor efir moylari' },
           { path: '/samples', label: 'Bepul namuna qutisi' },
           { path: '/quote', label: 'Narx so‘rash' },
         ],
@@ -372,9 +369,6 @@ export const ARTICLES_2026_11_B: BlogArticle[] = [
           },
         ],
         links: [
-          { path: '/category/essential-oils', label: 'Каталог эфирных масел' },
-          { path: '/category/essential-oils/citrus', label: 'Цитрусовые эфирные масла' },
-          { path: '/category/essential-oils/herb-spice', label: 'Пряные эфирные масла' },
           { path: '/samples', label: 'Бесплатный набор образцов' },
           { path: '/quote', label: 'Запросить цену' },
         ],

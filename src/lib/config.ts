@@ -180,16 +180,16 @@ export const siteConfig = {
   productionVideo: str('NEXT_PUBLIC_PRODUCTION_VIDEO', ''),
 
   seo: {
-    defaultTitle: "GFF O‘zbekiston — oziq-ovqat aromatizatorlari va ingredientlar | Rasmiy distribyutor",
+    defaultTitle: "GFF O‘zbekiston — oziq-ovqat aromatizatorlari va atirlar | Rasmiy distribyutor",
     titleTemplate: '%s — GFF O‘zbekiston',
     defaultDescription:
-      'Gulf Flavours & Fragrances ning O‘zbekistondagi rasmiy va yagona distribyutori. 600+ oziq-ovqat aromatizatorlari, atir kompozitsiyalari, ingredientlar. Bepul test box, halol sertifikati, Toshkentdagi ombor.',
+      'Gulf Flavours & Fragrances ning O‘zbekistondagi rasmiy va yagona distribyutori. 400+ oziq-ovqat aromatizatorlari va atir kompozitsiyalari. Bepul test box, halol sertifikati, Toshkentdagi ombor.',
     ogImage: '/images/og-home.jpg', // 1200×630 — buildMetadata shu o'lchamni e'lon qiladi
     twitterHandle: str('NEXT_PUBLIC_TWITTER_HANDLE'),
     keywords: [
       'aromatizatorlar', 'oziq-ovqat aromatizatorlari', 'пищевые ароматизаторы',
-      'GFF', 'Gulf Flavours', 'ingredientlar', 'пищевые добавки', 'atir kompozitsiyalari',
-      'efir moylari', 'эссенциальные масла', 'halol aromatizator', 'vanil', 'Toshkent',
+      'GFF', 'Gulf Flavours', 'atir kompozitsiyalari', 'парфюмерные композиции',
+      'отдушки', 'halol aromatizator', 'vanil', 'Toshkent',
       'B2B yetkazib berish', 'test box', 'namuna',
     ],
   },

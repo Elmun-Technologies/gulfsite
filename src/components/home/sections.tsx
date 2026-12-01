@@ -160,10 +160,6 @@ export function CategoriesSection({
   const hints: Record<string, string> = {
     flavours: t('home.cat.flavours'),
     fragrances: t('home.cat.fragrances'),
-    'food-ingredients': t('home.cat.ingredients'),
-    'essential-oils': t('home.cat.oils'),
-    'aroma-chemicals': t('home.cat.aroma'),
-    commodities: t('home.cat.commodities'),
   };
 
   return (

@@ -40,8 +40,8 @@ export async function GET(): Promise<Response> {
   lines.push('');
   lines.push(
     `> ${siteConfig.brand.full} kompaniyasining O‘zbekistondagi rasmiy va yagona distribyutori. ` +
-      `B2B: oziq-ovqat aromatizatorlari (pishiriq, qandolat, sut, ichimlik va boshqalar), atir kompozitsiyalari, ` +
-      `efir moylari, aroma kimyosi va ingredientlar. Katalogda ${allProducts().length} pozitsiya. ` +
+      `B2B: oziq-ovqat aromatizatorlari (pishiriq, qandolat, sut, ichimlik va boshqalar), atir kompozitsiyalari. ` +
+      `Faqat aromatlar: oziq-ovqat qo‘shimchalari, efir moylari va xom-ashyo sotilmaydi. Katalogda ${allProducts().length} pozitsiya. ` +
       `Narxlar e’lon qilinmaydi — har bir so‘rov bo‘yicha hisoblanadi; bepul namuna (test box) so‘rash mumkin.`,
   );
   lines.push('');
@@ -93,8 +93,8 @@ export async function GET(): Promise<Response> {
   lines.push('## По-русски');
   lines.push(
     `> Официальный и единственный дистрибьютор ${siteConfig.brand.full} (Дубай) в Узбекистане. ` +
-      `B2B: пищевые ароматизаторы (выпечка, кондитерка, молочка, напитки), парфюмерные композиции, эфирные масла, ` +
-      `ароматические вещества и ингредиенты — ${allProducts().length} позиций, склад в Ташкенте. ` +
+      `B2B: пищевые ароматизаторы (выпечка, кондитерка, молочка, напитки), парфюмерные композиции. ` +
+      `Только ароматы: пищевые добавки, эфирные масла и сырьё не поставляются — ${allProducts().length} позиций, склад в Ташкенте. ` +
       `Цены по запросу; бесплатные образцы (test box).`,
   );
   lines.push(`- [Каталог](${SITE_URL}/ru/catalog)`);

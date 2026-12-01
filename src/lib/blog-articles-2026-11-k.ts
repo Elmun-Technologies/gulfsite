@@ -144,7 +144,6 @@ export const ARTICLES_2026_11_K: BlogArticle[] = [
           },
         ],
         links: [
-          { path: '/category/food-ingredients/colour', label: 'Oziq-ovqat bo‘yoqlari katalogi' },
           { path: '/industries/confectionery', label: 'Qandolat mahsulotlari uchun ingredientlar' },
           { path: '/industries/beverages', label: 'Ichimliklar uchun aromatizator va ingredientlar' },
           { path: '/samples', label: 'Bepul namuna qutisi' },
@@ -274,7 +273,6 @@ export const ARTICLES_2026_11_K: BlogArticle[] = [
           },
         ],
         links: [
-          { path: '/category/food-ingredients/colour', label: 'Каталог пищевых красителей' },
           { path: '/industries/confectionery', label: 'Ингредиенты для кондитерских изделий' },
           { path: '/industries/beverages', label: 'Ароматизаторы и ингредиенты для напитков' },
           { path: '/samples', label: 'Бесплатный набор образцов' },
@@ -408,7 +406,6 @@ export const ARTICLES_2026_11_K: BlogArticle[] = [
         ],
         links: [
           { path: '/category/flavours/citrus', label: 'Sitrus aromatizatorlari' },
-          { path: '/category/essential-oils/citrus', label: 'Sitrus efir moylari' },
           { path: '/industries/beverages', label: 'Ichimliklar uchun aromatizatorlar' },
           { path: '/samples', label: 'Bepul namuna qutisi' },
           { path: '/quote', label: 'Narx so‘rash' },
@@ -533,7 +530,6 @@ export const ARTICLES_2026_11_K: BlogArticle[] = [
         ],
         links: [
           { path: '/category/flavours/citrus', label: 'Цитрусовые ароматизаторы' },
-          { path: '/category/essential-oils/citrus', label: 'Цитрусовые эфирные масла' },
           { path: '/industries/beverages', label: 'Ароматизаторы для напитков' },
           { path: '/samples', label: 'Бесплатный набор образцов' },
           { path: '/quote', label: 'Запросить цену' },

@@ -97,7 +97,6 @@ export const ARTICLES_2026_11_L: BlogArticle[] = [
           },
         ],
         links: [
-          { path: '/category/food-ingredients/thickener', label: 'Quyuqlashtiruvchilar katalogi' },
           { path: '/industries/confectionery', label: 'Qandolat mahsulotlari uchun ingredientlar' },
           { path: '/industries/sauces', label: 'Sous va mayonez uchun ingredientlar' },
           { path: '/samples', label: 'Bepul namuna qutisi' },
@@ -182,7 +181,6 @@ export const ARTICLES_2026_11_L: BlogArticle[] = [
           },
         ],
         links: [
-          { path: '/category/food-ingredients/thickener', label: 'Каталог загустителей' },
           { path: '/industries/confectionery', label: 'Ингредиенты для кондитерских изделий' },
           { path: '/industries/sauces', label: 'Ингредиенты для соусов и майонеза' },
           { path: '/samples', label: 'Бесплатный набор образцов' },
@@ -262,7 +260,6 @@ export const ARTICLES_2026_11_L: BlogArticle[] = [
           },
         ],
         links: [
-          { path: '/category/food-ingredients/sweetener', label: 'Shirinlashtiruvchilar katalogi' },
           { path: '/industries/beverages', label: 'Ichimliklar uchun ingredientlar' },
           { path: '/industries/confectionery', label: 'Qandolat mahsulotlari uchun ingredientlar' },
           { path: '/samples', label: 'Bepul namuna qutisi' },
@@ -334,7 +331,6 @@ export const ARTICLES_2026_11_L: BlogArticle[] = [
           },
         ],
         links: [
-          { path: '/category/food-ingredients/sweetener', label: 'Каталог подсластителей' },
           { path: '/industries/beverages', label: 'Ингредиенты для напитков' },
           { path: '/industries/confectionery', label: 'Ингредиенты для кондитерских изделий' },
           { path: '/samples', label: 'Бесплатный набор образцов' },

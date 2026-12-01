@@ -272,7 +272,7 @@ export interface SampleSet {
   products: CatalogProduct[];
 }
 
-const SET_DEFS: { id: string; titleKey: 'sampleSet.bakery' | 'sampleSet.fragrance' | 'sampleSet.oils'; image: string; dark: boolean; match: (p: CatalogProduct) => boolean }[] = [
+const SET_DEFS: { id: string; titleKey: 'sampleSet.bakery' | 'sampleSet.fragrance' | 'sampleSet.drinks'; image: string; dark: boolean; match: (p: CatalogProduct) => boolean }[] = [
   {
     id: 'bakery',
     titleKey: 'sampleSet.bakery',
@@ -288,11 +288,11 @@ const SET_DEFS: { id: string; titleKey: 'sampleSet.bakery' | 'sampleSet.fragranc
     match: (p) => p.category === 'fragrances',
   },
   {
-    id: 'oils',
-    titleKey: 'sampleSet.oils',
+    id: 'drinks',
+    titleKey: 'sampleSet.drinks',
     image: '/images/monogram-citrus.png',
     dark: false,
-    match: (p) => p.category === 'essential-oils',
+    match: (p) => p.category === 'flavours' && p.applications.includes('beverages'),
   },
 ];
 

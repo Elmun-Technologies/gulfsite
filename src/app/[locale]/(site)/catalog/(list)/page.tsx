@@ -112,8 +112,6 @@ export default async function CatalogPage({ params, searchParams }: Props) {
   const result = queryCatalog(filters, L);
 
   const biz = siteConfig.business;
-  const commoditiesOnly =
-    filters.categories.length === 1 && filters.categories[0] === 'commodities' && result.total === 0;
 
   const groupLabels: Record<string, string> = Object.fromEntries(
     ALL_GROUPS.map((g) => [g.id, tr(g.name, L)]),
@@ -215,7 +213,6 @@ export default async function CatalogPage({ params, searchParams }: Props) {
         contactHref={`/${locale}/contact`}
         productHrefBase={`/${locale}/catalog`}
         sampleDays={biz.sampleDeliveryDays}
-        commoditiesOnly={commoditiesOnly}
         groupLabels={groupLabels}
         formLabels={formLabels}
       />

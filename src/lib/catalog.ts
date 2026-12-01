@@ -29,6 +29,7 @@ import {
   PACKAGING,
   getForm,
   getGroup,
+  isRetiredCategory,
   type Locale,
   tr,
 } from './taxonomy';
@@ -48,7 +49,9 @@ export { countActive, filtersToParams, paramsToFilters, LIST_KEYS };
    ------------------------------------------------------------ */
 
 /** Build vaqtidagi asos (617 pozitsiya) — o'zgarmaydi */
-export const BASE_PRODUCTS: readonly CatalogProduct[] = (catalogFile as unknown as { products: CatalogProduct[] }).products;
+export const BASE_PRODUCTS: readonly CatalogProduct[] = (
+  catalogFile as unknown as { products: CatalogProduct[] }
+).products.filter((p) => !isRetiredCategory(p.category)); // faqat aromatlar (taxonomy.ts → RETIRED_CATEGORIES)
 
 /**
  * Saytda ko'rinadigan mahsulotlar. Admin tuzatmalari (`catalog-live.ts`)

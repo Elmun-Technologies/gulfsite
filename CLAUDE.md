@@ -326,7 +326,7 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
   zaxirasi). Mijoz **bosmaxona bukleti** (impozitsiya: varaq tomonida [28|1], [2|27] …)
   yuborsa — avval `python3 scripts/deimpose-booklet.py <buklet.pdf> <o'qish.pdf>`
   (pypdf), keyin build-brochure. Mundarija varaqlari (`BROCHURE_TOC`) ikkala tilda bir xil
-  (15 varaq: muqova · 13 yoyilma · orqa muqova); yangi til tartibi farq qilsa tekshiring.
+  (13 varaq: muqova · 11 yoyilma · orqa muqova; 2026-12-01 da "oziq-ovqat qo‘shimchalari + efir moylari" va "aroma qo‘shimchalar + ulgurji savdo" yoyilmalari PDF va flipbook’dan olib tashlandi); yangi til tartibi farq qilsa tekshiring.
 - **`/brochure`**: `components/brochure/Flipbook.tsx` — desktop 3D varaq (faqat
   transform), mobil yarim-sahifa surish; tizer `BrochureTeaser` (bosh sahifa hero'dan
   keyin, kompaniya). Menyu punkti `wideOnly` — header ≥1320px da (torroqda qator sig'maydi).

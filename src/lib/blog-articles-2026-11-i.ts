@@ -160,7 +160,6 @@ export const ARTICLES_2026_11_I: BlogArticle[] = [
         links: [
           { path: '/industries/supplements', label: 'BAA va sport ovqatlari uchun aromatizatorlar' },
           { path: '/category/flavours/chocolate', label: 'Shokolad va kakao aromatizatorlari' },
-          { path: '/category/food-ingredients/sweetener', label: 'Shirinlashtirgichlar' },
           { path: '/samples', label: 'Bepul namuna qutisi' },
           { path: '/quote', label: 'Narx so‘rash' },
         ],
@@ -306,7 +305,6 @@ export const ARTICLES_2026_11_I: BlogArticle[] = [
         links: [
           { path: '/industries/supplements', label: 'Ароматизаторы для БАД и спортивного питания' },
           { path: '/category/flavours/chocolate', label: 'Ароматизаторы «Шоколад и какао»' },
-          { path: '/category/food-ingredients/sweetener', label: 'Подсластители' },
           { path: '/samples', label: 'Бесплатный набор образцов' },
           { path: '/quote', label: 'Запросить цену' },
         ],
@@ -454,8 +452,6 @@ export const ARTICLES_2026_11_I: BlogArticle[] = [
         ],
         links: [
           { path: '/category/flavours', label: 'Oziq-ovqat aromatizatorlari katalogi' },
-          { path: '/category/food-ingredients', label: 'Oziq-ovqat ingredientlari' },
-          { path: '/category/essential-oils', label: 'Efir moylari' },
           { path: '/samples', label: 'Bepul namuna qutisi' },
           { path: '/quote', label: 'Narx so‘rash' },
         ],
@@ -595,8 +591,6 @@ export const ARTICLES_2026_11_I: BlogArticle[] = [
         ],
         links: [
           { path: '/category/flavours', label: 'Каталог пищевых ароматизаторов' },
-          { path: '/category/food-ingredients', label: 'Пищевые ингредиенты' },
-          { path: '/category/essential-oils', label: 'Эфирные масла' },
           { path: '/samples', label: 'Бесплатный набор образцов' },
           { path: '/quote', label: 'Запросить цену' },
         ],

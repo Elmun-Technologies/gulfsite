@@ -1,7 +1,7 @@
 {
   "lang": "uz",
   "pdf": "/catalog/gff-katalog-uz.pdf",
-  "pdfSizeKb": 9771,
+  "pdfSizeKb": 8477,
   "pages": [
     {
       "src": "/catalog/uz/p01.webp",
@@ -48,20 +48,6 @@
     {
       "src": "/catalog/uz/p07.webp",
       "thumb": "/catalog/uz/p07-t.webp",
-      "width": 2200,
-      "height": 1561,
-      "spread": true
-    },
-    {
-      "src": "/catalog/uz/p08.webp",
-      "thumb": "/catalog/uz/p08-t.webp",
-      "width": 2200,
-      "height": 1561,
-      "spread": true
-    },
-    {
-      "src": "/catalog/uz/p09.webp",
-      "thumb": "/catalog/uz/p09-t.webp",
       "width": 2200,
       "height": 1561,
       "spread": true

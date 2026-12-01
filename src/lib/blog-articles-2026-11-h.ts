@@ -408,7 +408,6 @@ export const ARTICLES_2026_11_H: BlogArticle[] = [
         ],
         links: [
           { path: '/category/flavours', label: 'Oziq-ovqat aromatizatorlari katalogi' },
-          { path: '/category/essential-oils', label: 'Efir moylari' },
           { path: '/category/fragrances', label: 'Atir kompozitsiyalari' },
           { path: '/samples', label: 'Bepul namuna qutisi' },
           { path: '/quote', label: 'Narx so‘rash' },
@@ -545,7 +544,6 @@ export const ARTICLES_2026_11_H: BlogArticle[] = [
         ],
         links: [
           { path: '/category/flavours', label: 'Каталог пищевых ароматизаторов' },
-          { path: '/category/essential-oils', label: 'Эфирные масла' },
           { path: '/category/fragrances', label: 'Парфюмерные композиции' },
           { path: '/samples', label: 'Бесплатный набор образцов' },
           { path: '/quote', label: 'Запросить цену' },
