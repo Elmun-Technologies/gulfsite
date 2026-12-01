@@ -20,7 +20,8 @@ const BATCH = 10000; // protokol limiti
 const args = process.argv.slice(2);
 const onlyIdx = args.indexOf('--only');
 const only = onlyIdx >= 0 ? args[onlyIdx + 1] : null;
-const explicit = args.filter((a, i) => a.startsWith('http') && i !== onlyIdx + 1);
+// `--only` bo'lmasa onlyIdx = -1 → (onlyIdx + 1) = 0 birinchi URL'ni tashlab yuborardi
+const explicit = args.filter((a, i) => a.startsWith('http') && (onlyIdx < 0 || i !== onlyIdx + 1));
 
 async function sitemapUrls() {
   const res = await fetch(`${SITE}/sitemap.xml`);

@@ -3,6 +3,21 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-01 (kechki run)
+
+**Raqamlar (jonli):** sitemap **1470** (−741: #68 — sayt faqat aromatlar, 418 pozitsiya; ingredient/efir moyi/aroma-kimyo/
+komoditi mahsulot, kategoriya, guruh, 2 soha, 6 maqola olib tashlandi) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 ·
+www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 ·
+TTFB `/uz` ≈ 1.0 s · CI/IndexNow yashil.
+
+**Qilingan:** olib tashlangan 741 URL'ning hammasi jonli 404 ekani tekshirildi va **IndexNow'ga yuborildi** (Bing/Yandex ularni
+tezroq indeksdan chiqarsin — ChatGPT qidiruvi GFF'ni efir moyi/qo'shimcha sotuvchisi deb ko'rsatmasin). `scripts/indexnow.mjs`:
+aniq URL'lar berilganda birinchisi tashlab yuborilardi — tuzatildi. Telegram bot `/start` matni ("efir moylari va oziq-ovqat
+ingrediyentlari — 600+") → "aromatizatorlar va atir kompozitsiyalari — 400+". Lug'atdan ishlatilmaydigan `catseo.<olib tashlangan
+kategoriya>.*` va `brochure.toc.ingredients/wholesale` (har sahifa RSC payload'ida "Эфирные масла оптом в Ташкенте" bor edi) olib tashlandi.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (prom.uz, goldenpages, yellowpages, glotr, top.uz, uzum, olx) — o'zgarmagan.
+
 ## 2026-12-01 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **2211** (+4: #66 maqolalari) · 64 URL (60 tasodifiy + 4 yangi maqola): 0 muammo ·
