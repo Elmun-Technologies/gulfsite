@@ -145,7 +145,7 @@ export function tgLocale(code?: string): 'uz' | 'ru' | 'en' {
 const TEXT = {
   uz: {
     welcome:
-      '<b>Gulf Flavours &amp; Fragrances — O‘zbekiston</b>\n\nAromatizatorlar, atir kompozitsiyalari, efir moylari va oziq-ovqat ingrediyentlari — 600+ pozitsiya.\n\nDo‘konni oching: katalogni ko‘ring, <b>bepul namuna qutisi</b>ni yig‘ing yoki narx so‘rang. Arizangiz darhol menejerga yetadi.',
+      '<b>Gulf Flavours &amp; Fragrances — O‘zbekiston</b>\n\nOziq-ovqat aromatizatorlari va atir kompozitsiyalari — 400+ pozitsiya.\n\nDo‘konni oching: katalogni ko‘ring, <b>bepul namuna qutisi</b>ni yig‘ing yoki narx so‘rang. Arizangiz darhol menejerga yetadi.',
     open: 'Do‘konni ochish',
     menu: 'Do‘kon',
     call: 'Qo‘ng‘iroq qilish',
@@ -155,7 +155,7 @@ const TEXT = {
   },
   ru: {
     welcome:
-      '<b>Gulf Flavours &amp; Fragrances — Узбекистан</b>\n\nАроматизаторы, парфюмерные композиции, эфирные масла и пищевые ингредиенты — более 600 позиций.\n\nОткройте магазин: смотрите каталог, соберите <b>бесплатный тест-бокс</b> или запросите цену. Заявка сразу попадёт к менеджеру.',
+      '<b>Gulf Flavours &amp; Fragrances — Узбекистан</b>\n\nПищевые ароматизаторы и парфюмерные композиции (отдушки) — более 400 позиций.\n\nОткройте магазин: смотрите каталог, соберите <b>бесплатный тест-бокс</b> или запросите цену. Заявка сразу попадёт к менеджеру.',
     open: 'Открыть магазин',
     menu: 'Магазин',
     call: 'Позвонить',
@@ -165,7 +165,7 @@ const TEXT = {
   },
   en: {
     welcome:
-      '<b>Gulf Flavours &amp; Fragrances — Uzbekistan</b>\n\nFlavours, fragrances, essential oils and food ingredients — 600+ items.\n\nOpen the shop to browse the catalogue, build a <b>free sample box</b> or request a price. Your request goes straight to a manager.',
+      '<b>Gulf Flavours &amp; Fragrances — Uzbekistan</b>\n\nFood flavours and fragrance compositions — 400+ items.\n\nOpen the shop to browse the catalogue, build a <b>free sample box</b> or request a price. Your request goes straight to a manager.',
     open: 'Open the shop',
     menu: 'Shop',
     call: 'Call us',
