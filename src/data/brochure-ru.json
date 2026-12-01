@@ -1,7 +1,7 @@
 {
   "lang": "ru",
   "pdf": "/catalog/gff-katalog-ru.pdf",
-  "pdfSizeKb": 7003,
+  "pdfSizeKb": 6489,
   "pages": [
     {
       "src": "/catalog/ru/p01.webp",
@@ -48,20 +48,6 @@
     {
       "src": "/catalog/ru/p07.webp",
       "thumb": "/catalog/ru/p07-t.webp",
-      "width": 2200,
-      "height": 1574,
-      "spread": true
-    },
-    {
-      "src": "/catalog/ru/p08.webp",
-      "thumb": "/catalog/ru/p08-t.webp",
-      "width": 2200,
-      "height": 1574,
-      "spread": true
-    },
-    {
-      "src": "/catalog/ru/p09.webp",
-      "thumb": "/catalog/ru/p09-t.webp",
       "width": 2200,
       "height": 1574,
       "spread": true

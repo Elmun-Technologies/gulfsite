@@ -416,7 +416,6 @@ export const ARTICLES_2026_11_J: BlogArticle[] = [
         ],
         links: [
           { path: '/category/flavours/chocolate', label: 'Shokolad va kakao aromatizatorlari' },
-          { path: '/category/food-ingredients/chocolate-base', label: 'Kakao kukuni va qandolat glazuri' },
           { path: '/industries/confectionery', label: 'Konditer mahsulotlari uchun aromatizatorlar' },
           { path: '/samples', label: 'Bepul namuna qutisi' },
           { path: '/quote', label: 'Narx so‘rash' },
@@ -548,7 +547,6 @@ export const ARTICLES_2026_11_J: BlogArticle[] = [
         ],
         links: [
           { path: '/category/flavours/chocolate', label: 'Ароматизаторы шоколада и какао' },
-          { path: '/category/food-ingredients/chocolate-base', label: 'Какао-порошок и кондитерская глазурь' },
           { path: '/industries/confectionery', label: 'Ароматизаторы для кондитерских изделий' },
           { path: '/samples', label: 'Бесплатный набор образцов' },
           { path: '/quote', label: 'Запросить цену' },

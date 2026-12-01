@@ -70,7 +70,7 @@ export function hasBlog(locale: string): locale is BlogLocale {
   return (BLOG_LOCALES as readonly string[]).includes(locale);
 }
 
-const ARTICLES: BlogArticle[] = [
+const ALL_ARTICLES: BlogArticle[] = [
   /* ------------------------------------------------------------------ 1 */
   {
     slug: 'pishiriq-uchun-aromatizator-qanday-tanlanadi',
@@ -422,6 +422,22 @@ const ARTICLES: BlogArticle[] = [
   ...ARTICLES_2026_11_N,
   ...ARTICLES_2026_12,
 ];
+
+/**
+ * Sayt faqat aromatlarga ixtisoslashgan (2026-12-01, `taxonomy.ts → RETIRED_CATEGORIES`).
+ * Mavzusi oziq-ovqat qo'shimchalari, efir moylari yoki xom-ashyo bo'lgan maqolalar
+ * noto'g'ri murojaat (letsitin, pektin…) olib kelardi — chop etilmaydi, URL 404.
+ */
+const RETIRED_ARTICLES = new Set([
+  'efir-moylari-ishlab-chiqarish-uchun',
+  'quruq-sut-yogli-va-yogsiz-farqi',
+  'oziq-ovqat-boyoqlari-tanlash',
+  'quyuqlashtiruvchilar-pektin-agar-ksantan',
+  'shakar-ornini-bosuvchilar-tanlash',
+  'kislotalik-regulyatorlari-limon-kislotasi',
+]);
+
+const ARTICLES: BlogArticle[] = ALL_ARTICLES.filter((a) => !RETIRED_ARTICLES.has(a.slug));
 
 export function blogArticles(locale: string): BlogArticle[] {
   return hasBlog(locale) ? ARTICLES : [];

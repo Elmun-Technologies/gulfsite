@@ -375,7 +375,6 @@ export const ARTICLES_2026_11: BlogArticle[] = [
         links: [
           { path: '/industries/personal-care', label: 'Kosmetika va parvarish uchun hidlar' },
           { path: '/category/fragrances/personal-care', label: 'Sovun va kosmetika uchun atir kompozitsiyalari' },
-          { path: '/category/essential-oils', label: 'Efir moylari' },
           { path: '/samples', label: 'Bepul namuna qutisi' },
           { path: '/quote', label: 'Narx so‘rash' },
         ],
@@ -497,7 +496,6 @@ export const ARTICLES_2026_11: BlogArticle[] = [
         links: [
           { path: '/industries/personal-care', label: 'Ароматы для косметики и ухода' },
           { path: '/category/fragrances/personal-care', label: 'Отдушки для мыла и косметики' },
-          { path: '/category/essential-oils', label: 'Эфирные масла' },
           { path: '/samples', label: 'Бесплатный набор образцов' },
           { path: '/quote', label: 'Запросить цену' },
         ],

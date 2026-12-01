@@ -26,10 +26,9 @@ import { DATA_DIR } from './data-dir';
 import {
   ALL_GROUPS,
   CATEGORIES,
-  COMMODITY_GROUPS,
   FLAVOUR_GROUPS,
   FRAGRANCE_GROUPS,
-  INGREDIENT_GROUPS,
+  isRetiredCategory,
   type Taxon,
 } from './taxonomy';
 import type { CatalogProduct } from './types';
@@ -40,7 +39,7 @@ const BACKEND_URL = (process.env.BACKEND_URL ?? '').trim().replace(/\/+$/, '');
 
 /* asl taksonomiya nusxasi — tuzatmalar har safar shu ustiga qo'yiladi */
 const BASE_CATEGORIES: Taxon[] = CATEGORIES.map((c) => ({ ...c }));
-const BASE_GROUPS: Taxon[] = [...FLAVOUR_GROUPS, ...FRAGRANCE_GROUPS, ...INGREDIENT_GROUPS, ...COMMODITY_GROUPS].map(
+const BASE_GROUPS: Taxon[] = [...FLAVOUR_GROUPS, ...FRAGRANCE_GROUPS].map(
   (g) => ({ ...g }),
 );
 
@@ -130,7 +129,9 @@ export function applyOverrides(ov: CatalogOverrides): void {
   applyTaxonOverrides(ALL_GROUPS, BASE_GROUPS, ov.groups, hiddenTaxa);
 
   const all = mergeProducts(BASE_PRODUCTS as CatalogProduct[], ov).map(absolutize);
-  const visible = all.filter((p) => !p.hidden && !hiddenTaxa.has(p.category) && !hiddenTaxa.has(p.group));
+  const visible = all.filter(
+    (p) => !p.hidden && !isRetiredCategory(p.category) && !hiddenTaxa.has(p.category) && !hiddenTaxa.has(p.group),
+  );
   __replaceProducts(visible, all);
   applied = signature;
 }

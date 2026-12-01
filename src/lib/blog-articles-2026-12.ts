@@ -339,8 +339,6 @@ export const ARTICLES_2026_12: BlogArticle[] = [
           },
         ],
         links: [
-          { path: '/category/food-ingredients/acidulant', label: 'Kislotalik regulyatorlari katalogi' },
-          { path: '/category/commodities/bulk-acid', label: 'Katta hajmdagi limon kislotasi' },
           { path: '/industries/beverages', label: 'Ichimliklar ishlab chiqarish uchun' },
           { path: '/industries/canned', label: 'Konserva ishlab chiqarish uchun' },
           { path: '/quote', label: 'Narx va texnik ma’lumot so‘rash' },
@@ -455,8 +453,6 @@ export const ARTICLES_2026_12: BlogArticle[] = [
           },
         ],
         links: [
-          { path: '/category/food-ingredients/acidulant', label: 'Каталог регуляторов кислотности' },
-          { path: '/category/commodities/bulk-acid', label: 'Лимонная кислота для крупных объёмов' },
           { path: '/industries/beverages', label: 'Для производства напитков' },
           { path: '/industries/canned', label: 'Для производства консервов' },
           { path: '/quote', label: 'Запросить цену и документацию' },

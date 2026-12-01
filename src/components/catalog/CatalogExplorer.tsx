@@ -86,7 +86,6 @@ export interface CatalogExplorerProps {
   productHrefBase: string;
   sampleDays: number;
   /** xomashyo kategoriyasi tanlanganmi (bo'sh natija uchun maxsus blok) */
-  commoditiesOnly: boolean;
   groupLabels: Record<string, string>;
   formLabels: Record<string, string>;
 }
@@ -108,7 +107,6 @@ export function CatalogExplorer({
   contactHref,
   productHrefBase,
   sampleDays,
-  commoditiesOnly,
   groupLabels,
   formLabels,
 }: CatalogExplorerProps) {
@@ -434,19 +432,17 @@ export function CatalogExplorer({
           {cards.length === 0 ? (
             <Reveal className="flex flex-col items-center gap-4 rounded-card border border-dashed border-line px-8 py-14 text-center">
               <span className="text-[28px] font-normal tracking-[-0.02em]">
-                {commoditiesOnly ? labels.emptyTitle : labels.facetLabels.noResults ?? labels.emptyTitle}
+                {labels.facetLabels.noResults ?? labels.emptyTitle}
               </span>
               <span className="max-w-[460px] text-[16px] leading-[1.55] text-muted">
-                {commoditiesOnly ? labels.emptyText : labels.facetLabels.noResultsHint ?? labels.emptyText}
+                {labels.facetLabels.noResultsHint ?? labels.emptyText}
               </span>
               <ButtonLink href={contactHref} variant="primary" size="md">
                 {labels.emptyCta}
               </ButtonLink>
-              {!commoditiesOnly ? (
-                <button type="button" onClick={resetAll} className="btn btn--ghost btn--sm">
-                  {labels.reset}
-                </button>
-              ) : null}
+              <button type="button" onClick={resetAll} className="btn btn--ghost btn--sm">
+                {labels.reset}
+              </button>
             </Reveal>
           ) : view === 'table' ? (
             /* ---- JADVAL ---- */

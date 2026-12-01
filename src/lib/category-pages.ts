@@ -12,14 +12,7 @@ import { allProducts } from './catalog';
 import { ALL_GROUPS, APPLICATIONS, CATEGORIES, sortTaxons, tr, type Locale } from './taxonomy';
 
 /** SEO matni (`catseo.<id>.*`) bor kategoriyalar — faqat ularning landing sahifasi bor */
-export const LANDING_CATEGORIES = [
-  'flavours',
-  'fragrances',
-  'food-ingredients',
-  'essential-oils',
-  'aroma-chemicals',
-  'commodities',
-] as const;
+export const LANDING_CATEGORIES = ['flavours', 'fragrances'] as const;
 
 export function categoryIdsWithData(): string[] {
   const set = new Set<string>(allProducts().map((p) => p.category));
