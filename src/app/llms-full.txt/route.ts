@@ -19,6 +19,7 @@ import { ensureCatalog } from '@/lib/catalog-live';
 import { doseRange } from '@/lib/dosage';
 import { productFacts } from '@/lib/product-facts';
 import { flavourGroupNote } from '@/lib/flavour-group-notes';
+import { fragranceGroupNote } from '@/lib/fragrance-group-notes';
 import { clipText } from '@/lib/seo';
 import { ALL_GROUPS, APPLICATIONS, AVAILABILITY, CATEGORIES, FORMS, tr } from '@/lib/taxonomy';
 import type { CatalogProduct } from '@/lib/types';
@@ -84,7 +85,7 @@ export async function GET(): Promise<Response> {
     for (const g of groups) {
       const inGroup = inCat.filter((p) => p.group === g).sort((a, b) => a.order - b.order);
       lines.push(`### ${label(ALL_GROUPS, g)} (${inGroup.length})`);
-      const note = flavourGroupNote(cat, g, 'ru');
+      const note = flavourGroupNote(cat, g, 'ru') ?? fragranceGroupNote(cat, g, 'ru');
       if (note) lines.push(note, '');
       for (const p of inGroup) lines.push(...productLine(p));
       lines.push('');

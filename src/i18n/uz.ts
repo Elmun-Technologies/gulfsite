@@ -1185,6 +1185,7 @@ export const uz = {
   'product.dosageAdvice': 'Tavsiya etilgan dozirovka {dosage}. Aniq miqdorni texnolog retseptingizga qarab beradi.',
   'product.dosageAdviceRecipe': 'Kerakli miqdor retseptura va texnologik jarayonga bog‘liq — texnolog uni retseptingizga qarab hisoblab beradi.',
   'product.groupNote': '«{group}» aromatizatorlari bilan ishlash',
+  'product.groupNoteFragrance': '«{group}» atir kompozitsiyalari bilan ishlash',
   'product.docsNote': 'Barcha hujjatlar namuna qutisiga qog‘oz nusxada ham qo‘shiladi.',
   'product.boxCta': 'Bir nechta namunani bitta qutida oling — yetkazib berish bepul.',
   'product.docSpec': 'Spetsifikatsiya',
