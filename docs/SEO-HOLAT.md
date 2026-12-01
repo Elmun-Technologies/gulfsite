@@ -3,6 +3,22 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-01 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **2211** (+4: #66 maqolalari) · 64 URL (60 tasodifiy + 4 yangi maqola): 0 muammo ·
+`/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 ·
+IndexNow kalit 200 · TTFB `/uz` ≈ 0.65–1.0 s · CI/IndexNow yashil.
+
+**Qilingan:** atir kompozitsiyalari (otdushkalar, 64 × 3 til) mahsulot sahifalarida guruh bo'yicha texnologik izoh
+(`lib/fragrance-group-notes.ts`, 8 guruh): tiniq asosda solyubilizator, sovunda ishqoriy muhit va vanilinning qorayishi,
+kukunga sepib kiritish, kirni nam/quruq matoda baholash, xlor/kislotali asoslarda sitrus notasi. Umumiy amaliyot —
+GFF tarkibi/IFRA/sertifikat da'vosi YO'Q. `/llms-full.txt` da ham har otdushka guruhi ostida.
+
+**Raqobat/AI:** 7 so'rovda gulfflavours.uz SERP'da yo'q (prom.uz, goldenpages, yellowpages, glotr, top.uz, uzum, olx).
+prom.uz "Отдушки косметические": 54 taklif / 5 sotuvchi (ASM GRUP, Shalimar/Iberchem, ELEPHANT GROUP, SNAC, Silk), ko'pi
+"Нет в наличии"/"Цена договорная"; glotr "Эфирные масла": 124 taklif, asosan chakana kosmetika moylari; goldenpages "Отдушки":
+4 kompaniya, mahsulotsiz. Hech birida namuna, MOQ, doza, TDS/SDS yo'q.
+
 ## 2026-11-30 (kechki run)
 
 **Raqamlar (jonli):** sitemap **2207** (+10: #61 maqolalari) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 ·
