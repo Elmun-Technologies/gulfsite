@@ -341,12 +341,12 @@ export default async function AboutPage({ params }: Props) {
         <Reveal
           delay={0.06}
           y={20}
-          className="flex min-h-[360px] min-w-0 flex-1 basis-[300px] flex-col justify-between rounded-block bg-ink p-10 text-white"
+          className="@container flex min-h-[360px] min-w-0 flex-1 basis-[300px] flex-col justify-between rounded-block bg-ink p-10 text-white"
         >
-          <span className="text-[clamp(32px,4vw,60px)] font-normal leading-none tracking-[-0.03em]">
+          <span className="text-[clamp(26px,10.5cqi,60px)] font-normal leading-none tracking-[-0.03em] [overflow-wrap:anywhere]">
             {t('about.ctaLeft')}
           </span>
-          <span className="self-end text-right text-[clamp(32px,4vw,60px)] font-normal leading-none tracking-[-0.03em]">
+          <span className="self-end text-right text-[clamp(26px,10.5cqi,60px)] font-normal leading-none tracking-[-0.03em] [overflow-wrap:anywhere]">
             {t('about.ctaMid')}
           </span>
         </Reveal>
@@ -360,11 +360,11 @@ export default async function AboutPage({ params }: Props) {
             {t('about.ctaEnd')}
           </span>
           <span className="flex flex-col gap-2.5">
-            <Link href={`/${locale}/samples`} className={cn('btn btn--primary btn--lg justify-between')}>
+            <Link href={`/${locale}/samples`} className={cn('btn btn--primary btn--lg h-auto min-h-[56px] justify-between gap-3 whitespace-normal py-3 text-left leading-[1.2]')}>
               {t('about.ctaSample')}
               <ArrowUpRight size={18} aria-hidden />
             </Link>
-            <ButtonLink href={`/${locale}/contact`} variant="outline" size="lg" className="justify-between">
+            <ButtonLink href={`/${locale}/contact`} variant="outline" size="lg" className="h-auto min-h-[56px] justify-between gap-3 whitespace-normal py-3 text-left leading-[1.2]">
               {t('about.ctaContact')}
               <ArrowUpRight size={18} aria-hidden />
             </ButtonLink>
