@@ -8,6 +8,8 @@
  * 01     — Vazifa → yechim: har qator 2 ta kartochka (slate + navy)
  * 02     — Tavsiya etilgan mahsulotlar jadvali (+ Namunaga)
  * 03     — Tayyor to'plam (navy panel, monogramma, 5 chip, "To'plamni olish")
+ * FAQ    — 4 savol (FAQPage JSON-LD): mos pozitsiyalar, doza, namuna, narx —
+ *          javoblar `industry-copy` + katalog ma'lumotidan (to'qilgan raqam yo'q)
  * OTHERS — boshqa sohalar chip'lari + "Barcha sohalar"
  *
  * Vazifa matnlari `lib/industry-copy.ts`dan (tayyor 3 tilli kontent),
@@ -22,7 +24,7 @@ import { notFound } from 'next/navigation';
 import { ArrowUpRight } from 'lucide-react';
 import { LOCALES, makeT, normalizeLocale, type AppLocale } from '@/i18n';
 import { siteConfig } from '@/lib/config';
-import { buildMetadata, breadcrumbLd, clipText, collectionPageLd } from '@/lib/seo';
+import { buildMetadata, breadcrumbLd, clipText, collectionPageLd, faqLd } from '@/lib/seo';
 import { applicationCounts, applicationProducts, queryCatalog } from '@/lib/catalog';
 import { DUBAI_BESTSELLERS } from '@/lib/dubai-bestsellers';
 import { FRAGRANCE_INDUSTRIES, INDUSTRY_SEO_TITLE, RAW_INDUSTRIES } from '@/lib/industry-seo';
@@ -52,6 +54,7 @@ import { toTableRows } from '@/lib/table-rows';
 import { IndustryProductsTable } from '@/components/industry/IndustryProducts';
 import { IndustrySetButton } from '@/components/industry/IndustrySetButton';
 import { RelatedArticles } from '@/components/blog/RelatedArticles';
+import { Faq, type FaqItem } from '@/components/ui/Faq';
 import { ensureCatalog } from '@/lib/catalog-live';
 
 const TABLE_LIMIT = 10;
@@ -150,6 +153,31 @@ export default async function IndustryPage({ params }: Props) {
   const dubaiTop = dubai ? dubaiChips(dubai.top) : [];
   const dubaiNew = dubai ? dubaiChips(dubai.fresh) : [];
 
+  // FAQ (AI/GEO): javoblar faqat mavjud matn + katalog sonlaridan
+  const faq: FaqItem[] = [
+    {
+      q: t('industry.faqPicksQ', { name }),
+      a: t('industry.faqPicksA', {
+        name,
+        positions: t.tp('plural.positions', applicationCounts()[slug] ?? cards.length),
+        examples: cards.slice(0, 3).map((c) => tr(c.name, L)).join(', '),
+        forms: tr(copy.forms, L),
+      }),
+    },
+    { q: t('industry.faqDoseQ', { name }), a: t('industry.faqDoseA', { dosage: tr(copy.dosage, L) }) },
+    {
+      q: t('industry.faqSamplesQ', { name }),
+      a: t('industry.faqSamplesA', {
+        max: siteConfig.business.sampleBoxMaxItems,
+        count: setProducts.length,
+        days: siteConfig.business.sampleDeliveryDays,
+      }),
+    },
+    { q: t('industry.faqPriceQ', { name }), a: t('industry.faqPriceA') },
+  ];
+  // set bo'lmasa, javobdagi "tayyor to'plam" da'vosi noto'g'ri bo'lardi — savolni olib tashlaymiz
+  const faqItems = cards.length ? (setProducts.length ? faq : faq.filter((_, i) => i !== 2)) : faq.slice(1);
+
   // faqat HAQIQATAN mahsuloti bor boshqa sohalar (§7.1)
   const others = industriesWithData(L)
     .filter((a) => a.id !== slug)
@@ -174,6 +202,7 @@ export default async function IndustryPage({ params }: Props) {
             `/industries/${slug}`,
             cards.map((c) => ({ slug: c.slug, name: c.name })),
           ),
+          faqLd(faqItems),
         ]}
       />
 
@@ -397,6 +426,17 @@ export default async function IndustryPage({ params }: Props) {
           </Reveal>
         </Section>
       ) : null}
+
+      {/* ============ FAQ ============ */}
+      <Section>
+        <Faq
+          title={t('faq.title')}
+          items={faqItems}
+          moreLabel={t('faq.more')}
+          moreHref={`/${locale}/contact`}
+          firstOpen={false}
+        />
+      </Section>
 
       {/* ============ MAQOLALAR (blogga teskari havola) ============ */}
       <RelatedArticles locale={locale} t={t} path={`/industries/${slug}`} />
