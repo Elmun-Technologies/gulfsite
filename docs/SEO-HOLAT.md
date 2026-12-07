@@ -3,6 +3,19 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-07 (kechki run)
+
+**Raqamlar (jonli):** sitemap **1478** (o'zgarmagan) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 · www/http → 301 ·
+robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 ·
+TTFB `/uz` ≈ 0.7–0.85 s · CI/IndexNow yashil · #74 (soha FAQPage) jonli.
+
+**Qilingan (tezlik):** har sahifa HTML'ida to'liq lug'at (1215 kalit × 2 nusxa, RSC payload) ketardi, klientda esa faqat
+17 kaliti ishlatiladi. Endi ommaviy sahifalarga qisqa lug'at, admin/tg'ga to'liq. Lokal production o'lchovi (gzip):
+mahsulot 70 → 25 KB, guruh landingi 72 → 26 KB, blog 72 → 26 KB, bosh sahifa 53 → 33 KB; ko'rinadigan matn bir xil.
+Toshkentdagi ~33 KB/s kanalda (§4.18) har sahifa ≈ 1–1,4 s tezroq. `npm test` yangi nazorat (2b) bilan.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx) — o'zgarmagan.
+
 ## 2026-12-07 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **1478** (+8: #72, #73 maqolalari, uz+ru) · 64 URL (60 tasodifiy + 8 yangi maqola): 0 muammo ·
