@@ -66,7 +66,7 @@ yoki "нет в наличии"). Kartochkada albatta yozing: *bepul namuna quti
 | Google Business Profile | ⬜ | |
 | Yandex Business | ⬜ | |
 | 2GIS | ⬜ | |
-| goldenpages.uz | 🟡 | 2026-11-24: ariza moderatsiyaga yuborildi (4 rubrika); tasdiq e-mail kutilmoqda |
+| goldenpages.uz | 🟡 | 2026-11-24: ariza moderatsiyaga yuborildi (4 rubrika); tasdiq e-mail kutilmoqda. 2026-12-07: hali SERP'da yo'q — kabinetda holatni tekshirish; "Ароматизаторы для безалкогольных напитков" (Id=104683) rubrikasini ham qo'shish (u yerda atigi 4 raqobatchi) |
 | prom.uz | ⬜ | |
 | yellowpages.uz | 🟡 | 2026-11-24: ariza moderatsiyaga yuborildi (4 rubrika: ароматизаторы, парфюмерия, пищевые добавки, химсырьё); pochta indeksi va ОКЭД kiritilmadi; tasdiq kutilmoqda |
 | Bing Places | ⬜ | |

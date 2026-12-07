@@ -3,6 +3,22 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-07 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **1478** (+8: #72, #73 maqolalari, uz+ru) · 64 URL (60 tasodifiy + 8 yangi maqola): 0 muammo ·
+`/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 ·
+IndexNow kalit 200 · TTFB `/uz` ≈ 0.8–1.2 s · CI/IndexNow yashil.
+
+**Qilingan:** soha sahifalari (16 × 3 til) — FAQ bloki + `FAQPage` JSON-LD: mos pozitsiyalar (katalog soni + 3 misol + shakl),
+doza (mavjud `industry-copy` matni + "namunada sinang"), namuna olish (8 tagacha, 3 ish kuni, tayyor to'plam), narx (e'lon
+qilinmaydi — RFQ). Yangi raqam/da'vo yo'q; AI yordamchilar "ароматизатор для напитков цена/дозировка" kabi savollarga javobni
+shu sahifadan oladi.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx). Gerkules (prom.uz):
+~20 e'lon, hammasi "Нет в наличии"/"Цена договорная", texnik ma'lumot yo'q; prom.uz "Ароматизаторы и эмульсии" (HERCULES) —
+tavsif boshqa kompaniyalar (Firmenich, IFF) haqida ko'chirma matn. goldenpages "Ароматизаторы для безалкогольных напитков" —
+4 kompaniya (Aroma Classic, Balero, Eurosnab, GFG Grand Food Group), GFF yo'q.
+
 ## 2026-12-01 (kechki run)
 
 **Raqamlar (jonli):** sitemap **1470** (−741: #68 — sayt faqat aromatlar, 418 pozitsiya; ingredient/efir moyi/aroma-kimyo/
