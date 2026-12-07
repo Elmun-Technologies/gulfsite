@@ -15,7 +15,7 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import '@/app/globals.css';
-import { getDictionary, isLocale, LOCALES, LOCALE_META, normalizeLocale, type AppLocale } from '@/i18n';
+import { getPublicClientDict, isLocale, LOCALES, LOCALE_META, normalizeLocale, type AppLocale } from '@/i18n';
 import { siteConfig } from '@/lib/config';
 import { buildMetadata } from '@/lib/seo';
 import { I18nProvider } from '@/components/i18n/I18nProvider';
@@ -100,7 +100,8 @@ export default async function RootLayout({
   // (cheksiz soft-404 dublikatlar). Noma'lum til → haqiqiy 404 (ildiz not-found).
   if (!isLocale(raw)) notFound();
   const locale: AppLocale = normalizeLocale(raw);
-  const dict = getDictionary(locale);
+  // Klientga faqat kontekstdan o'qiladigan kalitlar (§4.4) — admin/tg o'z layout'ida to'liq beradi
+  const dict = getPublicClientDict(locale);
   const meta = LOCALE_META[locale];
   const integ = effectiveIntegrations((await loadContent()).integrations);
 

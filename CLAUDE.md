@@ -205,6 +205,13 @@ manzillar bu xatoni chaqirmaydi.
 - **Klient komponentlari qiymatlarni FAQAT `@/i18n/meta` dan oladi.**
   (`import type { DictKey } from '@/i18n'` — ruxsat, turlar o'chiriladi.)
 - Lug'at klientga faqat `I18nProvider` prop'i sifatida, **bitta til** uchun boradi.
+- **2026-12-07:** ommaviy sahifalarda provider'ga TO'LIQ lug'at emas, faqat
+  `getPublicClientDict()` (`PUBLIC_CLIENT_KEY_PREFIXES`: `error.`, `nf.`,
+  `search.inputPh`, `slogan.` — 17 kalit) beriladi. Avval 1215 kalit har sahifa
+  RSC payload'ida (ikki marta) ketardi: mahsulot sahifasi HTML 70 → 25 KB gzip.
+  Admin (`admin/layout.tsx`) va Telegram do'kon (`tg/layout.tsx`) ichki provider
+  bilan to'liq lug'atni oladi. Ommaviy klient komponentida `useI18n().t` ishlatsangiz —
+  prefiksni ro'yxatga qo'shing; `npm test` (2b) ro'yxatdan tashqari kalitni XATO deydi.
 
 **Tekshirilgan (production build, 3 til):** birinchi sahifada yuklanadigan
 17 ta JS chunk'ining hech birida lug'at matni yo'q. Diskdagi lug'atli

@@ -50,6 +50,35 @@ export function getDictionary(locale: AppLocale | string): Dict {
   return DICTIONARIES[normalizeLocale(locale)] ?? DICTIONARIES[DEFAULT_LOCALE];
 }
 
+/**
+ * Ommaviy sahifalarda KLIENT `useI18n()` ishlatadigan kalitlar (prefiks).
+ * Header/katalog/forma kabi klient komponentlari matnni server'dan PROP
+ * sifatida oladi — ularga lug'at kerak emas. Kontekstdan faqat xato
+ * chegarasi (`error.tsx`) va 404 ko'rinishi (`NotFoundView`) o'qiydi.
+ *
+ * Nega: to'liq lug'at (~1200 kalit, ~97 KB xom / ~24 KB gzip) har sahifa
+ * HTML'idagi RSC payload'iga tushardi — O'zbekiston → Helsinki tor
+ * kanalida (§4.18) bu har sahifaga ~0,7 s qo'shardi.
+ * Yangi ommaviy klient komponentida `useI18n().t` ishlatsangiz — kalit
+ * prefiksini shu ro'yxatga qo'shing (aks holda kalitning o'zi chiqadi).
+ * Admin va Telegram do'kon o'z layout'ida to'liq lug'atni beradi.
+ */
+export const PUBLIC_CLIENT_KEY_PREFIXES = ['error.', 'nf.', 'search.inputPh', 'slogan.'] as const;
+
+/** Lug'atdan faqat berilgan prefikslar bilan boshlanadigan kalitlar */
+export function pickDict(dict: Dict, prefixes: readonly string[]): Partial<Dict> {
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(dict as unknown as Record<string, string>)) {
+    if (prefixes.some((p) => k.startsWith(p))) out[k] = v;
+  }
+  return out as Partial<Dict>;
+}
+
+/** Ommaviy sahifalar klient konteksti uchun kichik lug'at */
+export function getPublicClientDict(locale: AppLocale | string): Partial<Dict> {
+  return pickDict(getDictionary(locale), PUBLIC_CLIENT_KEY_PREFIXES);
+}
+
 /** `t` + `tp` — server komponentlari va lug'at bundle'i uchun */
 export type Translator = TranslatorFn<DictKey> & {
   tp: (key: DictKey, count: number, vars?: Vars) => string;

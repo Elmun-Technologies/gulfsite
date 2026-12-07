@@ -18,7 +18,8 @@ import type { AppLocale, Dict, DictKey } from '@/i18n';
 
 export interface I18nValue {
   locale: AppLocale;
-  dict: Dict;
+  /** Ommaviy sahifalarda QISMAN (`getPublicClientDict`), admin/tg'da to'liq */
+  dict: Partial<Dict>;
   t: TranslatorFn<DictKey>;
   /** ko'plik: tp('plural.positions', 617) → "617 pozitsiya" */
   tp: (key: DictKey, count: number, vars?: Vars) => string;
@@ -36,7 +37,7 @@ export function I18nProvider({
   children,
 }: {
   locale: AppLocale;
-  dict: Dict;
+  dict: Partial<Dict>;
   children: ReactNode;
 }) {
   const value = useMemo<I18nValue>(() => {
@@ -50,7 +51,7 @@ export function I18nProvider({
 export function useI18n(): I18nValue {
   const ctx = useContext(I18nCtx);
   if (ctx) return ctx;
-  return { locale: 'uz', dict: {} as Dict, t: EMPTY_T, tp: EMPTY_TP };
+  return { locale: 'uz', dict: {}, t: EMPTY_T, tp: EMPTY_TP };
 }
 
 /** Faqat tarjimon kerak bo'lganda */

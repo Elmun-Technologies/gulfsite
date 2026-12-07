@@ -20,7 +20,7 @@
  */
 
 import type { Metadata } from 'next';
-import { getDictionary, makeT, type AppLocale } from '@/i18n';
+import { getDictionary, getPublicClientDict, makeT, type AppLocale } from '@/i18n';
 import { buildNav } from '@/lib/nav';
 import { NotFoundContent, notFoundLabels } from '@/components/layout/NotFoundContent';
 import { I18nProvider } from '@/components/i18n/I18nProvider';
@@ -59,7 +59,7 @@ export default async function RootNotFound() {
       </head>
 
       <body className="bg-white text-ink antialiased">
-        <I18nProvider locale={LOCALE} dict={dict}>
+        <I18nProvider locale={LOCALE} dict={getPublicClientDict(LOCALE)}>
           <SampleBoxProvider>
             <ToastProvider>
               <div className="flex min-h-dvh flex-col">

@@ -206,6 +206,41 @@ for (const file of files) {
 }
 console.log(`  tekshirilgan fayl: ${files.length} · chaqiruv: ${calls}`);
 
+// 2b. Ommaviy sahifalarda klient kontekstiga faqat QISQA lug'at boradi
+// (`PUBLIC_CLIENT_KEY_PREFIXES`, src/i18n/index.ts). `useI18n()` ishlatadigan
+// fayl (admin/tg'dan tashqari) va u import qilgan komponentlar ro'yxatdan
+// tashqari kalit chaqirsa — ekranda kalitning o'zi chiqadi. Shuni ushlaymiz.
+{
+  const idx = readFileSync(join(SRC, 'i18n', 'index.ts'), 'utf8');
+  const listSrc = idx.match(/PUBLIC_CLIENT_KEY_PREFIXES\s*=\s*\[([^\]]*)\]/)?.[1] ?? '';
+  const prefixes = [...listSrc.matchAll(/'([^']+)'/g)].map((x) => x[1]);
+  if (!prefixes.length) fail('src/i18n/index.ts', 'PUBLIC_CLIENT_KEY_PREFIXES topilmadi');
+  const isPrivate = (f) => /\/components\/(admin|tg|i18n)\/|\/\((admin|tg)\)\//.test(f);
+  const ctxFiles = new Set(files.filter((f) => !isPrivate(f) && /\buseI18n\s*\(/.test(readFileSync(f, 'utf8'))));
+  // 1 daraja: ular import qilgan `@/components/...` modullari (masalan notFoundLabels)
+  for (const f of [...ctxFiles]) {
+    for (const m of readFileSync(f, 'utf8').matchAll(/from\s+'@\/(components\/[^']+)'/g)) {
+      const base = join(SRC, m[1]);
+      for (const ext of ['.tsx', '.ts']) {
+        if (files.includes(base + ext) && !isPrivate(base + ext)) ctxFiles.add(base + ext);
+      }
+    }
+  }
+  let n = 0;
+  for (const f of ctxFiles) {
+    const src = readFileSync(f, 'utf8');
+    CALL_RE.lastIndex = 0;
+    let m;
+    while ((m = CALL_RE.exec(src))) {
+      n += 1;
+      if (!prefixes.some((p) => m[2].startsWith(p))) {
+        fail(relative(ROOT, f), `klient kontekstida '${m[2]}' — PUBLIC_CLIENT_KEY_PREFIXES ga qo'shing`);
+      }
+    }
+  }
+  console.log(`  klient konteksti: ${ctxFiles.size} fayl · ${n} kalit · prefikslar: ${prefixes.join(', ')}`);
+}
+
 /* ================================================================ */
 /* 3. RENDER QILINGAN HTML                                           */
 /* ================================================================ */

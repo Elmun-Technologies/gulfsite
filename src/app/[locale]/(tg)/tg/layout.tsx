@@ -10,7 +10,8 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
-import { makeT, normalizeLocale } from '@/i18n';
+import { getDictionary, makeT, normalizeLocale } from '@/i18n';
+import { I18nProvider } from '@/components/i18n/I18nProvider';
 import { SiteTracker } from '@/components/layout/SiteTracker';
 import { TgProvider } from '@/components/tg/TgProvider';
 import { TgTabs } from '@/components/tg/TgTabs';
@@ -25,14 +26,17 @@ export default async function TgLayout({ children, params }: { children: ReactNo
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
 
+  // To'liq lug'at: tg klient komponentlari `useI18n().t` ishlatadi (§4.4 — ildiz layout qisqa lug'at beradi)
   return (
-    <TgProvider homeHref={`/${locale}/tg`}>
-      <Script src="https://telegram.org/js/telegram-web-app.js" strategy="afterInteractive" />
-      <div className="mx-auto flex min-h-dvh max-w-[640px] flex-col bg-white">
-        <main className="flex-1 pb-[calc(72px+env(safe-area-inset-bottom))]">{children}</main>
-        <TgTabs locale={locale} />
-      </div>
-      <SiteTracker />
-    </TgProvider>
+    <I18nProvider locale={locale} dict={getDictionary(locale)}>
+      <TgProvider homeHref={`/${locale}/tg`}>
+        <Script src="https://telegram.org/js/telegram-web-app.js" strategy="afterInteractive" />
+        <div className="mx-auto flex min-h-dvh max-w-[640px] flex-col bg-white">
+          <main className="flex-1 pb-[calc(72px+env(safe-area-inset-bottom))]">{children}</main>
+          <TgTabs locale={locale} />
+        </div>
+        <SiteTracker />
+      </TgProvider>
+    </I18nProvider>
   );
 }
