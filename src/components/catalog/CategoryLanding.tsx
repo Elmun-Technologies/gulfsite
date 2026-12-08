@@ -23,6 +23,8 @@ import { ButtonLink } from '@/components/ui/Button';
 import { IndustryProductsTable } from '@/components/industry/IndustryProducts';
 import { toTableRows } from '@/lib/table-rows';
 import { RelatedArticles } from '@/components/blog/RelatedArticles';
+import { flavourGroupNote } from '@/lib/flavour-group-notes';
+import { fragranceGroupNote } from '@/lib/fragrance-group-notes';
 
 /**
  * Kategoriya/guruh FAQ: 1 ta ma'lumotdan hisoblangan savol (pozitsiyalar soni, yirik guruhlar)
@@ -31,13 +33,32 @@ import { RelatedArticles } from '@/components/blog/RelatedArticles';
  */
 export function categoryFaq(t: Translator, locale: AppLocale, category: string, group: string | null): FaqItem[] {
   const L = locale as Locale;
-  const total = queryCatalog({ categories: [category], groups: group ? [group] : [] }, L, 1).total;
+  const res = queryCatalog({ categories: [category], groups: group ? [group] : [], sort: 'popular' }, L, 6);
+  const total = res.total;
   const top = groupsFor(category, L)
     .slice(0, 4)
     .map((g) => `${g.label} (${g.count})`)
     .join(', ');
   const label = group ? `${groupName(group, L)} · ${categoryName(category, L)}` : categoryName(category, L);
+  // Guruh sahifasi: har guruhga xos savollar — texnologik izoh (mahsulot sahifasidagi tasdiqlangan
+  // umumiy matn, yangi da'vo yo'q) va ma'lumotdan olingan mashhur pozitsiyalar. Aks holda 29 × 3
+  // guruh sahifasining FAQ'i bir xil shablon bo'lardi.
+  const note = group ? (flavourGroupNote(category, group, L) ?? fragranceGroupNote(category, group, L)) : null;
+  const groupItems: FaqItem[] = group
+    ? [
+        ...(note ? [{ q: t('catseo.faqNoteQ', { group: groupName(group, L) }), a: note }] : []),
+        ...(res.cards.length
+          ? [
+              {
+                q: t('catseo.faqItemsQ', { group: groupName(group, L) }),
+                a: t('catseo.faqItemsA', { names: res.cards.map((c) => tr(c.name, L)).join(', ') }),
+              },
+            ]
+          : []),
+      ]
+    : [];
   return [
+    ...groupItems,
     {
       q: t('catseo.faqCountQ', { category: label }),
       a: group

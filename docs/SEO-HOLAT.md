@@ -3,6 +3,20 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-08 (kechki run)
+
+**Raqamlar (jonli):** sitemap **1482** (o'zgarmagan) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 · www/http → 301 ·
+robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 ·
+TTFB `/uz` ≈ 0.65–0.93 s · CI/IndexNow yashil · #77 jonli.
+
+**Qilingan:** guruh landinglari (29 × 3 til) FAQ'i shablon edi (son + namuna + yetkazish — hamma sahifada bir xil).
+Endi har guruhda 2 ta o'ziga xos savol (sahifada va `FAQPage` JSON-LD'da): "«guruh» bilan ishlashda nimaga e'tibor berish
+kerak?" — mahsulot sahifalaridagi tasdiqlangan texnologik izoh (`flavour/fragrance-group-notes`), va "qaysi pozitsiyalar
+kiradi?" — katalogdan 6 ta mashhur nom. Yangi da'vo yo'q. "Pishiriq uchun aromatizator" maqolasi (uz+ru) endi
+`/category/flavours/bakery` ga havola beradi → bakery sahifasida "Maqolalar" bloki paydo bo'ladi.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx) — o'zgarmagan.
+
 ## 2026-12-08 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **1482** (+4: #76 maqolalari, uz+ru) · 66 URL (60 tasodifiy + 6 yangi maqola): 0 muammo ·

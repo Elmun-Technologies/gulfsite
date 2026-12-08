@@ -113,6 +113,7 @@ const ALL_ARTICLES: BlogArticle[] = [
         ],
         links: [
           { path: '/industries/bakery', label: 'Nonvoyxona va pishiriq uchun aromatizatorlar' },
+          { path: '/category/flavours/bakery', label: 'Pishiriq aromatizatorlari: keks, pechene, non, solod' },
           { path: '/category/flavours', label: 'Oziq-ovqat aromatizatorlari katalogi' },
           { path: '/samples', label: 'Bepul namuna qutisi' },
         ],
@@ -151,6 +152,7 @@ const ALL_ARTICLES: BlogArticle[] = [
         ],
         links: [
           { path: '/industries/bakery', label: 'Ароматизаторы для хлебобулочных изделий и выпечки' },
+          { path: '/category/flavours/bakery', label: 'Ароматизаторы для выпечки: кекс, печенье, хлеб, солод' },
           { path: '/category/flavours', label: 'Каталог пищевых ароматизаторов' },
           { path: '/samples', label: 'Бесплатный набор образцов' },
         ],
