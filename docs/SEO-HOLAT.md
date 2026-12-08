@@ -3,6 +3,26 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-08 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **1482** (+4: #76 maqolalari, uz+ru) · 66 URL (60 tasodifiy + 6 yangi maqola): 0 muammo ·
+`/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 ·
+IndexNow kalit 200 · TTFB `/uz` ≈ 0.65–1.05 s · CI/IndexNow yashil.
+
+**Yangi (citation):** GFF katalog saytlarida jonli — yellowpages.uz (`/kompaniya/gulf-flavours-and-fragrances`) va goldenpages.uz
+(`company/?Id=125103`, "Ароматизаторы пищевые" ro'yxatida 2-o'rin, 17 kompaniya). Goldenpages kartochkasida tavsif va mahsulot yo'q.
+
+**Qilingan (GEO/entity):** Organization va LocalBusiness JSON-LD — `sameAs` ga ikkala katalog profili, `legalName`
+(kartochkalardagi yuridik nom), `alternateName` ga "GFF.UZ" (goldenpages nomi). `foundingDate: 2002` distribyutordan ota
+kompaniyaga (FZCO) ko'chirildi — avval AI "GFF Uzbekistan 2002 yilda tashkil topgan" deb o'qishi mumkin edi (noto'g'ri).
+`/llms.txt` — yuridik nom va "Kompaniya profillari" bo'limi. Profillar ro'yxati: `siteConfig.social.profiles`.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz).
+Raqobatchilarning o'z saytlari (aromaclassic.uz, aromaprem.uz, balerom.uz, elephantgroup.uz) ham SERP'da yo'q — so'rovlarni
+to'liq katalog saytlari egallagan, shuning uchun ulardagi kartochka sifati = ko'rinish. Goldenpages "Ароматизаторы пищевые":
+17 kompaniyadan faqat 1 tasida tavsif bor (FOODS IMPEX GROUP); prom.uz "Ароматизаторы…": 56 taklif / 20 sotuvchi, ko'pi
+"Нет в наличии". Aroma Classic (frantsuz brendi, muzqaymoq aromatizatori/stabilizatori + frizerlar) — mahsulotsiz kartochka.
+
 ## 2026-12-07 (kechki run)
 
 **Raqamlar (jonli):** sitemap **1478** (o'zgarmagan) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 · www/http → 301 ·

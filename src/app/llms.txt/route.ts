@@ -121,6 +121,11 @@ export async function GET(): Promise<Response> {
   lines.push(`- Telegram: ${siteConfig.social.telegram}`);
   lines.push(`- Instagram: ${siteConfig.social.instagram}`);
   lines.push(`- Manzil: ${c.addressEn}`);
+  lines.push(`- Yuridik nomi: ${siteConfig.brand.legalLocal}`);
+  lines.push('');
+
+  lines.push('## Kompaniya profillari (katalog saytlari)');
+  for (const url of siteConfig.social.profiles) lines.push(`- ${url}`);
   lines.push('');
 
   return new Response(lines.join('\n'), {
