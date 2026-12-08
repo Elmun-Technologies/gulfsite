@@ -66,9 +66,9 @@ yoki "нет в наличии"). Kartochkada albatta yozing: *bepul namuna quti
 | Google Business Profile | ⬜ | |
 | Yandex Business | ⬜ | |
 | 2GIS | ⬜ | |
-| goldenpages.uz | 🟡 | 2026-11-24: ariza moderatsiyaga yuborildi (4 rubrika); tasdiq e-mail kutilmoqda. 2026-12-07: hali SERP'da yo'q — kabinetda holatni tekshirish; "Ароматизаторы для безалкогольных напитков" (Id=104683) rubrikasini ham qo'shish (u yerda atigi 4 raqobatchi) |
+| goldenpages.uz | ✅ | 2026-12-08: jonli — https://www.goldenpages.uz/company/?Id=125103 ("GFF.UZ", 4 rubrika; "Ароматизаторы пищевые" ro'yxatida 2-o'rin). **Tavsif bo'sh, mahsulot yo'q** — §2 dagi RU tavsifni qo'shing; "Ароматизаторы для безалкогольных напитков" (Id=104683) rubrikasini ham qo'shing |
 | prom.uz | ⬜ | |
-| yellowpages.uz | 🟡 | 2026-11-24: ariza moderatsiyaga yuborildi (4 rubrika: ароматизаторы, парфюмерия, пищевые добавки, химсырьё); pochta indeksi va ОКЭД kiritilmadi; tasdiq kutilmoqda |
+| yellowpages.uz | ✅ | 2026-12-08: jonli — https://www.yellowpages.uz/kompaniya/gulf-flavours-and-fragrances ("Пищевые ароматизаторы / Ташкент", 3 teg). Manzilda "25" (saytda va goldenpages'da "25/1") — bir xil qiling |
 | Bing Places | ⬜ | |
 | top.uz | ⬜ | |
 | glotr.uz | 🟡 | 2026-11-24: faqat akkaunt va kartochka (mahsulotlar hali yo‘q): kabinet yaratildi (ID 41718), tavsif, manzil, 2 telefon, e-mail, Telegram saqlandi. Yo‘q: logotip, sayt maydoni (disabled), Sha 10–15 jadvali, mahsulotlar |

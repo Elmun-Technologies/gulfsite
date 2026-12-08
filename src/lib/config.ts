@@ -63,6 +63,9 @@ export const siteConfig = {
     full: 'Gulf Flavours & Fragrances',
     legal: 'Gulf Flavours & Fragrances FZCO',
     distributor: 'GFF Uzbekistan',
+    /** O'zbekistondagi yuridik shaxs (yellowpages/goldenpages kartochkalaridagi kabi) */
+    legalLocal: 'GULF FLAVOURS AND FRAGRANCES LLC',
+    /** Ota kompaniya (FZCO) tashkil topgan yil — distribyutorniki EMAS */
     since: 2002,
   },
 
@@ -133,6 +136,15 @@ export const siteConfig = {
     facebook: str('NEXT_PUBLIC_FACEBOOK'),
     /** Ota-brend sayti (sameAs, JSON-LD) */
     parent: str('NEXT_PUBLIC_PARENT_SITE', 'https://gulfflavours.ae'),
+    /**
+     * Kompaniyaning ommaviy katalog profillari (egasi ochgan, jonli tekshirilgan).
+     * JSON-LD `sameAs` va /llms.txt — AI qidiruv entity'ni shu manbalar bilan bog'laydi.
+     * Yangi profil (2GIS, Yandex Business, Google Business) ochilsa — shu ro'yxatga.
+     */
+    profiles: [
+      'https://www.yellowpages.uz/kompaniya/gulf-flavours-and-fragrances',
+      'https://www.goldenpages.uz/company/?Id=125103',
+    ],
   },
 
   business: {

@@ -130,13 +130,16 @@ export function buildMetadata(opts: BuildMetadataOptions): Metadata {
    JSON-LD
    ------------------------------------------------------------ */
 
+const ENTITY_ALT_NAMES = [SITE.brand.full, 'GFF', 'GFF Uzbekistan', 'GFF.UZ', 'Gulf Flavours Uzbekistan'];
+
 export function organizationLd(locale: AppLocale) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
     name: SITE.brand.distributor,
-    alternateName: [SITE.brand.full, 'GFF', 'GFF Uzbekistan'],
+    legalName: SITE.brand.legalLocal,
+    alternateName: ENTITY_ALT_NAMES,
     url: SITE_URL,
     // Google logo talabi: ≥112×112, kvadratga yaqin, crawl qilinadigan rastr
     logo: absoluteUrl('/icons/icon-512.png'),
@@ -151,6 +154,8 @@ export function organizationLd(locale: AppLocale) {
       '@type': 'Organization',
       name: SITE.brand.legal,
       url: 'https://gulfflavours.ae',
+      // 2002 — ota kompaniya (FZCO) yili; avval distribyutorga yozilgan edi (noto'g'ri fakt)
+      foundingDate: String(SITE.brand.since),
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Jebel Ali Free Zone, P.O. Box 18129',
@@ -180,16 +185,21 @@ export function organizationLd(locale: AppLocale) {
         availableLanguage: ['uz', 'ru', 'en'],
       },
     ],
-    sameAs: [
-      'https://gulfflavours.ae',
-      'https://gulfflavours.ru',
-      ...(SITE.social.telegram ? [SITE.social.telegram] : []),
-      ...(SITE.social.instagram ? [SITE.social.instagram] : []),
-      ...(SITE.social.linkedin ? [SITE.social.linkedin] : []),
-      ...(SITE.social.facebook ? [SITE.social.facebook] : []),
-    ].filter(Boolean),
-    foundingDate: String(SITE.brand.since),
+    sameAs: entitySameAs(),
   };
+}
+
+/** Organization va LocalBusiness uchun bir xil `sameAs` (entity mosligi). */
+function entitySameAs(): string[] {
+  return [
+    'https://gulfflavours.ae',
+    'https://gulfflavours.ru',
+    SITE.social.telegram,
+    SITE.social.instagram,
+    SITE.social.linkedin,
+    SITE.social.facebook,
+    ...SITE.social.profiles,
+  ].filter(Boolean);
 }
 
 export function localBusinessLd() {
@@ -198,6 +208,9 @@ export function localBusinessLd() {
     '@type': 'LocalBusiness',
     '@id': `${SITE_URL}/#localbusiness`,
     name: SITE.brand.distributor,
+    legalName: SITE.brand.legalLocal,
+    alternateName: ENTITY_ALT_NAMES,
+    sameAs: entitySameAs(),
     image: absoluteUrl(SITE.seo.ogImage),
     url: SITE_URL,
     telephone: SITE.contact.phonePrimary,
