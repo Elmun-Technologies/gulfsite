@@ -457,6 +457,8 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
   manba, to'qilgan da'vo yo'q), ruscha bo'lim va RU maqolalar, Telegram/Instagram.
 - **Mahsulot FAQ** (2026-12-09): `catalog/[slug]` oxirida 3–4 savol + `FAQPage` (qayerdan sotib olish, qo'llanish, doza, namuna) —
   faqat mahsulot ma'lumoti/config'dan. EN nomlarda tur bor ("Apple Flavour") → `{kind}` bo'sh; doza shablon bo'lsa savol yo'q.
+- **Mahsulot → blog** (2026-12-09): `catalog/[slug]` da "Mavzu bo'yicha maqolalar" (`RelatedArticles`, `path` ro'yxati: mahsulot →
+  guruh → kategoriya; `articlesLinkingTo` ro'yxatda oldingi yo'lni yuqori qo'yadi). uz/ru da 418/418 mahsulotda 2–3 maqola, EN'da blok yo'q.
 - **`/llms-full.txt`** (2026-11-29, `src/app/llms-full.txt/route.ts`) — butun katalog bitta faylda (ru, nomlar ru/en/uz):
   SKU, shakl, qadoq, haqiqiy doza (`doseRange`), mavjudlik, qo'llanish, `productFacts`. Sertifikat `features` va aroma
   kimyosining `form` i chiqarilmaydi (build-catalog shabloni) — haqiqiy ma'lumot kelguncha shunday qoldiring.
