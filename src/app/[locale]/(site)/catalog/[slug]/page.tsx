@@ -50,6 +50,7 @@ import { Section, SectionHeader } from '@/components/ui/SectionHeader';
 import { ButtonLink } from '@/components/ui/Button';
 import { Reveal } from '@/components/motion';
 import { Faq, type FaqItem } from '@/components/ui/Faq';
+import { RelatedArticles } from '@/components/blog/RelatedArticles';
 import { ProductGallery, type GallerySlide } from '@/components/product/ProductGallery';
 import { ProductInfoPanel } from '@/components/product/ProductInfoPanel';
 import { ProductStickyBar } from '@/components/product/ProductStickyBar';
@@ -466,6 +467,17 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </Section>
       ) : null}
+
+      {/* ============ MAQOLALAR (mahsulot → guruh → kategoriya bo'yicha mos maqola) ============ */}
+      <RelatedArticles
+        locale={locale}
+        t={t}
+        path={[
+          `/catalog/${product.slug}`,
+          `/category/${product.category}/${product.group}`,
+          `/category/${product.category}`,
+        ]}
+      />
 
       {/* ============ FAQ (AI/GEO) ============ */}
       {faqItems.length ? (

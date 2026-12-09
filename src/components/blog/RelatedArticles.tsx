@@ -1,5 +1,5 @@
 /**
- * "Mavzu bo'yicha maqolalar" — soha / kategoriya / guruh sahifasidan blogga
+ * "Mavzu bo'yicha maqolalar" — soha / kategoriya / guruh / mahsulot sahifasidan blogga
  * teskari ichki havola (server komponent). Faqat UZ va RU (blog tillari);
  * mos maqola bo'lmasa hech narsa render qilinmaydi.
  */
@@ -20,8 +20,9 @@ export function RelatedArticles({
 }: {
   locale: AppLocale;
   t: Translator;
-  /** `/uz`-siz yo'l: `/industries/bakery`, `/category/flavours/dairy` */
-  path: string;
+  /** `/uz`-siz yo'l: `/industries/bakery`, `/category/flavours/dairy`;
+   *  ro'yxat — aniqrog'i birinchi (mahsulot → guruh → kategoriya) */
+  path: string | readonly string[];
   prefix?: boolean;
   className?: string;
 }) {

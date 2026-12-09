@@ -3,6 +3,20 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-09 (kechki run)
+
+**Raqamlar (jonli):** sitemap **1486** (+4: #79 maqolalari endi jonli, uz+ru) · 64 URL (60 tasodifiy + 4 yangi maqola): 0 muammo ·
+`/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 ·
+IndexNow kalit 200 · TTFB `/uz` ≈ 0.75–1.36 s · CI yashil · #80 (mahsulot FAQPage) jonli. Ertalabki XATO (#79 deploy) o'z-o'zidan hal bo'ldi;
+#79 IndexNow run'i yiqilgani uchun 4 ta yangi URL IndexNow'ga qo'lda yuborildi (HTTP 200).
+
+**Qilingan (ichki havola):** mahsulot sahifalari (418 × uz/ru) blogga havola bermasdi — 34 ta maqolaga faqat blog ro'yxati, footer
+va guruh/soha landinglaridan yo'l bor edi. Endi har mahsulotda "Mavzu bo'yicha maqolalar": mahsulotning o'ziga → guruhiga →
+kategoriyasiga havola beruvchi maqolalar (406 ta mahsulotda 3 ta, 12 tasida 2 ta). Matn yangi emas — mavjud maqolalar.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz) — o'zgarmagan;
+"Gulf Flavours Uzbekistan" brend so'rovida ham sayt chiqmaydi (US indeks; yellowpages "Food flavors" rubrikasi chiqadi).
+
 ## 2026-12-09 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **1482** (o'zgarmagan — #79 deploy bo'lmagan) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 ·

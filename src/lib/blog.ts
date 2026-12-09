@@ -466,17 +466,21 @@ export function allBlogSlugs(): string[] {
  * teskari ichki havola: maqola → sahifa bor, endi sahifa → maqola ham.
  * `prefix` — `/category/flavours` uchun `/category/flavours/<guruh>` ga
  * havola beruvchilar ham olinadi. Avval aniq mos, keyin yangilari.
+ * `path` ro'yxat bo'lsa (mahsulot → guruh → kategoriya) — ro'yxatda oldinroq
+ * turgan, ya'ni aniqroq yo'lga havola beruvchi maqola yuqoriroq turadi.
  */
 export function articlesLinkingTo(
-  path: string,
+  path: string | readonly string[],
   locale: string,
   { prefix = false, limit = 3 }: { prefix?: boolean; limit?: number } = {},
 ): BlogArticle[] {
   if (!hasBlog(locale)) return [];
+  const targets = typeof path === 'string' ? [path] : path;
   const score = (a: BlogArticle): number => {
     const paths = a.text[locale].links.map((l) => l.path);
-    if (paths.includes(path)) return 2;
-    if (prefix && paths.some((x) => x.startsWith(`${path}/`))) return 1;
+    const i = targets.findIndex((p) => paths.includes(p));
+    if (i >= 0) return (targets.length - i) * 2;
+    if (prefix && targets.some((p) => paths.some((x) => x.startsWith(`${p}/`)))) return 1;
     return 0;
   };
   return ARTICLES.map((a) => ({ a, s: score(a) }))
