@@ -9,6 +9,10 @@
  *   01 · Qo'llanilishi  (ilova kartalari + navy dozirovka kapsulasi)
  *   02 · Texnik hujjatlar (chapda sarlavha, o'ngda hujjat qatorlari)
  *   03 · Birga tanlanadi (4 ta matnli kartochka)
+ *   FAQ  — "qayerdan sotib olish / qo'llanish / doza / namuna" (FAQPage JSON-LD):
+ *          AI yordamchilar ("ароматизатор X оптом Ташкент") javobni shu yerdan oladi.
+ *          Javoblar FAQAT mahsulot ma'lumotidan (artikul, mavjudlik, qadoq, doza,
+ *          ilovalar) va tasdiqlangan biznes shartlaridan (config) — yangi da'vo yo'q.
  *
  * Hamma matn lug'atdan, hamma son ma'lumotdan (§7.1, §10.1).
  */
@@ -21,7 +25,7 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import { LOCALES, makeT, normalizeLocale, type AppLocale } from '@/i18n';
 import { siteConfig } from '@/lib/config';
-import { buildMetadata, clipText, fitTitle, breadcrumbLd, productLd } from '@/lib/seo';
+import { buildMetadata, clipText, fitTitle, breadcrumbLd, faqLd, productLd } from '@/lib/seo';
 import { allProducts, getProductBySlug, relatedProducts } from '@/lib/catalog';
 import {
   ALL_GROUPS,
@@ -45,6 +49,7 @@ import { Breadcrumbs } from '@/components/ui/PageHead';
 import { Section, SectionHeader } from '@/components/ui/SectionHeader';
 import { ButtonLink } from '@/components/ui/Button';
 import { Reveal } from '@/components/motion';
+import { Faq, type FaqItem } from '@/components/ui/Faq';
 import { ProductGallery, type GallerySlide } from '@/components/product/ProductGallery';
 import { ProductInfoPanel } from '@/components/product/ProductInfoPanel';
 import { ProductStickyBar } from '@/components/product/ProductStickyBar';
@@ -192,6 +197,51 @@ export default async function ProductPage({ params }: Props) {
 
   const askHref = `/${locale}/contact?type=quote&product=${encodeURIComponent(product.sku)}`;
 
+  // FAQ — faqat aromatizator va atir kompozitsiyalari (saytdagi kategoriyalar)
+  const isFragrance = product.category === 'fragrances';
+  // EN nomlarida tur allaqachon bor ("Apple Flavour") — "Apple Flavour flavour" bo'lmasin
+  const nameHasKind = locale === 'en' && /flavou?r|fragrance/i.test(name);
+  const kindAcc = nameHasKind ? '' : t(isFragrance ? 'product.faqKindFragAcc' : 'product.faqKindFlavAcc');
+  const kindGen = nameHasKind ? '' : t(isFragrance ? 'product.faqKindFragGen' : 'product.faqKindFlavGen');
+  const formText = form ? tr(form.name, L) : product.form;
+  const dose = doseRange(product);
+  const faqItems: FaqItem[] =
+    product.category === 'flavours' || isFragrance
+      ? [
+          {
+            q: t('product.faqBuyQ', { kind: kindAcc, name }),
+            a: t('product.faqBuyA', {
+              name,
+              sku: product.sku,
+              stock: availabilityLabel(product.availability, t),
+              pack: product.packaging.join(', '),
+            }),
+          },
+          ...(apps.length
+            ? [
+                {
+                  q: t('product.faqUseQ', { kind: kindAcc, name }),
+                  a: t('product.faqUseA', {
+                    apps: apps.map((a) => a.label).join(', '),
+                    form: formText.charAt(0).toLocaleLowerCase(locale) + formText.slice(1),
+                    shelf: t('product.shelfLifeValue', { months: product.shelfLifeMonths }),
+                  }),
+                },
+              ]
+            : []),
+          ...(dose
+            ? [{ q: t('product.faqDoseQ', { kind: kindGen, name }), a: t('product.faqDoseA', { dose }) }]
+            : []),
+          {
+            q: t('product.faqSampleQ', { kind: kindGen, name }),
+            a: t('product.faqSampleA', {
+              max: siteConfig.business.sampleBoxMaxItems,
+              days: siteConfig.business.sampleDeliveryDays,
+            }),
+          },
+        ]
+      : [];
+
   return (
     <>
       <JsonLdGroup
@@ -208,6 +258,7 @@ export default async function ProductPage({ params }: Props) {
             ],
             locale,
           ),
+          ...(faqItems.length ? [faqLd(faqItems)] : []),
         ]}
       />
 
@@ -319,8 +370,8 @@ export default async function ProductPage({ params }: Props) {
         {/* dozirovka tavsiyasi — navy kapsula */}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-4 rounded-pill bg-navy py-[18px] pl-[clamp(20px,2.5vw,36px)] pr-[18px] max-tab:rounded-card max-tab:p-6 text-white">
           <span className="max-w-[620px] text-body-l">
-            {doseRange(product)
-              ? t('product.dosageAdvice', { dosage: doseRange(product) ?? '' })
+            {dose
+              ? t('product.dosageAdvice', { dosage: dose })
               : t('product.dosageAdviceRecipe')}
           </span>
           <ButtonLink
@@ -413,6 +464,19 @@ export default async function ProductPage({ params }: Props) {
               <ArrowRight size={18} aria-hidden />
             </ButtonLink>
           </div>
+        </Section>
+      ) : null}
+
+      {/* ============ FAQ (AI/GEO) ============ */}
+      {faqItems.length ? (
+        <Section>
+          <Faq
+            title={t('faq.title')}
+            items={faqItems}
+            moreLabel={t('faq.more')}
+            moreHref={`/${locale}/contact`}
+            firstOpen={false}
+          />
         </Section>
       ) : null}
 
