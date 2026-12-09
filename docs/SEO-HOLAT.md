@@ -3,6 +3,26 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-09 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **1482** (o'zgarmagan — #79 deploy bo'lmagan) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 ·
+www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 ·
+TTFB `/uz` ≈ 0.8–1.35 s · CI yashil.
+
+**XATO:** #79 (08-12 00:54 UTC merge) ~5 soatdan keyin ham jonli emas — 4 ta yangi maqola URL'i 404 (4/4 so'rov). Shu vaqtda
+(01:05–01:23 UTC) GitHub runner gulfflavours.uz:443 ga ulana olmadi → IndexNow workflow yiqildi. Coolify'da deploy holatini
+tekshirish / qo'lda Redeploy kerak.
+
+**Qilingan (GEO):** mahsulot sahifalarida (418 × 3 til) FAQ bloki + `FAQPage` JSON-LD: "«X» ni Toshkentda ulgurji qayerdan
+sotib olish mumkin?" (rasmiy distribyutor, artikul, mavjudlik, qadoq, narx so'rov bo'yicha), qo'llanish sohalari + yaroqlilik
+muddati + shakl, katalog dozasi (shablon doza bo'lsa savol chiqmaydi), bepul namuna (8 tagacha, 3 ish kuni). Hammasi mahsulot
+ma'lumoti va config'dan — yangi da'vo yo'q. ChatGPT/Bing "ароматизатор X оптом Ташкент" savoliga to'g'ridan-to'g'ri javob.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz).
+yellowpages "Food flavors / Tashkent" — GFF 9/9 (alifbo). prom.uz "Ароматизаторы…": 56 taklif / 20 sotuvchi (Balero 15),
+hech birida "в наличии", doza/qadoq yo'q. ASM GRUP (glotr): turk SELUZ otdushkalari, "200+ tur", narx ochiq (133–484 ming so'm),
+Click/Payme, KZ/KG/TJ ga yetkazish; doza/TDS/namuna yo'q.
+
 ## 2026-12-08 (kechki run)
 
 **Raqamlar (jonli):** sitemap **1482** (o'zgarmagan) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 · www/http → 301 ·
