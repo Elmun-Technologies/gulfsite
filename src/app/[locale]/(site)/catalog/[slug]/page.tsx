@@ -63,6 +63,13 @@ import { fragranceGroupNote } from '@/lib/fragrance-group-notes';
 const MAX_RELATED = 4;
 
 /**
+ * Nomda mahsulot turi bormi. EN nomlarda deyarli doim bor ("Apple Flavour");
+ * RU/UZ katalog nomlarida yo'q ("Клубника"), lekin admin qo'shgan nomda bo'lishi
+ * mumkin — "Ароматизатор «Ароматизатор X»" bo'lmasin.
+ */
+const KIND_IN_NAME = /flavou?r|fragrance|ароматизатор|отдушк|aromatizator|otdushka/i;
+
+/**
  * `true` — admin paneldan qo'shilgan mahsulot build'siz ham sahifaga ega
  * bo'ladi (birinchi so'rovda yaratiladi, keyin ISR keshida).
  *
@@ -108,12 +115,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const form = formLabel.charAt(0).toLocaleLowerCase(locale) + formLabel.slice(1);
   const dose = doseRange(product);
   const stock = availabilityLabel(product.availability, t);
+  // Title/snippet'da tur bo'lishi SHART: RU/UZ nomlari faqat ta'm/hid ("Говядина",
+  // "Мёд", "Клубника") — "Говядина оптом в Ташкенте" go'sht sotuvchisi sahifasidek
+  // o'qilardi, aromatizator "Клубника" va otdushka "Клубника" esa bir xil title'ga
+  // ega edi (17 juft dublikat). Qidiruv so'rovi — "ароматизатор клубника оптом".
+  const label = KIND_IN_NAME.test(name)
+    ? name
+    : t('seo.product.kindName', {
+        name,
+        kind: t(product.category === 'fragrances' ? 'seo.product.kindFrag' : 'seo.product.kindFlav'),
+      });
   // Shablon doza (qo'shimcha, komoditi — `lib/dosage.ts`) snippet'ga yozilmaydi
   const description = clipText(
     product.description?.[locale as Locale] ||
       (dose
-        ? t('seo.product.description', { name, form, dose, stock })
-        : t('seo.product.descriptionNoDose', { name, form, group: groupLabel || category, stock })),
+        ? t('seo.product.description', { name: label, form, dose, stock })
+        : t('seo.product.descriptionNoDose', { name: label, form, group: groupLabel || category, stock })),
     150,
   );
 
@@ -124,9 +141,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Tijoriy so'rov ("<nom> оптом Ташкент") birinchi; sig'masa — kategoriya.
     title: fitTitle(
       [
-        t('seo.product.title', { name }),
-        t('seo.product.titleShort', { name }),
+        t('seo.product.title', { name: label }),
+        t('seo.product.titleShort', { name: label }),
         `${name} — ${category}`,
+        label,
         groupLabel ? `${name} — ${groupLabel}` : '',
         `${name} — ${product.sku}`,
         name,
@@ -201,7 +219,7 @@ export default async function ProductPage({ params }: Props) {
   // FAQ — faqat aromatizator va atir kompozitsiyalari (saytdagi kategoriyalar)
   const isFragrance = product.category === 'fragrances';
   // EN nomlarida tur allaqachon bor ("Apple Flavour") — "Apple Flavour flavour" bo'lmasin
-  const nameHasKind = locale === 'en' && /flavou?r|fragrance/i.test(name);
+  const nameHasKind = KIND_IN_NAME.test(name);
   const kindAcc = nameHasKind ? '' : t(isFragrance ? 'product.faqKindFragAcc' : 'product.faqKindFlavAcc');
   const kindGen = nameHasKind ? '' : t(isFragrance ? 'product.faqKindFragGen' : 'product.faqKindFlavGen');
   const formText = form ? tr(form.name, L) : product.form;

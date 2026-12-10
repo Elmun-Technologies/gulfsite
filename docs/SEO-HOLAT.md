@@ -3,6 +3,28 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-10 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **1490** (+4: #82 maqolalari, uz+ru) · 64 URL (60 tasodifiy + 4 yangi maqola): 0 muammo ·
+**to'liq sweep 1490 URL:** hammasi 200, h1 = 1, description 50–160 · `/` → `/uz` 307 · www/http → 301 ·
+robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 ·
+TTFB `/uz` ≈ 0.45–0.7 s · CI/IndexNow yashil.
+
+**Topilgan (to'liq sweep):** RU/UZ mahsulot title'larida tur yo'q edi — "Говядина оптом в Ташкенте", "Мёд оптом…",
+"Mol go‘shti — Toshkentda ulgurji" (go'sht/asal sotuvchisi sahifasidek); aromatizator va otdushka bir xil nomli
+17 juft RU sahifada title aynan bir xil edi (Клубника, Персик, Лимон…). `/uz|ru/brochure` title 62 belgi.
+
+**Qilingan:** mahsulot title/description'iga tur qo'shildi (418 × uz/ru): "Ароматизатор «Клубника» оптом в Ташкенте",
+"Отдушка «Клубника» оптом в Ташкенте", "Qulupnay aromatizatori ulgurji", "Qulupnay hidi otdushkasi ulgurji".
+EN nomlarda tur bor edi — o'zgarmadi (faqat "Beverage Compound Base flavour"). Build: 0 dublikat, 0 title > 60.
+Brochure title ≤ 60.
+
+**Raqobat/AI:** 7 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz).
+Gerkules (prom.uz): 24 e'lon (Danisco zakvaskalari, emulgatorlar, ichimlik bazalari), hammasi "Нет в наличии", narx
+"договорная", sayt yo'q. VANILIN PLUS (yellowpages): mahalliy ishlab chiqaruvchi, mahsulot ro'yxati va sayt yo'q.
+TC Tashkent Chemicals (glotr) — qurilish kimyosi, aromatizator yo'q. GFF ustunligi: har pozitsiya alohida sahifa
+(mavjudlik, doza, qadoq, FAQ), bepul namuna — raqobatchilarda bularning hech biri yo'q.
+
 ## 2026-12-09 (kechki run)
 
 **Raqamlar (jonli):** sitemap **1486** (+4: #79 maqolalari endi jonli, uz+ru) · 64 URL (60 tasodifiy + 4 yangi maqola): 0 muammo ·
