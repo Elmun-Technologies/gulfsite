@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 import { LOCALE_META, type AppLocale } from '@/i18n';
 import { siteConfig, SITE_URL } from './config';
 import type { CatalogProduct } from './types';
-import { tr, CATEGORIES, ALL_GROUPS, APPLICATIONS, type Trilingual } from './taxonomy';
+import { tr, CATEGORIES, ALL_GROUPS, APPLICATIONS, FORMS, type Trilingual } from './taxonomy';
 import { productDescription } from './catalog-copy';
 import { productFacts } from './product-facts';
 import { hasRealDosage } from './dosage';
@@ -249,20 +249,43 @@ export function breadcrumbLd(items: { name: string; path: string }[], locale: Ap
   };
 }
 
-export function productLd(product: CatalogProduct, locale: AppLocale, categoryName?: string) {
+export interface ProductLdOptions {
+  categoryName?: string;
+  /**
+   * Turli nom ("Ароматизатор «Вишня»") — title bilan bir xil. RU/UZ katalog
+   * nomi faqat ta'm/hid ("Вишня", "Говядина"): JSON-LD'da yolg'iz turganda
+   * AI/qidiruv uni meva yoki go'sht mahsuloti deb tushunadi.
+   */
+  name?: string;
+  /** Sahifada ko'rinadigan tavsif (admin tavsifi ustuvor) — JSON-LD bilan mos */
+  description?: string;
+}
+
+export function productLd(product: CatalogProduct, locale: AppLocale, opts: ProductLdOptions = {}) {
   const cat = CATEGORIES.find((c) => c.id === product.category);
   const group = ALL_GROUPS.find((g) => g.id === product.group);
+  const plainName = tr(product.name, locale);
+  const name = opts.name || plainName;
   const description =
+    opts.description ||
     productFacts(product.slug, locale) ||
-    productDescription(product.category, tr(product.name, locale), product.applications, product.copyVariant, locale);
+    productDescription(product.category, plainName, product.applications, product.copyVariant, locale);
+  // Boshqa tillardagi nomlar — "cherry flavour" / "olcha aromatizatori" so'rovlari
+  // shu mahsulotga bog'lanishi uchun (entity matching)
+  const alternateName = Array.from(
+    new Set([plainName, product.name.ru, product.name.en, product.name.uz].map((n) => n?.trim()).filter(Boolean)),
+  ).filter((n) => n !== name);
+  const url = `${SITE_URL}/${locale}/catalog/${product.slug}`;
 
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
     // KANONIK manzil — `/catalog/<slug>` (eski `/product/<slug>` 308 bilan
     // shu yerga yo'naltirilgan), shuning uchun JSON-LD `@id` ham shu URL
-    '@id': `${SITE_URL}/${locale}/catalog/${product.slug}#product`,
-    name: tr(product.name, locale),
+    '@id': `${url}#product`,
+    url,
+    name,
+    ...(alternateName.length ? { alternateName } : {}),
     description,
     sku: product.sku,
     mpn: product.sku,
@@ -273,16 +296,19 @@ export function productLd(product: CatalogProduct, locale: AppLocale, categoryNa
       name: SITE.brand.legal,
       address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' },
     },
-    category: categoryName ?? tr(cat?.name, locale),
+    category: opts.categoryName ?? tr(cat?.name, locale),
+    // Qiymatlar sahifa tilida (avval RU sahifada "liquid" — xom id)
     additionalProperty: [
       { '@type': 'PropertyValue', name: 'Group', value: tr(group?.name, locale) },
-      { '@type': 'PropertyValue', name: 'Form', value: product.form },
+      { '@type': 'PropertyValue', name: 'Form', value: tr(FORMS.find((f) => f.id === product.form)?.name, locale, product.form) },
       // shablon doza (qo'shimcha, komoditi) JSON-LD'ga yozilmaydi — `lib/dosage.ts`
       ...(hasRealDosage(product)
         ? [{ '@type': 'PropertyValue' as const, name: 'Recommended dosage', value: `${product.dosage.min}-${product.dosage.max}%` }]
         : []),
       { '@type': 'PropertyValue', name: 'Shelf life', value: `${product.shelfLifeMonths} months` },
-      ...product.features.map((f) => ({ '@type': 'PropertyValue' as const, name: 'Feature', value: f })),
+      // `features` (halol, ISO, termostabil…) ATAYIN yozilmaydi: build-catalog.mjs
+      // ularni kategoriya shabloni sifatida beradi, mahsulotga tasdiqlanmagan —
+      // AI/qidiruvga sertifikat da'vosi sifatida uzatilmasin (llms-full.txt bilan bir xil qoida)
     ],
     // `offers` yo'q: narx e'lon qilinmaydi (B2B), Offer esa `price` siz Google'da
     // "Missing field 'price'" xatosi beradi. Product offers'siz ham to'g'ri.
