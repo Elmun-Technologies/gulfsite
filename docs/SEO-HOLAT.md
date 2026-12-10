@@ -3,6 +3,23 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-10 (kechki run)
+
+**Raqamlar (jonli):** sitemap **1490** (o'zgarmagan) · 60 ta tasodifiy URL: 0 muammo (200, canonical o'ziga, localhost yo'q,
+noindex yo'q, h1 = 1, title ≤ 60, hreflang) · `/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 ·
+`/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 · TTFB `/uz` ≈ 0.7–1.06 s · CI/IndexNow yashil · #83 jonli.
+
+**Topilgan:** mahsulot `Product` JSON-LD'da `name` turisiz edi ("Вишня", "Говядина" — title #83 da tuzatilgan, JSON-LD'da emas);
+`Form` xom id ("liquid") edi; `Feature` sifatida shablon sertifikat belgilari (halal, iso…) AI'ga uzatilardi — llms-full.txt
+ularni atayin chiqarmaydi.
+
+**Qilingan:** Product JSON-LD (418 × 3 til): `name` = title bilan bir xil turli nom ("Ароматизатор «Вишня»", "Olcha aromatizatori"),
+`alternateName` (uz/ru/en nomlari), `url`, `Form` sahifa tilida, tavsif sahifadagi bilan bir xil (admin tavsifi ustuvor);
+`features` JSON-LD'dan olib tashlandi (sahifadagi ko'rinish o'zgarmadi — egasi tasdig'i kutilmoqda).
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (prom.uz, yellowpages, goldenpages, glotr, top.uz, uzum, olx); `site:` so'rovi
+ham natija bermaydi (US indeks). prom.uz'da yangi nom: "Grand Flavour". Asosiy to'siq — tashqi signal (katalog kartochkalari).
+
 ## 2026-12-10 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **1490** (+4: #82 maqolalari, uz+ru) · 64 URL (60 tasodifiy + 4 yangi maqola): 0 muammo ·

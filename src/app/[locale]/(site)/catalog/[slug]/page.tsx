@@ -23,7 +23,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
-import { LOCALES, makeT, normalizeLocale, type AppLocale } from '@/i18n';
+import { LOCALES, makeT, normalizeLocale, type AppLocale, type Translator } from '@/i18n';
 import { siteConfig } from '@/lib/config';
 import { buildMetadata, clipText, fitTitle, breadcrumbLd, faqLd, productLd } from '@/lib/seo';
 import { allProducts, getProductBySlug, relatedProducts } from '@/lib/catalog';
@@ -68,6 +68,19 @@ const MAX_RELATED = 4;
  * mumkin — "Ароматизатор «Ароматизатор X»" bo'lmasin.
  */
 const KIND_IN_NAME = /flavou?r|fragrance|ароматизатор|отдушк|aromatizator|otdushka/i;
+
+/**
+ * Turli nom: "Ароматизатор «Клубника»" / "Qulupnay aromatizatori". Title,
+ * snippet va Product JSON-LD `name` — hammasi shu bitta manbadan.
+ */
+function kindLabel(name: string, category: string, t: Translator): string {
+  return KIND_IN_NAME.test(name)
+    ? name
+    : t('seo.product.kindName', {
+        name,
+        kind: t(category === 'fragrances' ? 'seo.product.kindFrag' : 'seo.product.kindFlav'),
+      });
+}
 
 /**
  * `true` — admin paneldan qo'shilgan mahsulot build'siz ham sahifaga ega
@@ -119,12 +132,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // "Мёд", "Клубника") — "Говядина оптом в Ташкенте" go'sht sotuvchisi sahifasidek
   // o'qilardi, aromatizator "Клубника" va otdushka "Клубника" esa bir xil title'ga
   // ega edi (17 juft dublikat). Qidiruv so'rovi — "ароматизатор клубника оптом".
-  const label = KIND_IN_NAME.test(name)
-    ? name
-    : t('seo.product.kindName', {
-        name,
-        kind: t(product.category === 'fragrances' ? 'seo.product.kindFrag' : 'seo.product.kindFlav'),
-      });
+  const label = kindLabel(name, product.category, t);
   // Shablon doza (qo'shimcha, komoditi — `lib/dosage.ts`) snippet'ga yozilmaydi
   const description = clipText(
     product.description?.[locale as Locale] ||
@@ -265,7 +273,7 @@ export default async function ProductPage({ params }: Props) {
     <>
       <JsonLdGroup
         items={[
-          productLd(product, locale, catLabel),
+          productLd(product, locale, { categoryName: catLabel, name: kindLabel(name, product.category, t), description }),
           breadcrumbLd(
             [
               { name: t('nav.home'), path: '/' },
