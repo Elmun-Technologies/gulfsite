@@ -3,6 +3,23 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-11 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **1494** (+4: #85 maqolalari, uz+ru) · 68 URL (60 tasodifiy + 8 so'nggi maqola): 0 muammo ·
+`/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 ·
+IndexNow kalit 200 · TTFB `/uz` ≈ 0.45–0.97 s · CI/IndexNow yashil. **Qisqa uzilish:** ~10:44–10:47 (Toshkent) bir nechta so'rov
+14–30 s dan keyin "Connection reset by peer" (boshqa saytlar shu tarmoqdan ochildi) — keyin 21/21 so'rov 200.
+
+**Qilingan (GEO/entity):** `/about` (3 til) — "Kompaniya haqida savollar" + `FAQPage`: O'zbekistondagi rasmiy distribyutor kim
+(yuridik nom, manzil), mahsulot qayerda ishlab chiqariladi (Jebel Ali, 2002 — ota kompaniya), katalog va yetkazish muddati,
+hamkorlik/narx (namuna → RFQ). Faqat config va mavjud sahifa matnlari. Meta description'dagi "С 2002 года, склад в Ташкенте"
+(distribyutor 2002-yildan degan ma'no) → "завод с 2002 года".
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz). prom.uz
+"Ароматизаторы…": 56 taklif / 20 sotuvchi, faqat 9 tasi "в наличии"; yangi: OOO Group Imperial ("Пищевые ароматизаторы", 200 000 so'mdan,
+mavjud), "ооо asia" (Tanamos). goldenpages'da ingichka rubrikalar ("Ароматизатор ванилин" — 4 kompaniya, "Отдушки для мыла" — 1,
+"Ароматизаторы для безалкогольных напитков" — 4) — GFF ularning hech birida yo'q (`docs/CITATIONS.md`).
+
 ## 2026-12-10 (kechki run)
 
 **Raqamlar (jonli):** sitemap **1490** (o'zgarmagan) · 60 ta tasodifiy URL: 0 muammo (200, canonical o'ziga, localhost yo'q,
