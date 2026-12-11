@@ -3,6 +3,20 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-11 (kechki run)
+
+**Raqamlar (jonli):** sitemap **1494** (o'zgarmagan) · 62 URL (60 tasodifiy + `/about` uz/ru): 0 muammo · `/` → `/uz` 307 ·
+www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 ·
+TTFB `/uz` ≈ 0.9–1.1 s · CI/IndexNow yashil · #86 (`/about` FAQPage) jonli.
+
+**Topilgan:** soha sahifalari (16 × 3 til) meta description'i jadval limitini son sifatida ko'rsatardi — "Напитки: 10 позиций
+в подборке", sahifa matni va FAQ'da esa haqiqiy son (210). Hamma sohada "10" (29–210 o'rniga).
+
+**Qilingan:** tavsifda sohadagi jami pozitsiya soni (`applicationCounts`) va "оптом в Ташкенте" boshiga: "Хлебобулочные и выпечка:
+114 позиций оптом в Ташкенте — например, …". Uzunlik 125–152.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, top.uz, olx) — o'zgarmagan.
+
 ## 2026-12-11 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **1494** (+4: #85 maqolalari, uz+ru) · 68 URL (60 tasodifiy + 8 so'nggi maqola): 0 muammo ·

@@ -94,8 +94,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const name = tr(taxon.name, locale as Locale);
   const picks = applicationProducts(slug, TABLE_LIMIT, locale as Locale);
-  // Har soha tavsifi noyob bo'lsin: sahifa jadvalidagi birinchi 3 ta haqiqiy pozitsiya
-  const positions = t.tp('plural.positions', picks.length);
+  // Har soha tavsifi noyob bo'lsin: sahifa jadvalidagi birinchi 3 ta haqiqiy pozitsiya.
+  // Son — sohadagi JAMI pozitsiya (sahifa matni va FAQ bilan bir xil), jadval limiti (10) emas.
+  const positions = t.tp('plural.positions', applicationCounts()[slug] ?? picks.length);
   const examples = picks.slice(0, 3).map((p) => tr(p.name, locale as Locale)).join(', ');
 
   return buildMetadata({
