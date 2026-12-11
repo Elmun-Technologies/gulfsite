@@ -17,14 +17,15 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, ShieldCheck } from 'lucide-react';
-import { LOCALES, makeT, normalizeLocale, type AppLocale } from '@/i18n';
+import { LOCALES, makeT, normalizeLocale, type AppLocale, type DictKey } from '@/i18n';
 import { siteConfig } from '@/lib/config';
-import { aboutLd, buildMetadata, breadcrumbLd } from '@/lib/seo';
+import { aboutLd, buildMetadata, breadcrumbLd, faqLd } from '@/lib/seo';
 import { productCount } from '@/lib/catalog';
 import { monogramCopy, publicAssetExists } from '@/lib/design';
 import { JsonLdGroup } from '@/components/seo/JsonLd';
 import { Breadcrumbs } from '@/components/ui/PageHead';
 import { Section, SectionHeader } from '@/components/ui/SectionHeader';
+import { Faq } from '@/components/ui/Faq';
 import { ButtonLink } from '@/components/ui/Button';
 import { MonogramStatic, Reveal, SplitLines } from '@/components/motion';
 import { cn } from '@/lib/utils';
@@ -109,11 +110,28 @@ export default async function AboutPage({ params }: Props) {
     },
   ];
 
+  // Kompaniya haqida FAQ (GEO: "GFF ning O'zbekistondagi distribyutori kim?") —
+  // faqat config va mavjud sahifa matnidagi faktlar, yangi da'vo yo'q.
+  const faqItems = [1, 2, 3, 4].map((n) => ({
+    q: t(`about.faq.q${n}` as DictKey),
+    a: t(`about.faq.a${n}` as DictKey, {
+      distributor: siteConfig.brand.distributor,
+      legalLocal: siteConfig.brand.legalLocal,
+      legal: siteConfig.brand.legal,
+      address,
+      year: siteConfig.brand.since,
+      count: positions,
+      max: biz.sampleBoxMaxItems,
+      days: biz.sampleDeliveryDays,
+    }),
+  }));
+
   return (
     <>
       <JsonLdGroup
         items={[
           aboutLd(locale),
+          faqLd(faqItems),
           breadcrumbLd(
             [
               { name: t('nav.home'), path: '/' },
@@ -324,6 +342,16 @@ export default async function AboutPage({ params }: Props) {
             ))}
           </div>
         </Reveal>
+      </Section>
+
+      {/* ============ FAQ — kompaniya haqida ============ */}
+      <Section>
+        <Faq
+          title={t('about.faqTitle')}
+          items={faqItems}
+          moreLabel={t('faq.more')}
+          moreHref={`/${locale}/contact`}
+        />
       </Section>
 
       {/* ============ CTA — 3 ta plitka ============ */}
