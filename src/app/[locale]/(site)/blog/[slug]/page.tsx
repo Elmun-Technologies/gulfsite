@@ -34,15 +34,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = getArticle(slug, locale);
   if (!article) return buildMetadata({ locale, title: '404', path: '/404', noIndex: true });
   const x = blogText(article, locale as Locale);
-  return buildMetadata({
+  const meta = buildMetadata({
     locale,
-    title: clipText(x.title, 42),
+    title: clipText(x.title, 60),
     description: clipText(x.description, 155),
     path: `/blog/${article.slug}`,
     type: 'article',
     publishedTime: article.published,
     languages: [...BLOG_LOCALES],
   });
+  // Shablon " — GFF Uzbekistan" (17 belgi) bilan ≤ 60 sig‘masa — sarlavhani “…” bilan
+  // kesmaymiz (kalit so‘z yo‘qoladi), brend qo‘shimchasisiz to‘liq beramiz.
+  if (x.title.length > 43) meta.title = { absolute: clipText(x.title, 60) };
+  return meta;
 }
 
 export default async function BlogArticlePage({ params }: Props) {
