@@ -392,8 +392,6 @@ export const ARTICLES_2026_12_F: BlogArticle[] = [
           },
         ],
         links: [
-          { path: '/catalog/hedione', label: 'Gedion — shaffof yasmin notasi' },
-          { path: '/catalog/iso-e-super', label: 'Iso E Super — yog‘ochli-anbar nota' },
           { path: '/category/fragrances/fine-fragrance', label: 'Tayyor atir kompozitsiyalari' },
           { path: '/industries/personal-care', label: 'Kosmetika va shaxsiy gigiyena uchun' },
           { path: '/industries/fabric-care', label: 'Kir yuvish vositalari uchun' },
@@ -517,8 +515,6 @@ export const ARTICLES_2026_12_F: BlogArticle[] = [
           },
         ],
         links: [
-          { path: '/catalog/hedione', label: 'Гедион — прозрачная жасминовая нота' },
-          { path: '/catalog/iso-e-super', label: 'Iso E Super — древесно-амбровая нота' },
           { path: '/category/fragrances/fine-fragrance', label: 'Готовые парфюмерные композиции' },
           { path: '/industries/personal-care', label: 'Для косметики и личной гигиены' },
           { path: '/industries/fabric-care', label: 'Для средств для стирки' },
