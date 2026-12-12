@@ -3,6 +3,25 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-12 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **1498** (+4: #88 maqolalari, uz+ru) · 72 URL (60 tasodifiy + 12 yangi maqola/mahsulot): 0 muammo ·
+`/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 ·
+IndexNow kalit 200 · TTFB `/uz` ≈ 0.64–0.84 s · CI/IndexNow yashil.
+
+**Topilgan:** guruh landinglari (27 × 3 til) meta description'i shablon va RU'da grammatik xato: "33 позиций", "21 позиций",
+"4 позиций", "2 позиций" (ko'plik qo'lda yozilgan); sahifadagi intro va "N позиций" belgisida ham shunday. Hammasida "со склада"
+da'vosi (16 ta pozitsiya "yangi").
+
+**Qilingan:** tavsif endi qidiruv shaklida va noyob: "Ароматизаторы «Сладкие и десерты» оптом в Ташкенте: 33 позиции — например,
+Бабл Гам, Ваниль, Ириска. Бесплатные образцы и документация." (3 misol — sahifa FAQ'idagi mashhur pozitsiyalar). Ko'plik `plural.positions`
+orqali (intro va belgida ham). 81 tavsif: 117–154 belgi, 0 dublikat, 0 kesilgan.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz) — o'zgarmagan.
+yellowpages "Пищевые ароматизаторы / Ташкент": GFF 9/9. ELEPHANT GROUP (prom.uz): ~3 sahifa e'lon (fermentlar, bo'yoqlar,
+otdushkalar), hammasi "Нет в наличии", "Цена договорная". ASM GRUP (glotr): otdushka narxi ochiq (≈414 ming so'm/kg), "в наличии",
+bepul yetkazish, Click/Payme, hid piramidasi (top/heart/base) — GFF otdushka sahifalarida nota tavsifi yo'q (ma'lumot kerak).
+
 ## 2026-12-11 (kechki run)
 
 **Raqamlar (jonli):** sitemap **1494** (o'zgarmagan) · 62 URL (60 tasodifiy + `/about` uz/ru): 0 muammo · `/` → `/uz` 307 ·
