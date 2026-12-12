@@ -102,7 +102,7 @@ export function CategoryLanding({
     ? t('catseo.groupIntro', {
         group: groupLabel ?? '',
         category: catLabel,
-        count: result.total,
+        positions: t.tp('plural.positions', result.total),
         max: siteConfig.business.sampleBoxMaxItems,
       })
     : t(`catseo.${category}.intro` as never);
@@ -123,7 +123,7 @@ export function CategoryLanding({
           <h1 className="m-0 text-h2 font-normal">{groupLabel ? `${groupLabel} · ${catLabel}` : catLabel}</h1>
           <p className="m-0 max-w-[680px] text-body-l leading-relaxed text-body">{intro}</p>
           <div className="flex flex-wrap gap-2">
-            <span className="cert-pill">{t('catseo.positions', { count: result.total })}</span>
+            <span className="cert-pill">{t.tp('plural.positions', result.total)}</span>
             <Link
               href={`/${locale}/catalog?categories=${category}${group ? `&groups=${group}` : ''}`}
               className="cert-pill no-underline hover:border-ink"

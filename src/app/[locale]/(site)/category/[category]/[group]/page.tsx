@@ -6,13 +6,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getDictionary, LOCALES, makeT, normalizeLocale, type AppLocale, type DictKey } from '@/i18n';
-import { buildMetadata, breadcrumbLd, collectionPageLd, faqLd } from '@/lib/seo';
+import { buildMetadata, breadcrumbLd, clipText, collectionPageLd, faqLd } from '@/lib/seo';
 import { CATEGORY_IMAGE, groupImage } from '@/lib/design';
 import { categoryIdsWithData, categoryName, fitTitle, groupName, groupsFor } from '@/lib/category-pages';
-import type { Locale } from '@/lib/taxonomy';
+import { tr, type Locale } from '@/lib/taxonomy';
 import { JsonLdGroup } from '@/components/seo/JsonLd';
 import { CategoryLanding, categoryFaq, categoryLdItems } from '@/components/catalog/CategoryLanding';
 import { ensureCatalog } from '@/lib/catalog-live';
+import { queryCatalog } from '@/lib/catalog';
 
 interface Props {
   params: Promise<{ locale: string; category: string; group: string }>;
@@ -46,19 +47,33 @@ function groupMetaTitle(locale: AppLocale, category: string, grp: string, cat: s
   return fitTitle(t(long as DictKey, { group: grp }), fitTitle(t(short as DictKey, { group: grp }), generic));
 }
 
+/**
+ * Guruh tavsifi (meta + CollectionPage JSON-LD): qidiruv shakli ("Ароматизаторы «Фруктовые»"),
+ * to'g'ri ko'plik ("33 позиции", avval "33 позиций") va sahifadagi FAQ bilan bir xil 3 ta mashhur
+ * pozitsiya — 27 × 3 guruh tavsifi shablon bo'lmasin. "Со склада" da'vosi yo'q (16 ta "yangi" pozitsiya bor).
+ */
+function groupDescription(locale: AppLocale, category: string, group: string, grp: string, cat: string): string {
+  const t = makeT(locale);
+  const L = locale as Locale;
+  const dict = getDictionary(locale) as unknown as Record<string, string>;
+  const short = `catseo.${category}.groupTitleShort`;
+  const kind = short in dict ? t(short as DictKey, { group: grp }) : `${grp} (${cat})`;
+  const res = queryCatalog({ categories: [category], groups: [group], sort: 'popular' }, L, 3);
+  const examples = res.cards.map((c) => tr(c.name, L)).join(', ');
+  return t('catseo.groupDescription', { kind, positions: t.tp('plural.positions', res.total), examples });
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   await ensureCatalog();
   const { locale: raw, category, group } = await params;
   const locale = normalizeLocale(raw);
-  const t = makeT(locale);
   const L = locale as Locale;
   const cat = categoryName(category, L);
   const grp = groupName(group, L);
-  const count = groupsFor(category, L).find((g) => g.id === group)?.count ?? 0;
   return buildMetadata({
     locale,
     title: groupMetaTitle(locale, category, grp, cat),
-    description: t('catseo.groupDescription', { group: grp, category: cat, count }).slice(0, 155),
+    description: clipText(groupDescription(locale, category, group, grp, cat), 155),
     path: `/category/${category}/${group}`,
     image: groupImage(group) ?? CATEGORY_IMAGE[category],
   });
@@ -73,7 +88,6 @@ export default async function GroupPage({ params }: Props) {
   const t = makeT(locale);
   const cat = categoryName(category, L);
   const grp = groupName(group, L);
-  const count = groupsFor(category, L).find((g) => g.id === group)?.count ?? 0;
 
   return (
     <>
@@ -91,7 +105,7 @@ export default async function GroupPage({ params }: Props) {
           collectionPageLd(
             locale,
             `${grp} · ${cat}`,
-            t('catseo.groupDescription', { group: grp, category: cat, count }),
+            groupDescription(locale, category, group, grp, cat),
             `/category/${category}/${group}`,
             categoryLdItems(category, group, locale),
           ),
