@@ -495,6 +495,7 @@ export const uz = {
   'blog.ctaQuote': 'Narx so‘rash',
   'blog.all': 'Barcha maqolalar',
   'blog.onTopic': 'Mavzu bo‘yicha maqolalar',
+  'blog.products': 'Mavzu bo‘yicha pozitsiyalar',
   'footer.terms': 'Foydalanish shartlari',
   'footer.rights': 'Barcha huquqlar himoyalangan.',
   'footer.disclaimer':

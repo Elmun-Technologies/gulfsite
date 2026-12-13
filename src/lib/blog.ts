@@ -16,6 +16,7 @@
  */
 
 import type { Locale } from './taxonomy';
+import { articleProductPaths } from './blog-products';
 import { ARTICLES_2026_11 } from './blog-articles-2026-11';
 import { ARTICLES_2026_11_B } from './blog-articles-2026-11-b';
 import { ARTICLES_2026_11_C } from './blog-articles-2026-11-c';
@@ -474,6 +475,7 @@ export function allBlogSlugs(): string[] {
  * havola beruvchilar ham olinadi. Avval aniq mos, keyin yangilari.
  * `path` ro'yxat bo'lsa (mahsulot → guruh → kategoriya) — ro'yxatda oldinroq
  * turgan, ya'ni aniqroq yo'lga havola beruvchi maqola yuqoriroq turadi.
+ * Maqolaning mahsulot ro'yxati (`blog-products.ts`) ham havola hisoblanadi.
  */
 export function articlesLinkingTo(
   path: string | readonly string[],
@@ -483,7 +485,7 @@ export function articlesLinkingTo(
   if (!hasBlog(locale)) return [];
   const targets = typeof path === 'string' ? [path] : path;
   const score = (a: BlogArticle): number => {
-    const paths = a.text[locale].links.map((l) => l.path);
+    const paths = [...a.text[locale].links.map((l) => l.path), ...articleProductPaths(a.slug)];
     const i = targets.findIndex((p) => paths.includes(p));
     if (i >= 0) return (targets.length - i) * 2;
     if (prefix && targets.some((p) => paths.some((x) => x.startsWith(`${p}/`)))) return 1;

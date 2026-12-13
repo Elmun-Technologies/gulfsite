@@ -466,6 +466,7 @@ export const en: Dict = {
   'blog.ctaQuote': 'Request a quote',
   'blog.all': 'All articles',
   'blog.onTopic': 'Related articles',
+  'blog.products': 'Related products',
   'footer.terms': 'Terms of use',
   'footer.rights': 'All rights reserved.',
   'footer.disclaimer':

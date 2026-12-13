@@ -3,6 +3,24 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-13 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **1498** (o'zgarmagan) · 60 ta tasodifiy URL: 0 muammo (200, canonical o'ziga, localhost yo'q,
+noindex yo'q, h1 = 1, title ≤ 60, hreflang) · `/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 ·
+`/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 · TTFB `/uz` ≈ 0.66–0.98 s · CI/IndexNow yashil.
+
+**Topilgan (ichki havola):** 40 ta maqoladan 38 tasi mahsulot sahifasiga havola bermasdi — "Ванилин и ванильный экстракт"
+12 ta vanil pozitsiyasiga olib bormasdi, vanil mahsulot sahifalarida esa bu maqola "Статьи по теме" da yo'q edi.
+
+**Qilingan:** `ARTICLE_PRODUCTS` (34 maqola → 171 pozitsiya, har birida ≤ 6): maqolada "Позиции по теме" bloki + BlogPosting
+`mentions` (Product `@id`), mahsulot sahifasida o'z mavzusidagi maqola birinchi. Umumiy maqolalar (turlar, doza, halol, saqlash,
+buyurtma) ro'yxatsiz.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz) — o'zgarmagan.
+BEST AROMA-TECH (goldenpages): sayt, mahsulot, narx, namuna — hech biri yo'q. prom.uz "Эфирные масла": 113 taklif / 23 sotuvchi,
+hammasi chakana (8–100 ml, Vivasan va h.k.). **Eslatma:** efir moylari 2026-12-01 dan saytda yo'q (`RETIRED_CATEGORIES`) —
+"эфирные масла оптом" so'rovi endi maqsad emas, monitoring ro'yxatidan chiqarish mumkin.
+
 ## 2026-12-12 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **1498** (+4: #88 maqolalari, uz+ru) · 72 URL (60 tasodifiy + 12 yangi maqola/mahsulot): 0 muammo ·
