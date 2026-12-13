@@ -23,7 +23,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
-import { LOCALES, makeT, normalizeLocale, type AppLocale, type Translator } from '@/i18n';
+import { LOCALES, makeT, normalizeLocale, type AppLocale } from '@/i18n';
 import { siteConfig } from '@/lib/config';
 import { buildMetadata, clipText, fitTitle, breadcrumbLd, faqLd, productLd } from '@/lib/seo';
 import { allProducts, getProductBySlug, relatedProducts } from '@/lib/catalog';
@@ -59,28 +59,15 @@ import { productFacts } from '@/lib/product-facts';
 import { doseRange } from '@/lib/dosage';
 import { flavourGroupNote } from '@/lib/flavour-group-notes';
 import { fragranceGroupNote } from '@/lib/fragrance-group-notes';
+import { KIND_IN_NAME, productKindLabel } from '@/lib/product-label';
 
 const MAX_RELATED = 4;
 
 /**
- * Nomda mahsulot turi bormi. EN nomlarda deyarli doim bor ("Apple Flavour");
- * RU/UZ katalog nomlarida yo'q ("Клубника"), lekin admin qo'shgan nomda bo'lishi
- * mumkin — "Ароматизатор «Ароматизатор X»" bo'lmasin.
+ * Turli nom ("Ароматизатор «Клубника»") — `lib/product-label.ts` (blog ham ishlatadi).
+ * KIND_IN_NAME: admin qo'shgan nomda tur bo'lsa "Ароматизатор «Ароматизатор X»" bo'lmasin.
  */
-const KIND_IN_NAME = /flavou?r|fragrance|ароматизатор|отдушк|aromatizator|otdushka/i;
-
-/**
- * Turli nom: "Ароматизатор «Клубника»" / "Qulupnay aromatizatori". Title,
- * snippet va Product JSON-LD `name` — hammasi shu bitta manbadan.
- */
-function kindLabel(name: string, category: string, t: Translator): string {
-  return KIND_IN_NAME.test(name)
-    ? name
-    : t('seo.product.kindName', {
-        name,
-        kind: t(category === 'fragrances' ? 'seo.product.kindFrag' : 'seo.product.kindFlav'),
-      });
-}
+const kindLabel = productKindLabel;
 
 /**
  * `true` — admin paneldan qo'shilgan mahsulot build'siz ham sahifaga ega

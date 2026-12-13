@@ -355,8 +355,14 @@ export function articleLd(opts: {
   headline: string;
   description: string;
   published: string;
+  /** Maqola ko'rsatgan katalog pozitsiyalari (`blog-products.ts`) — Product @id bilan bog'lanadi */
+  mentions?: { name: string; path: string }[];
 }) {
   const url = absoluteUrl(localizedPath(opts.locale, opts.path));
+  const mentions = (opts.mentions ?? []).map((m) => {
+    const u = absoluteUrl(localizedPath(opts.locale, m.path));
+    return { '@type': 'Product', '@id': `${u}#product`, name: m.name, url: u };
+  });
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -370,6 +376,7 @@ export function articleLd(opts: {
     image: [absoluteUrl(SITE.seo.ogImage)],
     author: { '@id': `${SITE_URL}/#organization` },
     publisher: { '@id': `${SITE_URL}/#organization` },
+    ...(mentions.length ? { mentions } : {}),
   };
 }
 

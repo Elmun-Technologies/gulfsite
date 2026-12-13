@@ -466,6 +466,7 @@ export const ru: Dict = {
   'blog.ctaQuote': 'Запросить цену',
   'blog.all': 'Все статьи',
   'blog.onTopic': 'Статьи по теме',
+  'blog.products': 'Позиции по теме',
   'footer.terms': 'Условия использования',
   'footer.rights': 'Все права защищены.',
   'footer.disclaimer':

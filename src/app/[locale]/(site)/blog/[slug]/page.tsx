@@ -11,7 +11,11 @@ import { ArrowUpRight } from 'lucide-react';
 import { LOCALES, makeT, normalizeLocale, type AppLocale } from '@/i18n';
 import { articleLd, buildMetadata, breadcrumbLd, clipText, faqLd } from '@/lib/seo';
 import { BLOG_LOCALES, allBlogSlugs, blogFaq, blogText, getArticle, hasBlog } from '@/lib/blog';
-import type { Locale } from '@/lib/taxonomy';
+import { tr, type Locale } from '@/lib/taxonomy';
+import { ARTICLE_PRODUCTS } from '@/lib/blog-products';
+import { getProductBySlug } from '@/lib/catalog';
+import { ensureCatalog } from '@/lib/catalog-live';
+import { productKindLabel } from '@/lib/product-label';
 import { JsonLdGroup } from '@/components/seo/JsonLd';
 import { Breadcrumbs } from '@/components/ui/PageHead';
 import { ButtonLink } from '@/components/ui/Button';
@@ -55,8 +59,15 @@ export default async function BlogArticlePage({ params }: Props) {
   const article = getArticle(slug, locale);
   if (!article) notFound();
   const t = makeT(locale);
-  const x = blogText(article, locale as Locale);
+  const L = locale as Locale;
+  const x = blogText(article, L);
   const faq = blogFaq(x);
+  // Maqola mavzusidagi katalog pozitsiyalari (yashirilgan/yo'q slug chiqmaydi — §4.13)
+  await ensureCatalog();
+  const products = (ARTICLE_PRODUCTS[article.slug] ?? []).flatMap((s) => {
+    const p = getProductBySlug(s);
+    return p ? [{ path: `/catalog/${p.slug}`, name: productKindLabel(tr(p.name, L), p.category, t) }] : [];
+  });
 
   const date = new Intl.DateTimeFormat(locale === 'ru' ? 'ru-RU' : 'uz-Latn-UZ', {
     year: 'numeric',
@@ -84,6 +95,7 @@ export default async function BlogArticlePage({ params }: Props) {
             headline: x.title,
             description: x.description,
             published: article.published,
+            mentions: products,
           }),
           ...(faq.length ? [faqLd(faq)] : []),
         ]}
@@ -149,6 +161,24 @@ export default async function BlogArticlePage({ params }: Props) {
               </li>
             ))}
           </ul>
+          {products.length ? (
+            <>
+              <span className="label pt-4">{t('blog.products')}</span>
+              <ul className="m-0 flex list-none flex-col gap-1 p-0">
+                {products.map((p) => (
+                  <li key={p.path}>
+                    <Link
+                      href={`/${locale}${p.path}`}
+                      className="flex items-baseline gap-2 py-1.5 text-[15px] leading-snug text-body no-underline transition-colors hover:text-ink"
+                    >
+                      <ArrowUpRight size={15} aria-hidden className="shrink-0 text-copper-dark" />
+                      {p.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
         </aside>
       </Section>
 
