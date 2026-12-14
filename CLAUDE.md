@@ -467,6 +467,16 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
   SKU, shakl, qadoq, haqiqiy doza (`doseRange`), mavjudlik, qo'llanish, `productFacts`. Sertifikat `features` va aroma
   kimyosining `form` i chiqarilmaydi (build-catalog shabloni) — haqiqiy ma'lumot kelguncha shunday qoldiring.
 
+### 4.16a H1 ↔ title va ildiz 404 tili (2026-12-14)
+
+- **Soha va guruh landinglarida H1 so'rov shaklida**: soha — `INDUSTRY_SEO_TITLE` (title bilan bir xil,
+  "Ароматизаторы для выпечки оптом"; avval faqat "Хлебобулочные и выпечка"), guruh — `catseo.<cat>.groupTitleShort`
+  ("Ароматизаторы «Хлеб и выпечка»"; avval "Хлеб и выпечка · Пищевые ароматизаторы").
+- **TUZOQ: ildiz `app/not-found.tsx` da `headers()`/`cookies()` ISHLATMANG** — u har sahifa daraxtining
+  not-found chegarasi, shuning uchun BUTUN sayt dinamik bo'lib qoladi (build jadvalida hamma route `ƒ`,
+  `Cache-Control: private, no-store`, ISR keshi yo'q). 404 ni so'rov tilida chizish shu usulda sinab ko'rildi
+  va qaytarildi; hozircha ildiz 404 doim `uz` (ma'lum kamchilik: `/ru/...` 404 o'zbekcha).
+
 ### 4.17 Coolify hodisasi: osilgan deploy → aralash versiyalar va 5xx (2026-11-22)
 
 - **Belgilar:** bir URL goh 200, goh 308/404 (har so'rovda boshqa konteyner javob beradi),
