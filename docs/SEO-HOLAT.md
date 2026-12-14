@@ -3,6 +3,26 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-14 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **1498** (o'zgarmagan) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 · www/http → 301 ·
+robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 ·
+TTFB `/uz` ≈ 0.45–1.4 s (oldin 0.66–0.98) · CI yashil.
+
+**Topilgan:** #92 (2 maqola, 00:54 UTC merge) 5 soatdan keyin ham jonli emas (4 URL → 404, sitemap +4 yo'q) — Coolify
+auto-deploy ishlamagan; IndexNow run'i shu payt `gulfflavours.uz:443` ga ulanolmay (connect timeout) yiqilgan.
+Soha (16) va guruh (27) landinglarida H1 kalit so'zsiz edi ("Хлебобулочные и выпечка", "Хлеб и выпечка · Пищевые ароматизаторы").
+Ildiz 404 `/ru/...` da ham o'zbekcha (headers() bilan tuzatish butun saytni dinamik qilardi — qaytarildi, CLAUDE.md §4.16a).
+
+**Qilingan:** H1 so'rov shaklida: soha — title bilan bir xil ("Ароматизаторы для выпечки оптом", "Отдушки для мыла, шампуней
+и косметики"), guruh — "Ароматизаторы «Хлеб и выпечка»" / "«Sharqona» otdushkalari" / "Fruit flavours". 43 × 3 til.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx) — o'zgarmagan.
+Brochem Trade (prom.uz): 15 pozitsiya (sorbitol, glitserin, askorbin kislota…), hammasi "Нет в наличии", "Цена договорная", sayt yo'q.
+Gerkules (prom.uz): ~24 aromatizator/bo'yoq/drojji, hammasi "Нет в наличии", faqat "доставка в Ташкент". glotr "ванилин"
+(Lazzatli Taom Ziravorlari): narx ochiq, lekin CAS/tozalik/kelib chiqish yo'q, kg narxi xato. GFF ustunligi: mavjudlik
+("На складе в Ташкенте"), doza va qo'llanish har kartochkada, bepul namuna — buni katalog saytlaridagi kartochkada ham ko'rsatish kerak.
+
 ## 2026-12-13 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **1498** (o'zgarmagan) · 60 ta tasodifiy URL: 0 muammo (200, canonical o'ziga, localhost yo'q,

@@ -107,6 +107,15 @@ export function CategoryLanding({
       })
     : t(`catseo.${category}.intro` as never);
 
+  // H1 — so'rov shaklida ("Ароматизаторы «Хлеб и выпечка»"), title'ning qisqa shakli bilan bir xil.
+  // Avval "Хлеб и выпечка · Пищевые ароматизаторы" edi. Matni yo'q (admin qo'shgan) kategoriya — eski shakl.
+  const shortKey = `catseo.${category}.groupTitleShort`;
+  const heading = groupLabel
+    ? t.raw(shortKey as never) !== shortKey
+      ? t(shortKey as never, { group: groupLabel })
+      : `${groupLabel} · ${catLabel}`
+    : catLabel;
+
   const crumbs = [
     { label: t('nav.home'), href: `/${locale}` },
     { label: t('nav.catalog'), href: `/${locale}/catalog` },
@@ -120,7 +129,7 @@ export function CategoryLanding({
       <Section gap={false} className="flex flex-wrap items-stretch gap-3 pt-4">
         <div className="flex min-w-0 flex-[1.4_1_520px] flex-col gap-5 rounded-block bg-panel p-[clamp(24px,4vw,56px)]">
           <Breadcrumbs items={crumbs} label={t('nav.catalog')} />
-          <h1 className="m-0 text-h2 font-normal">{groupLabel ? `${groupLabel} · ${catLabel}` : catLabel}</h1>
+          <h1 className="m-0 text-h2 font-normal">{heading}</h1>
           <p className="m-0 max-w-[680px] text-body-l leading-relaxed text-body">{intro}</p>
           <div className="flex flex-wrap gap-2">
             <span className="cert-pill">{t.tp('plural.positions', result.total)}</span>

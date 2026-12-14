@@ -128,6 +128,7 @@ export default async function IndustryPage({ params }: Props) {
   if (!taxon) notFound();
 
   const name = tr(taxon.name, L);
+  const heading = INDUSTRY_SEO_TITLE[slug] ? tr(INDUSTRY_SEO_TITLE[slug], L) : name;
   const copy = industryCopy(slug);
   if (!copy) notFound();
 
@@ -238,8 +239,11 @@ export default async function IndustryPage({ params }: Props) {
           />
 
           <div className="flex flex-col gap-6">
-            <h1 className="m-0 text-[clamp(39px,6vw,100px)] font-normal leading-[0.94] tracking-[-0.04em]">
-              {name}
+            {/* H1 — so'rov shaklida ("Ароматизаторы для выпечки оптом"), title bilan bir xil;
+                avval faqat soha nomi edi ("Хлебобулочные и выпечка") — kalit so'zsiz.
+                Matn uzunroq, shuning uchun o'lcham 100px → 72px */}
+            <h1 className="m-0 text-[clamp(34px,4.6vw,72px)] font-normal leading-[0.98] tracking-[-0.035em]">
+              {heading}
             </h1>
             <p className="m-0 max-w-[520px] text-body-l text-body">{tr(copy.intro, L)}</p>
 
