@@ -27,6 +27,36 @@ function win(): Win | null {
   return typeof window === 'undefined' ? null : (window as Win);
 }
 
+type Params = Record<string, string | number | boolean>;
+
+/**
+ * Meta Pixel standart hodisalari (reklama optimizatsiyasi va auditoriyalar uchun).
+ * `window.fbq` faqat cookie roziligidan keyin mavjud (Analytics.tsx) — rozilik yo'q bo'lsa
+ * hech narsa yuborilmaydi. Telefon/ism kabi shaxsiy ma'lumot yuborilmaydi.
+ * `eventID` = ariza raqami — kelajakda Conversions API bilan deduplikatsiya uchun.
+ */
+const META_EVENTS: Record<string, (p: Params) => [string, Params, string?]> = {
+  lead_submit: (p) => ['Lead', { content_name: String(p.lead_type ?? 'contact_form') }, p.lead_ref as string],
+  sample_submit: (p) => ['Lead', { content_name: 'sample_request', num_items: Number(p.count ?? 0) }, p.lead_ref as string],
+  phone_click: () => ['Contact', { content_name: 'phone' }],
+  whatsapp_click: () => ['Contact', { content_name: 'whatsapp' }],
+  telegram_click: () => ['Contact', { content_name: 'telegram' }],
+  email_click: () => ['Contact', { content_name: 'email' }],
+  brochure_download: (p) => ['ViewContent', { content_name: 'catalog_pdf', content_category: String(p.lang ?? '') }],
+  sample_add: (p) => ['AddToCart', { content_ids: String(p.sku ?? ''), content_type: 'product' }],
+  search: (p) => ['Search', { search_string: String(p.query ?? '') }],
+};
+
+function trackMeta(w: Win, name: string, params: Params) {
+  const map = META_EVENTS[name];
+  if (!map || typeof w.fbq !== 'function') return;
+  const [event, data, eventID] = map(params);
+  // content_ids Meta'da massiv bo'lishi kerak
+  const payload: Record<string, unknown> = data.content_ids ? { ...data, content_ids: [data.content_ids] } : data;
+  if (eventID) w.fbq('track', event, payload, { eventID });
+  else w.fbq('track', event, payload);
+}
+
 /** Umumiy hodisa yuborish */
 export function trackEvent(name: string, params: Record<string, string | number | boolean | undefined> = {}) {
   const w = win();
@@ -49,6 +79,7 @@ export function trackEvent(name: string, params: Record<string, string | number 
     if (YM_ID) {
       w.ym?.(YM_ID, 'reachGoal', name, clean);
     }
+    trackMeta(w, name, clean);
   } catch {
     /* analitika hech qachon asosiy oqimni buzmasligi kerak */
   }
