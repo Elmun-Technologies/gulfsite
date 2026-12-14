@@ -47,6 +47,8 @@ export const ARTICLE_PRODUCTS: Readonly<Record<string, readonly string[]>> = {
   'bubble-gum-paxta-qand-marshmallow-aromatizatorlari': ['bubble-gum', 'cotton-candy', 'marshmallow', 'sweet-gum', 'gum-royal', 'tutti-frutti'],
   'atir-kompozitsiyalari-yogochli-dengiz-gulli': ['sandal-supreme', 'cashmere-wood', 'ocean-rush', 'aqua-lily', 'wild-fern', 'velvet-rose'],
   'yongoq-aromatizatorlari-funduk-pista-bodom': ['hazelnut', 'pistachio', 'almond', 'walnut', 'peanut', 'cashewnut'],
+  'bulyon-shorva-va-lapsha-uchun-aromatizator': ['chicken', 'beef', 'lamb', 'mushroom', 'fried-onion', 'garlic'],
+  'energetik-ichimlik-va-kokteyl-aromatizatorlari': ['energy', 'energy-red-bull', 'mojito', 'blueberry-magarita', 'ginger-ale', 'grenadine'],
 };
 
 /** Maqola ko'rsatgan mahsulot yo'llari (`/catalog/<slug>`, til prefiksisiz) */
