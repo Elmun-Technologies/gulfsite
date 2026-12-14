@@ -105,6 +105,8 @@ function loadAll(ids: AnalyticsIds) {
     w._fbq = fbq;
     addScript('gff-fbq', 'https://connect.facebook.net/en_US/fbevents.js');
     w.fbq('init', ids.metaPixel);
+    // birinchi sahifa — keyingilarini trackPage() yuboradi (init o'zi PageView yubormaydi)
+    w.fbq('track', 'PageView');
   }
 
   if (ids.tiktok && !w.ttq && /^[A-Z0-9]+$/.test(ids.tiktok)) {

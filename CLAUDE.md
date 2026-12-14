@@ -413,6 +413,16 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
 
 ---
 
+### 4.13a Meta Pixel hodisalari (2026-12-14)
+
+- Piksel kodi `components/layout/Analytics.tsx` da (cookie roziligidan keyin), ID — **admin → Integratsiyalar**
+  (zaxira `NEXT_PUBLIC_META_PIXEL_ID`). Alohida `MetaPixel` komponenti/`<Script>` QO'SHMANG — piksel ikki marta
+  init bo'ladi, PageView ikkilanadi va rozilik chetlab o'tiladi.
+- Birinchi sahifa `PageView` i init'dan keyin yuboriladi (avval yo'qolardi), SPA o'tishlari — `trackPage()`.
+- Standart hodisalar `lib/analytics.ts → META_EVENTS` orqali `trackEvent()` dan: `lead_submit`/`sample_submit` → **Lead**
+  (faqat server OK'dan keyin, `eventID` = ariza raqami — CAPI deduplikatsiyasi uchun), telefon/WA/TG/e-mail → **Contact**,
+  katalog PDF → **ViewContent**, `sample_add` → **AddToCart**, `search` → **Search**. Yangi hodisani shu xaritaga qo'shing.
+
 ### 4.14 SEO auditi: canonical `localhost` ga qarab qolgan (2026-11-17)
 
 - **Topilma (jonli sayt, curl):** `https://gulfflavours.uz/uz` HTML'ida `canonical`,
