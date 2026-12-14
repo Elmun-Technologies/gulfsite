@@ -3,6 +3,23 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-14 (kechki run)
+
+**Raqamlar (jonli):** sitemap **1502** (+4: #92 maqolalari endi jonli) · **to'liq sweep 1502 URL:** 1501 × 200, h1 = 1,
+description 70–155, 0 dublikat description (1 ta "connection reset", qayta so'rovda 200) · 64 URL tekshiruvi: 0 muammo ·
+`/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 ·
+IndexNow kalit 200 · TTFB `/uz` ≈ 0.44–0.94 s · CI/IndexNow yashil. #92 ning 4 URL'i IndexNow'ga qo'lda yuborildi (HTTP 200).
+
+**Topilgan (sweep):** #93 dan keyin 5 juft title (va H1) aynan bir xil — kannibalizatsiya: RU soha ↔ blog maqolasi
+("Ароматизаторы для кондитерских изделий / молочной продукции / снеков и чипсов"), EN soha ↔ guruh landingi
+("Bakery / Beverage flavours wholesale").
+
+**Qilingan:** soha title/H1 tijoriy shaklda va noyob: "Кондитерские ароматизаторы оптом", "Ароматизаторы для молочной
+продукции оптом", "Ароматизаторы для снеков и чипсов оптом", "Bakery & pastry flavours wholesale", "Drink & beverage flavours
+wholesale". Maqola (ma'lumot) va guruh (tor ro'yxat) sahifalari o'zgarmadi. Qoida `lib/industry-seo.ts` da.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz) — o'zgarmagan.
+
 ## 2026-12-14 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **1498** (o'zgarmagan) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 · www/http → 301 ·

@@ -9,6 +9,10 @@
  *
  * Qoida: har biri ≤ 43 belgi (+ " — GFF Uzbekistan" = 60, §13.1).
  * Tekshiruv: `npm run audit:seo` title uzunligini (≤ 60) o'lchaydi.
+ *
+ * Qoida 2 (2026-12-14): title blog maqolasi (`lib/blog*.ts`) yoki guruh landingi
+ * (`catseo.*.groupTitle`) bilan AYNAN bir xil bo'lmasin — bitta so'rovga ikki sahifa
+ * raqobatlashadi. Soha sahifasi tijoriy ("оптом"), maqola — ma'lumot beruvchi.
  */
 import type { Trilingual } from './taxonomy';
 
@@ -19,13 +23,13 @@ export const FRAGRANCE_INDUSTRIES = new Set(['personal-care', 'home-care', 'fabr
 export const RAW_INDUSTRIES = new Set(['flavour-base', 'fragrance-base']);
 
 export const INDUSTRY_SEO_TITLE: Record<string, Trilingual> = {
-  bakery: { uz: 'Pishiriqlar uchun aromatizatorlar ulgurji', ru: 'Ароматизаторы для выпечки оптом', en: 'Bakery flavours wholesale' },
-  confectionery: { uz: 'Konditer mahsulotlari uchun aromatizator', ru: 'Ароматизаторы для кондитерских изделий', en: 'Confectionery flavours supplier' },
-  dairy: { uz: 'Sut mahsulotlari uchun aromatizatorlar', ru: 'Ароматизаторы для молочной продукции', en: 'Dairy flavours supplier' },
+  bakery: { uz: 'Pishiriqlar uchun aromatizatorlar ulgurji', ru: 'Ароматизаторы для выпечки оптом', en: 'Bakery & pastry flavours wholesale' },
+  confectionery: { uz: 'Konditer mahsulotlari uchun aromatizator', ru: 'Кондитерские ароматизаторы оптом', en: 'Confectionery flavours supplier' },
+  dairy: { uz: 'Sut mahsulotlari uchun aromatizatorlar', ru: 'Ароматизаторы для молочной продукции оптом', en: 'Dairy flavours supplier' },
   icecream: { uz: 'Muzqaymoq uchun aromatizatorlar', ru: 'Ароматизаторы для мороженого оптом', en: 'Ice cream flavours wholesale' },
-  beverages: { uz: 'Ichimliklar uchun aromatizatorlar ulgurji', ru: 'Ароматизаторы для напитков оптом', en: 'Beverage flavours wholesale' },
+  beverages: { uz: 'Ichimliklar uchun aromatizatorlar ulgurji', ru: 'Ароматизаторы для напитков оптом', en: 'Drink & beverage flavours wholesale' },
   sauces: { uz: 'Souslar uchun aromatizatorlar', ru: 'Ароматизаторы для соусов и заправок', en: 'Flavours for sauces and dressings' },
-  snacks: { uz: 'Snek va chipslar uchun aromatizatorlar', ru: 'Ароматизаторы для снеков и чипсов', en: 'Snack and cereal flavours' },
+  snacks: { uz: 'Snek va chipslar uchun aromatizatorlar', ru: 'Ароматизаторы для снеков и чипсов оптом', en: 'Snack and cereal flavours' },
   meat: { uz: 'Go‘sht va kolbasa uchun aromatizatorlar', ru: 'Ароматизаторы для мяса и колбас', en: 'Flavours for meat and sausages' },
   canned: { uz: 'Konserva uchun aromatizatorlar', ru: 'Ароматизаторы для консервации', en: 'Flavours for canned foods' },
   horeca: { uz: 'HoReCa uchun aromatizatorlar', ru: 'Ароматизаторы для HoReCa и кейтеринга', en: 'Flavours for HoReCa and catering' },
