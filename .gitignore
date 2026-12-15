@@ -60,3 +60,6 @@ yarn-error.log*
 public/fonts/
 .lighthouse/
 lh-reports/
+
+# build xeshi (scripts/build-hash.mjs, prepare:assets yaratadi)
+/public/version.txt

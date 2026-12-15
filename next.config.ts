@@ -94,6 +94,14 @@ const nextConfig: NextConfig = {
         source: '/api/:path*',
         headers: [{ key: 'Cache-Control', value: 'no-store, max-age=0' }],
       },
+      {
+        // Build xeshi (scripts/build-hash.mjs) — deploy tekshiruvi uchun, indekslanmaydi
+        source: '/version.txt',
+        headers: [
+          { key: 'Cache-Control', value: 'no-store, max-age=0' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
+        ],
+      },
     ];
   },
 

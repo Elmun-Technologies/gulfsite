@@ -3,6 +3,20 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-15 (kechki run)
+
+**Raqamlar (jonli):** sitemap **1502** (o'zgarmagan) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 · www/http → 301 ·
+robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 ·
+TTFB `/uz` ≈ 0.65–0.85 s · CI/IndexNow yashil.
+
+**XATO davom etmoqda:** deploy 14-dek ~06 UTC dan beri to'xtagan — #94 (Meta Pixel) jonli, #95, #96, #97 emas (#96 maqolalari
+4/4 × 2 → 404, katalog title eski). IndexNow workflow'lari esa "yashil" bo'lib eski sitemap'ni yuborgan — muammo ko'rinmagan.
+
+**Qilingan:** deploy tekshiruvi — build `public/version.txt` ga `src/` xeshini yozadi; IndexNow workflow'i jonli xesh = commit
+xeshi bo'lishini 45 daqiqa kutadi, bo'lmasa qizil ("Deploy jonli emas") va eski sahifalarni yubormaydi (CLAUDE.md §4.17).
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz) — o'zgarmagan.
+
 ## 2026-12-15 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **1502** (o'zgarmagan — #96 jonli emas) · **to'liq sweep 1502 URL:** hammasi 200, 0 dublikat
