@@ -49,6 +49,8 @@ export const ARTICLE_PRODUCTS: Readonly<Record<string, readonly string[]>> = {
   'yongoq-aromatizatorlari-funduk-pista-bodom': ['hazelnut', 'pistachio', 'almond', 'walnut', 'peanut', 'cashewnut'],
   'bulyon-shorva-va-lapsha-uchun-aromatizator': ['chicken', 'beef', 'lamb', 'mushroom', 'fried-onion', 'garlic'],
   'energetik-ichimlik-va-kokteyl-aromatizatorlari': ['energy', 'energy-red-bull', 'mojito', 'blueberry-magarita', 'ginger-ale', 'grenadine'],
+  'desert-aromatizatorlari-chizkeyk-tiramisu-krem-bryule': ['cheesecake', 'tiramisu', 'creme-brulee', 'vanilla-custard', 'blueberry-cheesecake', 'kulfi'],
+  'qovun-va-tarvuz-aromatizatorlari': ['melon', 'melon-honey-dew', 'melon-cantaloupe', 'musk-melon', 'watermelon', 'sweet-watermelon'],
 };
 
 /** Maqola ko'rsatgan mahsulot yo'llari (`/catalog/<slug>`, til prefiksisiz) */
