@@ -11,7 +11,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BookOpen } from 'lucide-react';
-import { LOCALES, makeT, normalizeLocale, type AppLocale } from '@/i18n';
+import { LOCALES, makeT, normalizeLocale, type AppLocale, type Translator } from '@/i18n';
 import { siteConfig } from '@/lib/config';
 import { buildMetadata, breadcrumbLd, collectionPageLd } from '@/lib/seo';
 import { countActive, productCount, queryCatalog, paramsToFilters } from '@/lib/catalog';
@@ -58,6 +58,14 @@ function toSearchParams(sp: Record<string, string | string[] | undefined>): URLS
   return out;
 }
 
+/** Katalog meta-tavsifi: pozitsiyalar soni va namuna limiti ma'lumotdan (§7.1). */
+function catalogDescription(t: Translator): string {
+  return t('seo.catalog.description', {
+    positions: t.tp('plural.positions', productCount()),
+    max: siteConfig.business.sampleBoxMaxItems,
+  });
+}
+
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   await ensureCatalog();
   const { locale: raw } = await params;
@@ -74,11 +82,11 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 
   const title = cats.length
     ? `${cats.join(', ')} — ${t('nav.catalog')}`
-    : t('seo.catalog.title', { count: productCount() });
+    : t('seo.catalog.title');
 
   const description = filters.q.trim()
     ? t('seo.search.description', { q: filters.q.trim(), count: result.total })
-    : t('seo.catalog.description');
+    : catalogDescription(t);
 
   // Kanonik URL faqat oq ro'yxatdagi parametrlardan: kategoriya (o'z title'i
   // bor) va sahifa raqami. utm/fbclid/sort/axlat kalitlar alohida kanonik
@@ -269,7 +277,7 @@ export default async function CatalogPage({ params, searchParams }: Props) {
           collectionPageLd(
             locale,
             t('nav.catalog'),
-            t('seo.catalog.description'),
+            catalogDescription(t),
             `/${locale}/catalog`,
             result.cards.map((c) => ({ slug: c.slug, name: c.name })),
           ),
