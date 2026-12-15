@@ -9,7 +9,7 @@
     "start": "node scripts/start.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "prepare:assets": "node scripts/copy-fonts.mjs && node scripts/prepare-design-assets.mjs && node scripts/build-og-image.mjs && node scripts/build-catalog.mjs",
+    "prepare:assets": "node scripts/build-hash.mjs --write && node scripts/copy-fonts.mjs && node scripts/prepare-design-assets.mjs && node scripts/build-og-image.mjs && node scripts/build-catalog.mjs",
     "catalog:build": "node scripts/build-catalog.mjs",
     "postinstall": "node scripts/copy-fonts.mjs",
     "start:next": "next start",

@@ -2,6 +2,11 @@ name: IndexNow
 
 # main'ga merge'dan keyin Coolify deploy tugashini kutib, sitemap'dagi URL'larni
 # IndexNow (Bing/Yandex) ga yuboradi. Haftalik — to'liq qayta yuborish.
+#
+# Deploy tekshiruvi: jonli /version.txt shu commit'ning build xeshiga
+# (scripts/build-hash.mjs) teng bo'lishini 45 daqiqagacha kutadi. Teng bo'lmasa
+# workflow QIZIL — Coolify deploy to'xtagan (avval kunlab sezilmay qolgan) — va
+# eski sahifalar IndexNow'ga yuborilmaydi.
 
 on:
   push:
@@ -20,15 +25,26 @@ concurrency:
 jobs:
   submit:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Deploy'ni kutish va yuborish
+      - name: Deploy jonli bo'lishini kutish
+        if: github.event_name == 'push'
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then sleep 600; fi
+          want=$(node scripts/build-hash.mjs)
+          echo "Kutilgan build xeshi: $want"
+          for i in $(seq 45); do
+            live=$(curl -fsS --max-time 20 https://gulfflavours.uz/version.txt 2>/dev/null | tr -d '[:space:]' || true)
+            if [ "$live" = "$want" ]; then echo "Deploy jonli ($i daqiqada)"; exit 0; fi
+            echo "jonli: '${live:-yo‘q}' — kutamiz ($i/45)"; sleep 60
+          done
+          echo "::error title=Deploy jonli emas::45 daqiqadan keyin ham gulfflavours.uz/version.txt = '${live:-yo‘q}', kutilgan $want. Coolify'da deploy holatini tekshiring (Redeploy)."
+          exit 1
+      - name: IndexNow'ga yuborish
+        run: |
           for i in 1 2 3 4 5 6; do
             node scripts/indexnow.mjs && exit 0
             echo "Kalit fayli hali jonli emas — 3 daqiqa kutamiz ($i/6)"; sleep 180

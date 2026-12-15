@@ -503,6 +503,12 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
   Bing Webmaster ulangan (GSC importi, meta kod kerak emas — panelda qizil qolishi normal).
 - **Eski fly ilovasi** `gff-uzbekistan` (fly.io, alibazarmedia akkaunti): ommaviy sahifalar gulfflavours.uz'ga 308;
   Telegram webhook endi gulfflavours.uz'da. Volume'da eski arizalar bo'lishi mumkin (ular Telegram guruhiga ham ketgan).
+- **Jonli versiya = main? (2026-12-15):** build `public/version.txt` ga `src/` xeshini yozadi
+  (`scripts/build-hash.mjs`, `prepare:assets` ning birinchi qadami; `catalog.json` va `*.md` hisobga olinmaydi).
+  IndexNow workflow'i merge'dan keyin `https://gulfflavours.uz/version.txt` = `node scripts/build-hash.mjs`
+  bo'lishini 45 daqiqa kutadi — bo'lmasa **QIZIL** ("Deploy jonli emas" — Coolify'da Redeploy) va IndexNow
+  yuborilmaydi. Qo'lda: `curl -s https://gulfflavours.uz/version.txt; node scripts/build-hash.mjs` — teng bo'lishi shart.
+  Sabab: deploy bir necha marta jim to'xtadi (#95–#97 bir kundan ortiq jonli bo'lmadi), IndexNow eski sahifalarni yuborardi.
 - **Deploy'dan keyin tekshiruv** (bitta versiya ishlashi):
   ```bash
   for i in $(seq 10); do curl -s -o /dev/null -w '%{http_code} ' https://gulfflavours.uz/google0d999169f3dd0459.html; done  # hammasi 200
