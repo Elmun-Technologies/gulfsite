@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata({
     locale,
     title: t('seo.industries.title', { count }),
-    description: t('seo.industries.description'),
+    description: t('seo.industries.description', { count }),
     path: '/industries',
     image: '/images/industries.jpg',
   });

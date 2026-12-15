@@ -3,6 +3,28 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-15 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **1502** (o'zgarmagan — #96 jonli emas) · **to'liq sweep 1502 URL:** hammasi 200, 0 dublikat
+description · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 ·
+`/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 · TTFB `/uz` ≈ 0.72–1.18 s · CI/IndexNow yashil.
+Ichki havola: 1254 mahsulot sahifasining har biriga kamida 4 ta kiruvchi havola (orfan yo'q).
+
+**Topilgan:** **deploy osilgan** — #95 (14-dek 17:48 UTC) va #96 (15-dek 00:57 UTC) jonli emas: #96 maqolalari 404,
+#95 title tuzatishlari ko'rinmaydi (5 juft dublikat title hamon jonli). #93 jonli → oxirgi deploy ~14-dek ertalab.
+Hub sahifalar meta'si so'rovsiz: katalog "Каталог ароматизаторов — 418 позиций" ("отдушки", "оптом" yo'q), sohalar indeksi
+description 76–87 belgi.
+
+**Qilingan:** katalog title/description (3 til): "Каталог ароматизаторов и отдушек оптом", tavsifda soni va namuna limiti
+ma'lumotdan (`plural.positions`, `sampleBoxMaxItems`) — CollectionPage JSON-LD ham shu matn; sohalar indeksi description
+146–151 belgi (soha soni + yo'nalishlar).
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz).
+prom.uz "Мыловарение": 64 e'lon / 7 sotuvchi, otdushkalarning deyarli hammasi "Нет в наличии" (ELEPHANT GROUP 45 ta,
+Shalimar Di. Iberchem 5 ta, CROCUS FLAVOUR INGRIDIENTS, Silk, SNAC); faqat ASM GRUP narx ochiq. goldenpages "Отдушки": 4 kompaniya
+(FIRSOV AND TRADE PARTNERS, ASM-GRUP, EUROSNAB, FRAGRANCES). **EUROSNAB goldenpages'da 30 ta rubrikada** (ароматизаторы ванилин,
+фруктовые, молочные, для напитков, отдушки…) — GFF faqat bitta kartochkada; rubrikalarni kengaytirish eng arzon citation yutug'i.
+
 ## 2026-12-14 (kechki run)
 
 **Raqamlar (jonli):** sitemap **1502** (+4: #92 maqolalari endi jonli) · **to'liq sweep 1502 URL:** 1501 × 200, h1 = 1,
