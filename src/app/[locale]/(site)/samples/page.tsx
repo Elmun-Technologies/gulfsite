@@ -53,9 +53,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return buildMetadata({
     locale,
-    title: t('seo.samples.title', { max: biz.sampleBoxMaxItems }),
+    title: t('seo.samples.title'),
     description: t('seo.samples.description', {
       max: biz.sampleBoxMaxItems,
+      from: biz.sampleMinVolume,
+      to: biz.sampleMaxVolume,
       days: biz.sampleDeliveryDays,
     }),
     path: '/samples',
