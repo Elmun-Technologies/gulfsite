@@ -48,12 +48,12 @@ const CATEGORY_DEFS: Taxon[] = [
     color: '#0e7c6b',
     order: 1,
     name: {
-      uz: "Oziq-ovqat aromatizatorlari",
+      uz: 'Oziq-ovqat aromatizatorlari',
       ru: 'Пищевые ароматизаторы',
       en: 'Food flavours',
     },
     hint: {
-      uz: "Ta'm va hid beruvchi konsentratlar — 4000+ retseptura",
+      uz: 'Ta’m va hid beruvchi konsentratlar — 4000+ retseptura',
       ru: 'Концентраты вкуса и аромата — более 4000 рецептур',
       en: 'Taste & aroma concentrates — 4,000+ formulations',
     },
@@ -75,9 +75,9 @@ const CATEGORY_DEFS: Taxon[] = [
     icon: 'ingredient',
     color: '#b8891f',
     order: 3,
-    name: { uz: "Oziq-ovqat qo'shimchalari", ru: 'Пищевые добавки', en: 'Food ingredients & additives' },
+    name: { uz: 'Oziq-ovqat qo‘shimchalari', ru: 'Пищевые добавки', en: 'Food ingredients & additives' },
     hint: {
-      uz: 'Konservantlar, shirinlashtirgichlar, quyuqlashtirgichlar, bo\'yoqlar',
+      uz: 'Konservantlar, shirinlashtirgichlar, quyuqlashtirgichlar, bo‘yoqlar',
       ru: 'Консерванты, подсластители, загустители, красители',
       en: 'Preservatives, sweeteners, thickeners, colourants',
     },
@@ -89,7 +89,7 @@ const CATEGORY_DEFS: Taxon[] = [
     order: 4,
     name: { uz: 'Efir moylari', ru: 'Эфирные масла', en: 'Essential oils' },
     hint: {
-      uz: "100% tabiiy, bug' distillash usulida olingan moylar",
+      uz: '100% tabiiy, bug‘ distillash usulida olingan moylar',
       ru: '100% натуральные масла паровой дистилляции',
       en: '100% natural, steam-distilled oils',
     },
@@ -101,7 +101,7 @@ const CATEGORY_DEFS: Taxon[] = [
     order: 5,
     name: { uz: 'Aroma kimyoviy moddalari', ru: 'Аромахимикаты', en: 'Aroma chemicals' },
     hint: {
-      uz: "Parfumer va R&D uchun yakka tarkibiy moddalar",
+      uz: 'Parfumer va R&D uchun yakka tarkibiy moddalar',
       ru: 'Отдельные молекулы для парфюмерии и R&D',
       en: 'Single molecules for perfumery & R&D',
     },
@@ -113,7 +113,7 @@ const CATEGORY_DEFS: Taxon[] = [
     order: 6,
     name: { uz: 'Baza xom-ashyosi', ru: 'Базовое сырьё', en: 'Commodities' },
     hint: {
-      uz: "Katta hajmdagi asosiy komponentlar: MPG, glitserin, vanilin",
+      uz: 'Katta hajmdagi asosiy komponentlar: MPG, glitserin, vanilin',
       ru: 'Крупнотоннажные компоненты: МПГ, глицерин, ванилин',
       en: 'Bulk base components: PG, glycerine, vanillin',
     },
@@ -131,21 +131,21 @@ export const FLAVOUR_GROUPS: Taxon[] = [
   { id: 'berry',      icon: 'berry',     color: '#a1305a', order: 2,  name: { uz: 'Rezavor',          ru: 'Ягодные',          en: 'Berry' } },
   { id: 'citrus',     icon: 'citrus',    color: '#d4a63c', order: 3,  name: { uz: 'Sitrus',           ru: 'Цитрусовые',       en: 'Citrus' } },
   { id: 'tropical',   icon: 'palm',      color: '#14a08c', order: 4,  name: { uz: 'Tropik',           ru: 'Тропические',      en: 'Tropical' } },
-  { id: 'nut',        icon: 'nut',       color: '#8a5a2b', order: 5,  name: { uz: "Yong'oqli",        ru: 'Ореховые',         en: 'Nutty' } },
+  { id: 'nut',        icon: 'nut',       color: '#8a5a2b', order: 5,  name: { uz: 'Yong‘oqli',        ru: 'Ореховые',         en: 'Nutty' } },
   { id: 'dairy',      icon: 'milk',      color: '#6b7a76', order: 6,  name: { uz: 'Sutli',            ru: 'Молочные',         en: 'Dairy' } },
   { id: 'sweet',      icon: 'candy',     color: '#b8891f', order: 7,  name: { uz: 'Shirin va desert', ru: 'Сладкие и десерты', en: 'Sweet & dessert' } },
   { id: 'chocolate',  icon: 'cocoa',     color: '#5b3421', order: 8,  name: { uz: 'Shokolad va kakao', ru: 'Шоколад и какао',  en: 'Chocolate & cocoa' } },
   { id: 'bakery',     icon: 'bread',     color: '#a8552a', order: 9,  name: { uz: 'Non va pishiriq',  ru: 'Хлеб и выпечка',   en: 'Bakery' } },
-  { id: 'savoury',    icon: 'meat',      color: '#8c2f2f', order: 10, name: { uz: "Tuzli va go'shtli", ru: 'Солёные и мясные', en: 'Savoury & meat' } },
+  { id: 'savoury',    icon: 'meat',      color: '#8c2f2f', order: 10, name: { uz: 'Tuzli va go‘shtli', ru: 'Солёные и мясные', en: 'Savoury & meat' } },
   { id: 'vegetable',  icon: 'carrot',    color: '#4f7a2a', order: 11, name: { uz: 'Sabzavotli',       ru: 'Овощные',          en: 'Vegetable' } },
-  { id: 'herb-spice', icon: 'leaf',      color: '#0d5449', order: 12, name: { uz: "Ziravor va o'tlar", ru: 'Травы и специи',   en: 'Herb & spice' } },
+  { id: 'herb-spice', icon: 'leaf',      color: '#0d5449', order: 12, name: { uz: 'Ziravor va o‘tlar', ru: 'Травы и специи',   en: 'Herb & spice' } },
   { id: 'mint-cool',  icon: 'snowflake', color: '#2cc0a8', order: 13, name: { uz: 'Yalpiz va sovutuvchi', ru: 'Мятные и охлаждающие', en: 'Mint & cooling' } },
   { id: 'floral',     icon: 'flower',    color: '#b5477e', order: 14, name: { uz: 'Gulli',            ru: 'Цветочные',        en: 'Floral' } },
   { id: 'beverage',   icon: 'glass',     color: '#116a5c', order: 15, name: { uz: 'Ichimlik',         ru: 'Напитки',          en: 'Beverage' } },
-  { id: 'alcohol',    icon: 'bottle',    color: '#7a4a1f', order: 16, name: { uz: "Spirtli ta'mlar",  ru: 'Алкогольные',      en: 'Alcoholic notes' } },
+  { id: 'alcohol',    icon: 'bottle',    color: '#7a4a1f', order: 16, name: { uz: 'Spirtli ta’mlar',  ru: 'Алкогольные',      en: 'Alcoholic notes' } },
   { id: 'tea-coffee', icon: 'coffee',    color: '#5b3421', order: 17, name: { uz: 'Choy va kofe',     ru: 'Чай и кофе',       en: 'Tea & coffee' } },
   { id: 'tobacco',    icon: 'smoke',     color: '#4f5d59', order: 18, name: { uz: 'Chekuv (tobacco)', ru: 'Табачные',         en: 'Tobacco' } },
-  { id: 'snack',      icon: 'chips',     color: '#d4a63c', order: 19, name: { uz: 'Snack ta‘mlari',   ru: 'Снековые',         en: 'Snack' } },
+  { id: 'snack',      icon: 'chips',     color: '#d4a63c', order: 19, name: { uz: 'Snack ta’mlari',   ru: 'Снековые',         en: 'Snack' } },
 ];
 
 /* ============================================================
@@ -158,7 +158,7 @@ export const FRAGRANCE_GROUPS: Taxon[] = [
   { id: 'home-care',      icon: 'house',     color: '#0e7c6b', order: 3, name: { uz: 'Uy uchun',           ru: 'Для дома',            en: 'Home care' } },
   { id: 'fabric-care',    icon: 'shirt',     color: '#116a5c', order: 4, name: { uz: 'Mato parvarishi',    ru: 'Уход за текстилем',   en: 'Fabric care' } },
   { id: 'oriental',       icon: 'star',      color: '#9a7516', order: 5, name: { uz: 'Sharqona',           ru: 'Восточные',           en: 'Oriental' } },
-  { id: 'woody',          icon: 'tree',      color: '#5b3421', order: 6, name: { uz: "Yog'ochli",          ru: 'Древесные',           en: 'Woody' } },
+  { id: 'woody',          icon: 'tree',      color: '#5b3421', order: 6, name: { uz: 'Yog‘ochli',          ru: 'Древесные',           en: 'Woody' } },
   { id: 'fresh-aquatic',  icon: 'wave',      color: '#2cc0a8', order: 7, name: { uz: 'Suvli va yangi',     ru: 'Свежие и акватические', en: 'Fresh & aquatic' } },
 ];
 
@@ -180,7 +180,7 @@ export const INGREDIENT_GROUPS: Taxon[] = [
   { id: 'mineral',        icon: 'granule',  color: '#6b7a76', order: 11, name: { uz: 'Mineral moddalar',       ru: 'Минеральные вещества', en: 'Minerals' } },
   { id: 'protein',        icon: 'powder',   color: '#8a5a2b', order: 12, name: { uz: 'Oqsillar',               ru: 'Белки',                en: 'Proteins' } },
   { id: 'dairy-base',     icon: 'milk',     color: '#4f5d59', order: 13, name: { uz: 'Sut asoslari',           ru: 'Молочные основы',      en: 'Dairy bases' } },
-  { id: 'savoury-base',   icon: 'meat',     color: '#8c2f2f', order: 14, name: { uz: 'Tuzli ta‘m asoslari',    ru: 'Солёные базы',         en: 'Savoury bases' } },
+  { id: 'savoury-base',   icon: 'meat',     color: '#8c2f2f', order: 14, name: { uz: 'Tuzli ta’m asoslari',    ru: 'Солёные базы',         en: 'Savoury bases' } },
   { id: 'chocolate-base', icon: 'cocoa',    color: '#5b3421', order: 15, name: { uz: 'Kakao va shokolad',      ru: 'Какао и шоколад',      en: 'Cocoa & chocolate' } },
   { id: 'oil-base',       icon: 'oil',      color: '#d4a63c', order: 16, name: { uz: 'O‘simlik moylari',       ru: 'Растительные масла',   en: 'Vegetable oils' } },
 ];
@@ -191,7 +191,7 @@ export const INGREDIENT_GROUPS: Taxon[] = [
 
 export const COMMODITY_GROUPS: Taxon[] = [
   { id: 'solvent',         icon: 'drop',     color: '#116a5c', order: 1, name: { uz: 'Erituvchilar',         ru: 'Растворители',        en: 'Solvents & carriers' } },
-  { id: 'sweetener-base',  icon: 'candy',    color: '#c4703a', order: 2, name: { uz: 'Ta‘m asoslari',        ru: 'Вкусовые базы',       en: 'Taste bases' } },
+  { id: 'sweetener-base',  icon: 'candy',    color: '#c4703a', order: 2, name: { uz: 'Ta’m asoslari',        ru: 'Вкусовые базы',       en: 'Taste bases' } },
   { id: 'bulk-sugar',      icon: 'sack',     color: '#b8891f', order: 3, name: { uz: 'Shakar va uglevod',    ru: 'Сахар и углеводы',    en: 'Sugars & carbs' } },
   { id: 'bulk-acid',       icon: 'drop',     color: '#d4a63c', order: 4, name: { uz: 'Kislotalar',           ru: 'Кислоты',             en: 'Acids' } },
   { id: 'bulk-phosphate',  icon: 'granule',  color: '#6b7a76', order: 5, name: { uz: 'Fosfatlar',            ru: 'Фосфаты',             en: 'Phosphates' } },
@@ -212,7 +212,7 @@ export const APPLICATIONS: Taxon[] = [
   { id: 'beverages',     icon: 'glass',     color: '#116a5c', order: 5,  name: { uz: 'Ichimliklar',            ru: 'Напитки',                 en: 'Beverages' } },
   { id: 'sauces',        icon: 'sauce',     color: '#8c2f2f', order: 6,  name: { uz: 'Souslar va dressinglar', ru: 'Соусы и заправки',        en: 'Sauces & dressings' } },
   { id: 'snacks',        icon: 'chips',     color: '#d4a63c', order: 7,  name: { uz: 'Snacks va quruq nonushta', ru: 'Снеки и сухие завтраки', en: 'Snacks & cereals' } },
-  { id: 'meat',          icon: 'meat',      color: '#8c2f2f', order: 8,  name: { uz: "Go'sht va kolbasa",      ru: 'Мясо и колбасы',          en: 'Meat & sausages' } },
+  { id: 'meat',          icon: 'meat',      color: '#8c2f2f', order: 8,  name: { uz: 'Go‘sht va kolbasa',      ru: 'Мясо и колбасы',          en: 'Meat & sausages' } },
   { id: 'canned',        icon: 'jar',       color: '#4f7a2a', order: 9,  name: { uz: 'Konserva va marinadlar', ru: 'Консервация и маринады',  en: 'Canning & preserves' } },
   { id: 'horeca',        icon: 'chef',      color: '#0e7c6b', order: 10, name: { uz: 'HoReCa va qandolat',     ru: 'HoReCa и кейтеринг',      en: 'HoReCa & catering' } },
   { id: 'supplements',   icon: 'pill',      color: '#0d5449', order: 11, name: { uz: 'BAA va sport ovqatlanishi', ru: 'БАДы и спортпит',      en: 'Supplements & sports nutrition' } },
@@ -235,7 +235,7 @@ export const FORMS: Taxon[] = [
   { id: 'powder',     icon: 'powder',  order: 2, name: { uz: 'Kukun',          ru: 'Порошковый',   en: 'Powder' } },
   { id: 'paste',      icon: 'paste',   order: 3, name: { uz: 'Pasta',          ru: 'Паста',        en: 'Paste' } },
   { id: 'emulsion',   icon: 'wave',    order: 4, name: { uz: 'Emulsiya',       ru: 'Эмульсия',     en: 'Emulsion' } },
-  { id: 'oil',        icon: 'oil',     order: 5, name: { uz: "Moyli (efir)",   ru: 'Масляный',     en: 'Oil-based' } },
+  { id: 'oil',        icon: 'oil',     order: 5, name: { uz: 'Moyli (efir)',   ru: 'Масляный',     en: 'Oil-based' } },
   { id: 'granular',   icon: 'granule', order: 6, name: { uz: 'Granulalangan',  ru: 'Гранулированный', en: 'Granular' } },
   { id: 'encapsulated', icon: 'capsule', order: 7, name: { uz: 'Kapsulalangan', ru: 'Инкапсулированный', en: 'Encapsulated' } },
 ];
@@ -261,14 +261,14 @@ export const PACKAGING: { id: string; kg: number; name: Trilingual }[] = [
 
 export const FEATURES: Taxon[] = [
   { id: 'halal',       icon: 'halal',    order: 1, name: { uz: 'Halol sertifikati',   ru: 'Сертификат Халяль',  en: 'Halal certified' } },
-  { id: 'gmo-free',    icon: 'gmo',      order: 2, name: { uz: "GMO'siz",            ru: 'Без ГМО',            en: 'GMO-free' } },
+  { id: 'gmo-free',    icon: 'gmo',      order: 2, name: { uz: 'GMO’siz',            ru: 'Без ГМО',            en: 'GMO-free' } },
   { id: 'alcohol-free',icon: 'no-alcohol',order: 3,name: { uz: 'Spirtsiz',           ru: 'Без спирта',         en: 'Alcohol-free' } },
   { id: 'heat-stable', icon: 'thermo',   order: 4, name: { uz: 'Issiqqa chidamli',   ru: 'Термостабильный',    en: 'Heat stable' } },
   { id: 'natural',     icon: 'leaf',     order: 5, name: { uz: 'Tabiiy',             ru: 'Натуральный',        en: 'Natural' } },
   { id: 'vegan',       icon: 'vegan',    order: 6, name: { uz: 'Vegan',              ru: 'Веган',              en: 'Vegan' } },
   { id: 'kosher',      icon: 'kosher',   order: 7, name: { uz: 'Kosher',             ru: 'Кошерный',           en: 'Kosher' } },
   { id: 'water-soluble', icon: 'drop',   order: 8, name: { uz: 'Suvda eruvchan',     ru: 'Водорастворимый',    en: 'Water soluble' } },
-  { id: 'oil-soluble', icon: 'oil',      order: 9, name: { uz: "Moyda eruvchan",     ru: 'Жирорастворимый',    en: 'Oil soluble' } },
+  { id: 'oil-soluble', icon: 'oil',      order: 9, name: { uz: 'Moyda eruvchan',     ru: 'Жирорастворимый',    en: 'Oil soluble' } },
   { id: 'eac',         icon: 'eac',      order: 10, name: { uz: 'EAC (YEOII) muvofiqligi', ru: 'Соответствие EAC (ЕАЭС)', en: 'EAC conformity' } },
   { id: 'iso',         icon: 'iso',      order: 11, name: { uz: 'ISO 22000 / HACCP',  ru: 'ISO 22000 / HACCP', en: 'ISO 22000 / HACCP' } },
 ];
@@ -278,7 +278,7 @@ export const FEATURES: Taxon[] = [
    ============================================================ */
 
 export const AVAILABILITY: Taxon[] = [
-  { id: 'in-stock',   color: '#0e7c6b', order: 1, name: { uz: "Omborda bor",        ru: 'В наличии',        en: 'In stock' } },
+  { id: 'in-stock',   color: '#0e7c6b', order: 1, name: { uz: 'Omborda bor',        ru: 'В наличии',        en: 'In stock' } },
   { id: 'on-order',   color: '#d4a63c', order: 2, name: { uz: 'Buyurtma asosida',   ru: 'Под заказ',        en: 'Made to order' } },
   { id: 'new',        color: '#a8552a', order: 3, name: { uz: 'Yangi',              ru: 'Новинка',          en: 'New arrival' } },
 ];
@@ -292,7 +292,7 @@ export const UZ_REGIONS: { id: string; name: Trilingual }[] = [
   { id: 'tashkent-region', name: { uz: 'Toshkent viloyati',      ru: 'Ташкентская область',   en: 'Tashkent region' } },
   { id: 'andijan',         name: { uz: 'Andijon viloyati',       ru: 'Андижанская область',   en: 'Andijan' } },
   { id: 'bukhara',         name: { uz: 'Buxoro viloyati',        ru: 'Бухарская область',     en: 'Bukhara' } },
-  { id: 'fergana',         name: { uz: "Farg'ona viloyati",      ru: 'Ферганская область',    en: 'Fergana' } },
+  { id: 'fergana',         name: { uz: 'Farg‘ona viloyati',      ru: 'Ферганская область',    en: 'Fergana' } },
   { id: 'jizzakh',         name: { uz: 'Jizzax viloyati',        ru: 'Джизакская область',    en: 'Jizzakh' } },
   { id: 'kashkadarya',     name: { uz: 'Qashqadaryo viloyati',   ru: 'Кашкадарьинская область', en: 'Kashkadarya' } },
   { id: 'namangan',        name: { uz: 'Namangan viloyati',      ru: 'Наманганская область',  en: 'Namangan' } },
@@ -301,7 +301,7 @@ export const UZ_REGIONS: { id: string; name: Trilingual }[] = [
   { id: 'sirdaryo',        name: { uz: 'Sirdaryo viloyati',      ru: 'Сырдарьинская область', en: 'Sirdaryo' } },
   { id: 'surkhandarya',    name: { uz: 'Surxondaryo viloyati',   ru: 'Сурхандарьинская область', en: 'Surkhandarya' } },
   { id: 'khorezm',         name: { uz: 'Xorazm viloyati',        ru: 'Хорезмская область',    en: 'Khorezm' } },
-  { id: 'karakalpakstan',  name: { uz: "Qoraqalpog'iston Respublikasi", ru: 'Республика Каракалпакстан', en: 'Karakalpakstan' } },
+  { id: 'karakalpakstan',  name: { uz: 'Qoraqalpog‘iston Respublikasi', ru: 'Республика Каракалпакстан', en: 'Karakalpakstan' } },
   { id: 'other',           name: { uz: 'Boshqa',                 ru: 'Другое',                en: 'Other' } },
 ];
 
@@ -312,12 +312,12 @@ export const UZ_REGIONS: { id: string; name: Trilingual }[] = [
 export const BUSINESS_TYPES: { id: string; name: Trilingual }[] = [
   { id: 'manufacturer',   name: { uz: 'Ishlab chiqaruvchi zavod',      ru: 'Производство / завод',        en: 'Manufacturer' } },
   { id: 'confectionery',  name: { uz: 'Konditer / qandolat sexi',       ru: 'Кондитерское производство',   en: 'Confectionery producer' } },
-  { id: 'bakery-chain',   name: { uz: 'Nonvoyxona tarmog\'i',           ru: 'Сеть пекарен',                en: 'Bakery chain' } },
+  { id: 'bakery-chain',   name: { uz: 'Nonvoyxona tarmog‘i',           ru: 'Сеть пекарен',                en: 'Bakery chain' } },
   { id: 'beverage',       name: { uz: 'Ichimliklar ishlab chiqarish',   ru: 'Производство напитков',       en: 'Beverage producer' } },
   { id: 'dairy',          name: { uz: 'Sut kombinati',                  ru: 'Молочный комбинат',           en: 'Dairy plant' } },
   { id: 'horeca',         name: { uz: 'HoReCa / restoran',              ru: 'HoReCa / ресторан',           en: 'HoReCa / restaurant' } },
   { id: 'distributor',    name: { uz: 'Distribyutor / ulgurji savdo',   ru: 'Дистрибьютор / опт',          en: 'Distributor / wholesale' } },
-  { id: 'retail',         name: { uz: 'Chakana savdo tarmog\'i',        ru: 'Розничная сеть',              en: 'Retail chain' } },
+  { id: 'retail',         name: { uz: 'Chakana savdo tarmog‘i',        ru: 'Розничная сеть',              en: 'Retail chain' } },
   { id: 'cosmetics',      name: { uz: 'Kosmetika va maishiy kimyo',     ru: 'Косметика и бытовая химия',   en: 'Cosmetics & home care' } },
   { id: 'lab-rd',         name: { uz: 'Laboratoriya / R&D',             ru: 'Лаборатория / R&D',           en: 'Lab / R&D' } },
   { id: 'startup',        name: { uz: 'Startap / yangi loyiha',         ru: 'Стартап / новый проект',      en: 'Startup / new project' } },
@@ -335,17 +335,17 @@ export const LEAD_TYPES = {
     icon: 'box',
   },
   quote: {
-    name: { uz: 'Narx so\'rovi (RFQ)', ru: 'Запрос цены (RFQ)', en: 'Price request (RFQ)' },
+    name: { uz: 'Narx so‘rovi (RFQ)', ru: 'Запрос цены (RFQ)', en: 'Price request (RFQ)' },
     color: '#b8891f',
     icon: 'invoice',
   },
   product: {
-    name: { uz: 'Mahsulot bo\'yicha so\'rov', ru: 'Запрос по товару', en: 'Product enquiry' },
+    name: { uz: 'Mahsulot bo‘yicha so‘rov', ru: 'Запрос по товару', en: 'Product enquiry' },
     color: '#116a5c',
     icon: 'tag',
   },
   callback: {
-    name: { uz: 'Qo\'ng\'iroq so\'rovi', ru: 'Запрос звонка', en: 'Callback request' },
+    name: { uz: 'Qo‘ng‘iroq so‘rovi', ru: 'Запрос звонка', en: 'Callback request' },
     color: '#c4703a',
     icon: 'phone',
   },
@@ -369,7 +369,7 @@ export type LeadType = keyof typeof LEAD_TYPES;
 
 export const LEAD_STATUSES = {
   new:       { name: { uz: 'Yangi',            ru: 'Новая',           en: 'New' },          color: '#2cc0a8', order: 1 },
-  contacted: { name: { uz: 'Bog\'lanildi',     ru: 'Связались',       en: 'Contacted' },    color: '#116a5c', order: 2 },
+  contacted: { name: { uz: 'Bog‘lanildi',     ru: 'Связались',       en: 'Contacted' },    color: '#116a5c', order: 2 },
   qualified: { name: { uz: 'Malakali',         ru: 'Квалифицирован',  en: 'Qualified' },    color: '#d4a63c', order: 3 },
   sample_sent: { name: { uz: 'Namuna yuborildi', ru: 'Образец отправлен', en: 'Sample sent' }, color: '#c4703a', order: 4 },
   proposal:  { name: { uz: 'KP yuborildi',     ru: 'КП отправлено',   en: 'Proposal sent' }, color: '#9a7516', order: 5 },
