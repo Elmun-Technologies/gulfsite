@@ -51,6 +51,8 @@ export const ARTICLE_PRODUCTS: Readonly<Record<string, readonly string[]>> = {
   'energetik-ichimlik-va-kokteyl-aromatizatorlari': ['energy', 'energy-red-bull', 'mojito', 'blueberry-magarita', 'ginger-ale', 'grenadine'],
   'desert-aromatizatorlari-chizkeyk-tiramisu-krem-bryule': ['cheesecake', 'tiramisu', 'creme-brulee', 'vanilla-custard', 'blueberry-cheesecake', 'kulfi'],
   'qovun-va-tarvuz-aromatizatorlari': ['melon', 'melon-honey-dew', 'melon-cantaloupe', 'musk-melon', 'watermelon', 'sweet-watermelon'],
+  'sut-va-quyultirilgan-sut-aromatizatorlari': ['condensed-milk', 'cooked-condensed-milk', 'baked-milk', 'cooked-milk', 'fresh-milk', 'milk'],
+  'asal-holva-va-zarang-aromatizatorlari': ['honey', 'halva', 'maple', 'sesame', 'peanut', 'toffee-and-pistachio'],
 };
 
 /** Maqola ko'rsatgan mahsulot yo'llari (`/catalog/<slug>`, til prefiksisiz) */
