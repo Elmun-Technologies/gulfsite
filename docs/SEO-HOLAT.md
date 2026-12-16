@@ -3,6 +3,24 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-16 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **1510** (+8: #96 va #99 maqolalari endi jonli) · **deploy jonli** (`/version.txt` = main xeshi,
+IndexNow yashil) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 ·
+`/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 · TTFB `/uz` ≈ 0.44–1.06 s · CI/IndexNow yashil.
+
+**Topilgan:** konversiya sahifalari meta'si zaif: `/samples` description 90–98 belgi ("отдушки" yo'q), `/contact` da telefon/tuman
+yo'q, `/quote` title faqat "Запрос цены (RFQ)" (lug'atdagi `seo.quote.title` ishlatilmagan), RU'da "Более 418 позиций" (noto'g'ri).
+
+**Qilingan:** 3 sahifa × 3 til: samples — "Образцы ароматизаторов и отдушек бесплатно", tavsifda limit, 25–100 g, muddat (config);
+contact — telefon (config) va tuman; quote — "Оптовая цена на ароматизаторы — запрос", aniq pozitsiya soni. Tavsiflar 137–151 belgi.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz) — o'zgarmagan.
+Yangi: **FOODS IMPEX GROUP (citric.uz)** — goldenpages'da 46 rubrika (vanilin, aromatizatorlar, mentol…), asosan xomashyo/qo'shimchalar,
+saytda mahsulot/namuna/MOQ yo'q. goldenpages "Ароматизатор ванилин": 4 kompaniya (Foods Impex, Balero, EUROSNAB, LTZ) — GFF yo'q.
+TC Tashkent Chemicals (glotr): 22 kimyoviy xomashyo, aromatizator yo'q. HERCULES (prom.uz): "ароматизаторы и эмульсии" — bitta
+umumiy e'lon, ro'yxat/doza yo'q. GFF ustunligi: har pozitsiya alohida sahifa (doza, qo'llanish, mavjudlik), bepul namuna.
+
 ## 2026-12-15 (kechki run)
 
 **Raqamlar (jonli):** sitemap **1502** (o'zgarmagan) · 60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 · www/http → 301 ·

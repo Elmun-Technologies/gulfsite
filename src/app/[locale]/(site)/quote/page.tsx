@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return buildMetadata({
     locale,
-    title: t('quote.title'),
+    title: t('seo.quote.title'),
     description: t('seo.quote.description', {
       minutes: siteConfig.business.responseMinutes,
       count: productCount(),

@@ -60,7 +60,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata({
     locale,
     title: t('seo.contact.title'),
-    description: t('seo.contact.description', { minutes: siteConfig.business.responseMinutes }),
+    description: t('seo.contact.description', {
+      minutes: siteConfig.business.responseMinutes,
+      phone: siteConfig.contact.phonePrimary,
+    }),
     path: '/contact',
     image: '/images/warehouse.jpg',
   });
