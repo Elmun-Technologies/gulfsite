@@ -3,6 +3,21 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-16 (kechki run)
+
+**Raqamlar (jonli):** sitemap **1510** (o'zgarmagan) · deploy jonli (`/version.txt` = main xeshi) · 60 ta tasodifiy URL: 0 muammo ·
+`/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 ·
+IndexNow kalit 200 · TTFB `/uz` ≈ 0.61–0.90 s · CI/IndexNow yashil.
+
+**Topilgan:** UZ otdushka guruh landinglarida (8 ta) title "«Sharqona» atir kompozitsiyalari", H1 esa "«Sharqona» otdushkalari" —
+qidiruv so'zi ("otdushka") title'da yo'q, H1 ↔ title mos emas. Taksonomiyaning UZ nomlarida ASCII apostrof ("Yog'ochli",
+"go'shtli", "o'tlar", "ta'mlar") va noto'g'ri tutuq ("Snack ta‘mlari") — §7 qoidasiga zid, title/H1/filtrlarda ko'rinadi.
+
+**Qilingan:** `catseo.fragrances.groupTitle` (uz) → "«{group}» otdushkalari ulgurji"; `taxonomy.ts` UZ nomlari: o‘/g‘ = U+2018,
+tutuq = U+2019 (22 qiymat). Sayt qidiruvi apostroflarni normallashtiradi (`search.ts`) — "go'sht" bilan qidirish ishlaydi.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz) — o'zgarmagan.
+
 ## 2026-12-16 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **1510** (+8: #96 va #99 maqolalari endi jonli) · **deploy jonli** (`/version.txt` = main xeshi,

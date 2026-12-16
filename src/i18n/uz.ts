@@ -1076,7 +1076,7 @@ export const uz = {
   'catseo.groupTitle': '{group} · {category}',
   'catseo.flavours.groupTitle': '«{group}» aromatizatorlari ulgurji',
   'catseo.flavours.groupTitleShort': '«{group}» aromatizatorlari',
-  'catseo.fragrances.groupTitle': '«{group}» atir kompozitsiyalari',
+  'catseo.fragrances.groupTitle': '«{group}» otdushkalari ulgurji',
   'catseo.fragrances.groupTitleShort': '«{group}» otdushkalari',
   'catseo.groupDescription': '{kind} Toshkentda ulgurji: {positions} — masalan, {examples}. Bepul namuna va hujjatlar.',
   'catseo.groupIntro': '«{category}» toifasidagi «{group}» guruhi: {positions}. Har biri uchun shakl, qadoq va qo‘llanish sohalari ko‘rsatilgan — {max} tagacha namunani bepul so‘rang.',
