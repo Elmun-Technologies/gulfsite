@@ -430,6 +430,15 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
   `LEAD_TYPES` da yo'q, soha id'si `INTEREST_IDS` da yo'q, `quote` formada yo'q hududni talab qilardi). Endi `labels.types[].lead`
   server turini beradi, mavzu xabar boshida `[Narx so‘rovi] …`. Yangi forma/maydon qo'shsangiz — brauzerda yuborib **201** ni ko'ring.
 
+### 4.13b Reklama landingi `/[locale]/free-sample` (2026-12-23)
+
+- Yagona maqsad — ariza: soha (tugmalar) + ism + telefon. `(landing)` route guruhi: menyu va footer ATAYLAB yo'q, lekin
+  `CookieBanner` SHART (usiz piksel yuklanmaydi → reklamada `Lead` yo'q). `noindex`, sitemap'da yo'q (`/samples` dublikati bo'lmasin).
+- Forma — o'sha `GffLeadForm` (`industryPills`, `topic`; `labels.company` berilmasa kompaniya maydoni yo'q), turi `callback`.
+  Xabar boshida `[Landing: bepul namuna]` — Telegram va admin'da shu bilan ajratiladi; UTM arizaga yoziladi.
+- Matnlar `lp.*` (3 til), sonlar `siteConfig.business` dan. Reklama havolasi:
+  `https://gulfflavours.uz/uz/free-sample?utm_source=meta&utm_campaign=…` (rus auditoriyasi — `/ru/free-sample`).
+
 ### 4.14 SEO auditi: canonical `localhost` ga qarab qolgan (2026-11-17)
 
 - **Topilma (jonli sayt, curl):** `https://gulfflavours.uz/uz` HTML'ida `canonical`,

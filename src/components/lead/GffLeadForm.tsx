@@ -59,7 +59,8 @@ export interface LeadLabels {
   namePh?: string;
   position?: string;
   positionPh?: string;
-  company: string;
+  /** berilmasa — kompaniya maydoni ko'rinmaydi (faqat `callback` turida mumkin) */
+  company?: string;
   companyPh?: string;
   phone: string;
   email?: string;
@@ -108,6 +109,13 @@ export interface LeadFormProps {
   regions?: { id: string; label: string }[];
   /** sohalar ro'yxati (contact) */
   industries?: { id: string; label: string }[];
+  /** sohalar `<select>` emas, bosiladigan tugmalar (reklama landingi) */
+  industryPills?: boolean;
+  /** soha tashqaridan boshqarilsa (landingdagi rasmli plitkalar) */
+  industryValue?: string;
+  onIndustryChange?: (id: string) => void;
+  /** xabar boshiga `[mavzu]` — ariza qaysi taklifdan kelganini menejer ko'rishi uchun */
+  topic?: string;
   /** muvaffaqiyatdan keyingi havolalar */
   successLinks?: { href: string; label: string }[];
   /** yuborilgandan keyin chaqiriladi (qutini tozalash va h.k.) */
@@ -150,6 +158,10 @@ export function GffLeadForm({
   productSlug,
   regions,
   industries,
+  industryPills = false,
+  industryValue,
+  onIndustryChange,
+  topic,
   successLinks,
   onSubmitted,
   defaultType,
@@ -178,7 +190,9 @@ export function GffLeadForm({
   const [message, setMessage] = useState(defaultMessage ?? '');
   const [region, setRegion] = useState('');
   const [address, setAddress] = useState('');
-  const [industry, setIndustry] = useState('');
+  const [industryState, setIndustryState] = useState('');
+  const industry = industryValue ?? industryState;
+  const setIndustry = onIndustryChange ?? setIndustryState;
   const [leadType, setLeadType] = useState(
     defaultType && labels.types?.some((x) => x.id === defaultType)
       ? defaultType
@@ -199,7 +213,7 @@ export function GffLeadForm({
     formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
   }, [focusTick]);
 
-  const showCompany = variant !== 'home' || true;
+  const showCompany = Boolean(labels.company);
 
   const validate = useCallback((): Errors => {
     const e: Errors = {};
@@ -225,9 +239,12 @@ export function GffLeadForm({
 
     setBusy(true);
 
-    const topic = labels.types?.find((x) => x.id === leadType);
+    const picked = labels.types?.find((x) => x.id === leadType);
+    // `other` — taksonomiyada yo'q ("Boshqa" tugmasi): qiziqish emas, xabarga yoziladi
+    const otherIndustry = industry === 'other' ? industries?.find((x) => x.id === 'other')?.label : undefined;
+    const prefix = [picked?.lead ? picked.label : topic, otherIndustry].filter(Boolean).join(' · ');
     const payload = {
-      type: topic?.lead ?? ((leadType as LeadType) || type),
+      type: picked?.lead ?? ((leadType as LeadType) || type),
       locale,
       contact: {
         fullName: fullName.trim(),
@@ -238,7 +255,7 @@ export function GffLeadForm({
       company: { name: company.trim() },
       location: { region, address: address.trim(), city: '' },
       request: {
-        message: topic?.lead ? `[${topic.label}] ${message.trim()}`.trim() : message.trim(),
+        message: prefix ? `[${prefix}] ${message.trim()}`.trim() : message.trim(),
         products: products?.length
           ? products.map((p) => ({
               sku: p.sku,
@@ -250,7 +267,7 @@ export function GffLeadForm({
           : undefined,
         productSlug,
         productSku,
-        interest: industry ? [industry] : undefined,
+        interest: industry && industry !== 'other' ? [industry] : undefined,
       },
       consent,
       source: {
@@ -397,6 +414,31 @@ export function GffLeadForm({
                   )}
                 >
                   {tp.label}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+      ) : null}
+
+      {industryPills && industries?.length ? (
+        <fieldset className="m-0 border-0 p-0">
+          <legend className="field-label mb-2 p-0">{labels.industry}</legend>
+          <div className="flex flex-wrap gap-2">
+            {industries.map((i) => {
+              const on = i.id === industry;
+              return (
+                <button
+                  key={i.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setIndustry(on ? '' : i.id)}
+                  className={cn(
+                    'h-11 rounded-pill border border-ink px-[18px] text-[15px] font-medium transition-colors',
+                    on ? 'bg-navy text-white' : 'bg-transparent text-ink hover:bg-white/40',
+                  )}
+                >
+                  {i.label}
                 </button>
               );
             })}
