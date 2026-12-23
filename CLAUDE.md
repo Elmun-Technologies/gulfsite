@@ -423,6 +423,13 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
   (faqat server OK'dan keyin, `eventID` = ariza raqami — CAPI deduplikatsiyasi uchun), telefon/WA/TG/e-mail → **Contact**,
   katalog PDF → **ViewContent**, `sample_add` → **AddToCart**, `search` → **Search**. Yangi hodisani shu xaritaga qo'shing.
 
+- **Formalar (2026-12-23)**: `/api/leads` javobidan keyin har forma `track.leadAccepted(type, count, json.data)` ni
+  chaqiradi (`GffLeadForm`, `TgLeadForm`) — honeypot (`suppressed`) va takroriy ariza (`duplicate`) `Lead` bermaydi.
+  `/tg` da cookie banneri yo'q → u yerda piksel yuklanmaydi (faqat o'z analitikamiz va `dataLayer`).
+- **Forma ↔ sxema mosligi**: `/contact` va `/quote` dagi HAR ariza 400 bo'lib yo'qolardi (tugma id'lari `price/tech/partner`
+  `LEAD_TYPES` da yo'q, soha id'si `INTEREST_IDS` da yo'q, `quote` formada yo'q hududni talab qilardi). Endi `labels.types[].lead`
+  server turini beradi, mavzu xabar boshida `[Narx so‘rovi] …`. Yangi forma/maydon qo'shsangiz — brauzerda yuborib **201** ni ko'ring.
+
 ### 4.14 SEO auditi: canonical `localhost` ga qarab qolgan (2026-11-17)
 
 - **Topilma (jonli sayt, curl):** `https://gulfflavours.uz/uz` HTML'ida `canonical`,

@@ -8,7 +8,7 @@
  */
 
 import { z } from 'zod';
-import { BUSINESS_TYPES, LEAD_TYPES, UZ_REGIONS } from '../taxonomy';
+import { APPLICATIONS, BUSINESS_TYPES, LEAD_TYPES, UZ_REGIONS } from '../taxonomy';
 import {
   isValidEmail,
   isValidInn,
@@ -20,7 +20,11 @@ import {
 const LEAD_TYPE_IDS = Object.keys(LEAD_TYPES);
 const REGION_IDS = UZ_REGIONS.map((r) => r.id);
 const BUSINESS_TYPE_IDS = BUSINESS_TYPES.map((b) => b.id);
-const INTEREST_IDS = ['flavours', 'fragrances', 'ingredients', 'oils', 'chemicals', 'commodities', 'custom'];
+// yo'nalishlar + sohalar (aloqa formasidagi "Soha" ro'yxati APPLICATIONS id'sini yuboradi)
+const INTEREST_IDS = [
+  'flavours', 'fragrances', 'ingredients', 'oils', 'chemicals', 'commodities', 'custom',
+  ...APPLICATIONS.map((a) => a.id),
+];
 const VOLUME_IDS = ['1', '2', '3', '4', '5'];
 const FREQUENCY_IDS = ['once', 'monthly', 'quarterly', 'regular'];
 const CONTACT_PREF_IDS = ['phone', 'telegram', 'email'];
@@ -225,8 +229,9 @@ export const leadInputSchema = z
       ctx.addIssue({ code: 'custom', path: ['request', 'products'], message: 'err.products' });
     }
 
-    // Hudud: namunа yetkazish uchun majburiy
-    if ((data.type === 'sample' || data.type === 'quote') && !data.location.region) {
+    // Hudud faqat namuna yetkazish uchun majburiy. `quote` da talab qilinmaydi: /quote va /contact
+    // formalarida hudud maydoni yo'q — talab qilinsa har bir narx so'rovi 400 bo'lib yo'qoladi.
+    if (data.type === 'sample' && !data.location.region) {
       ctx.addIssue({ code: 'custom', path: ['location', 'region'], message: 'err.region' });
     }
   });

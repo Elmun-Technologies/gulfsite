@@ -14,11 +14,27 @@
 
 import { createHmac } from 'node:crypto';
 import type { LeadRecord } from '../types';
-import { LEAD_STATUSES, LEAD_TYPES, UZ_REGIONS, BUSINESS_TYPES, tr } from '../taxonomy';
+import { getApplication, LEAD_STATUSES, LEAD_TYPES, UZ_REGIONS, BUSINESS_TYPES, tr } from '../taxonomy';
 import { escapeHtml, sanitizeLog } from '../utils';
 import '../runtime-secrets';
 import { serverConfig, siteConfig, SITE_URL } from '../config';
 import { qualityOf, scoreLead } from './schema';
+
+const INTEREST_LABELS: Record<string, string> = {
+  flavours: 'Oziq-ovqat aromatizatorlari',
+  fragrances: 'Atir kompozitsiyalari',
+  ingredients: "Oziq-ovqat qo'shimchalari",
+  oils: 'Efir moylari',
+  chemicals: 'Aroma kimyoviy moddalari',
+  commodities: 'Baza xom-ashyosi',
+  custom: 'Individual retseptura',
+};
+
+/** Qiziqish: yo'nalish yoki soha (APPLICATIONS) nomi */
+function interestLabel(id: string): string {
+  const app = getApplication(id);
+  return INTEREST_LABELS[id] ?? (app ? tr(app.name, 'uz') : id);
+}
 
 export interface NotifyResult {
   channel: 'telegram' | 'email' | 'webhook';
@@ -103,7 +119,7 @@ function buildTelegramText(lead: LeadRecord): string {
   }
 
   if (lead.request.interest?.length) {
-    L.push(`🎯 <b>Qiziqish:</b> ${escapeHtml(lead.request.interest.join(', '))}`);
+    L.push(`🎯 <b>Qiziqish:</b> ${escapeHtml(lead.request.interest.map(interestLabel).join(', '))}`);
     L.push('');
   }
 
@@ -243,16 +259,6 @@ function buildEmailHtml(lead: LeadRecord): string {
         .join('')}</table>`
     : '';
 
-  const interestLabels: Record<string, string> = {
-    flavours: 'Oziq-ovqat aromatizatorlari',
-    fragrances: 'Atir kompozitsiyalari',
-    ingredients: "Oziq-ovqat qo'shimchalari",
-    oils: 'Efir moylari',
-    chemicals: 'Aroma kimyoviy moddalari',
-    commodities: 'Baza xom-ashyosi',
-    custom: 'Individual retseptura',
-  };
-
   return `<!doctype html>
 <html><body style="margin:0;padding:24px;background:#f5f2ec;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif">
 <div style="max-width:640px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e4d8c1">
@@ -283,7 +289,7 @@ function buildEmailHtml(lead: LeadRecord): string {
 
     <h3 style="margin:20px 0 8px;font-size:13px;color:#0e7c6b;text-transform:uppercase;letter-spacing:.08em">So‘rov</h3>
     <table style="border-collapse:collapse">
-      ${row('Qiziqish', escapeHtml((lead.request.interest ?? []).map((i) => interestLabels[i] ?? i).join(', ')))}
+      ${row('Qiziqish', escapeHtml((lead.request.interest ?? []).map(interestLabel).join(', ')))}
       ${row('Hajm', escapeHtml(lead.request.volume ?? ''))}
       ${row('Chastota', escapeHtml(lead.request.frequency ?? ''))}
       ${row('Muddat', escapeHtml(lead.request.deadline ?? ''))}
