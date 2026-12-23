@@ -168,6 +168,17 @@ export const track = {
   leadSubmitEvent: (type: string, ref?: string) =>
     trackEvent('lead_submit', { lead_type: type, lead_ref: ref, value: 1, currency: 'UZS' }),
 
+  /**
+   * `/api/leads` muvaffaqiyatli javobidan keyin — barcha formalar SHU metodni chaqiradi
+   * (Meta Pixel `Lead` shu yerdan ketadi, META_EVENTS). Honeypot (`suppressed`) va takroriy
+   * ariza (`duplicate`) yangi lead emas — konversiya sifatida sanalmaydi.
+   */
+  leadAccepted: (type: string, count: number, data?: { ref?: string; suppressed?: boolean; duplicate?: boolean }) => {
+    if (data?.suppressed || data?.duplicate) return;
+    if (type === 'sample') track.sampleSubmit(count, data?.ref);
+    else track.leadSubmitEvent(type, data?.ref);
+  },
+
   /** Telefon bosildi */
   phoneClick: (source: string, phone: string) =>
     trackEvent('phone_click', { source, phone }),

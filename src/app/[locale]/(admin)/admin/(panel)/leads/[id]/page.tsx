@@ -18,7 +18,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { makeT, normalizeLocale } from '@/i18n';
 import { getLead } from '@/lib/leads/store';
-import { BUSINESS_TYPES, LEAD_STATUSES, LEAD_TYPES, UZ_REGIONS, tr, type Locale } from '@/lib/taxonomy';
+import { BUSINESS_TYPES, getApplication, LEAD_STATUSES, LEAD_TYPES, UZ_REGIONS, tr, type Locale } from '@/lib/taxonomy';
 import type { DictKey } from '@/i18n';
 import { formatDateTime, timeAgo } from '@/lib/utils';
 import { Icon, type IconName } from '@/components/ui/Icon';
@@ -266,7 +266,10 @@ export default async function AdminLeadDetailPage({ params }: PageProps) {
               <Row
                 label={t('form.interest')}
                 value={lead.request.interest?.length
-                  ? lead.request.interest.map((i) => t(`form.interest.${i}` as DictKey)).join(', ')
+                  ? lead.request.interest.map((i) => {
+                      const app = getApplication(i); // aloqa formasi soha id'sini yuboradi
+                      return app ? tr(app.name, locale as Locale) : t(`form.interest.${i}` as DictKey);
+                    }).join(', ')
                   : null}
               />
             </div>

@@ -80,7 +80,11 @@ export interface LeadLabels {
   errConsent?: string;
   errServer?: string;
   typeLabel?: string;
-  types?: { id: string; label: string }[];
+  /**
+   * So'rov turi tugmalari. `lead` — serverdagi ariza turi (LEAD_TYPES), agar `id` undan farq
+   * qilsa; bunda tanlangan mavzu nomi xabar boshiga qo'shiladi (menejer ko'rishi uchun).
+   */
+  types?: { id: string; label: string; lead?: LeadType }[];
 }
 
 export interface LeadFormProps {
@@ -221,8 +225,9 @@ export function GffLeadForm({
 
     setBusy(true);
 
+    const topic = labels.types?.find((x) => x.id === leadType);
     const payload = {
-      type: (leadType as LeadType) || type,
+      type: topic?.lead ?? ((leadType as LeadType) || type),
       locale,
       contact: {
         fullName: fullName.trim(),
@@ -233,7 +238,7 @@ export function GffLeadForm({
       company: { name: company.trim() },
       location: { region, address: address.trim(), city: '' },
       request: {
-        message: message.trim(),
+        message: topic?.lead ? `[${topic.label}] ${message.trim()}`.trim() : message.trim(),
         products: products?.length
           ? products.map((p) => ({
               sku: p.sku,
@@ -268,7 +273,7 @@ export function GffLeadForm({
       });
       const json = (await res.json()) as {
         ok: boolean;
-        data?: { ref?: string; message?: string };
+        data?: { ref?: string; message?: string; suppressed?: boolean; duplicate?: boolean };
         error?: { code?: string; message?: string; fields?: Record<string, string> };
       };
 
@@ -282,8 +287,7 @@ export function GffLeadForm({
       const ref = json.data?.ref ?? '';
       setSent({ ref });
 
-      if (payload.type === 'sample') track.sampleSubmit(products?.length ?? 0, ref);
-      else track.leadSubmitEvent(payload.type, ref);
+      track.leadAccepted(payload.type, products?.length ?? 0, json.data);
 
       toast.success(labels.thanks, json.data?.message);
       onSubmitted?.(ref);

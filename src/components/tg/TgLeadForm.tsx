@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, Phone } from 'lucide-react';
 import { useI18n } from '@/components/i18n/I18nProvider';
+import { track } from '@/lib/analytics';
 import { apiUrl } from '@/lib/api-base';
 import type { SampleItem } from '@/lib/types';
 import { cn, isValidUzPhone } from '@/lib/utils';
@@ -118,7 +119,7 @@ export function TgLeadForm({
       });
       const json = (await res.json()) as {
         ok: boolean;
-        data?: { ref?: string };
+        data?: { ref?: string; suppressed?: boolean; duplicate?: boolean };
         error?: { message?: string; fields?: Record<string, string> };
       };
       if (!res.ok || !json.ok) {
@@ -131,6 +132,7 @@ export function TgLeadForm({
       }
       const ref = json.data?.ref ?? '';
       setSent(ref);
+      track.leadAccepted(mode, products?.length ?? 0, json.data);
       tg.haptic('success');
       onSent?.(ref);
     } catch {

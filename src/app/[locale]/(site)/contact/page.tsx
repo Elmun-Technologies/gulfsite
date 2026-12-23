@@ -24,7 +24,7 @@ import { PeopleContacts } from '@/components/layout/PeopleContacts';
 import { LOCALES, makeT, normalizeLocale, type AppLocale } from '@/i18n';
 import { siteConfig } from '@/lib/config';
 import { buildMetadata, breadcrumbLd, localBusinessLd } from '@/lib/seo';
-import { APPLICATIONS, sortTaxons, tr, type Locale } from '@/lib/taxonomy';
+import { APPLICATIONS, sortTaxons, tr, type LeadType, type Locale } from '@/lib/taxonomy';
 import { getProductBySku } from '@/lib/catalog';
 import { JsonLdGroup } from '@/components/seo/JsonLd';
 import { PageHead } from '@/components/ui/PageHead';
@@ -105,12 +105,16 @@ export default async function ContactPage({ params, searchParams }: Props) {
   const address =
     locale === 'ru' ? c.addressRu : locale === 'en' ? c.addressEn : c.address;
 
-  const types = [
-    { id: 'sample', label: t('contact.type.sample') },
-    { id: 'price', label: t('contact.type.price') },
-    { id: 'tech', label: t('contact.type.tech') },
-    { id: 'partner', label: t('contact.type.partner') },
+  // `lead` — /api/leads qabul qiladigan tur (LEAD_TYPES). Namuna bu yerda `contact`:
+  // `sample` turi mahsulot va hudud talab qiladi, ular faqat /samples formasida bor.
+  const types: { id: string; label: string; lead: LeadType }[] = [
+    { id: 'sample', label: t('contact.type.sample'), lead: 'contact' },
+    { id: 'price', label: t('contact.type.price'), lead: 'quote' },
+    { id: 'tech', label: t('contact.type.tech'), lead: 'contact' },
+    { id: 'partner', label: t('contact.type.partner'), lead: 'contact' },
   ];
+  // mahsulot sahifasidagi havolalar: ?type=quote | product | catalog (hujjat so'rovi)
+  const TYPE_ALIAS: Record<string, string> = { quote: 'price', product: 'tech', catalog: 'tech' };
 
   const industries = sortTaxons([...APPLICATIONS]).map((a) => ({
     id: a.id,
@@ -202,7 +206,7 @@ export default async function ContactPage({ params, searchParams }: Props) {
               type="contact"
               locale={locale}
               variant="contact"
-              defaultType={typeParam}
+              defaultType={typeParam && (TYPE_ALIAS[typeParam] ?? typeParam)}
               defaultMessage={defaultMessage}
               thanksVars={{ minutes: biz.responseMinutes }}
               industries={industries}
