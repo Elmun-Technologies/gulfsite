@@ -476,6 +476,8 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
   faqat mahsulot ma'lumoti/config'dan. EN nomlarda tur bor ("Apple Flavour") → `{kind}` bo'sh; doza shablon bo'lsa savol yo'q.
 - **Mahsulot → blog** (2026-12-09): `catalog/[slug]` da "Mavzu bo'yicha maqolalar" (`RelatedArticles`, `path` ro'yxati: mahsulot →
   guruh → kategoriya; `articlesLinkingTo` ro'yxatda oldingi yo'lni yuqori qo'yadi). uz/ru da 418/418 mahsulotda 2–3 maqola, EN'da blok yo'q.
+- **Mahsulot → soha** (2026-12-24): `catalog/[slug]` dagi "Qo'llanilishi" kartalari soha landingiga havola (faqat `industryIds()` va
+  mahsulot soni > 0 — `proxy.ts` sharti). Yangi soha qo'shsangiz havola o'zi paydo bo'ladi.
 - **Blog → mahsulot** (2026-12-13): `lib/blog-products.ts` (`ARTICLE_PRODUCTS`: maqola slug → ≤ 6 katalog slug'i, 34 maqola /
   171 pozitsiya). Maqola sahifasida "Mavzu bo'yicha pozitsiyalar" (aside) + BlogPosting `mentions` (Product `@id`), mahsulot sahifasida
   shu maqola birinchi turadi. Yangi maqola qo'shsangiz — mavzuga mos pozitsiyalarni shu xaritaga yozing (faqat mavjud slug; turdosh

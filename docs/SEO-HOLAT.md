@@ -3,6 +3,22 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-24 (kechki run)
+
+**Raqamlar (jonli):** sitemap **1510** (o'zgarmagan) · deploy jonli (`/version.txt` = main xeshi, #102 jonli) · 60 ta tasodifiy URL:
+0 muammo · `/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 ·
+IndexNow kalit 200 · TTFB `/uz` ≈ 0.47–0.97 s · CI/IndexNow yashil.
+
+**Topilgan (ichki havola):** mahsulot sahifalari (418 × 3 til) soha landinglariga havola bermasdi — "Применение" kartalari
+("Бытовая химия", "Хлебобулочные изделия") oddiy matn edi. Tijoriy soha sahifalari ("Ароматизаторы для выпечки оптом",
+"Отдушки для стирального порошка") faqat sohalar indeksi, kategoriya landingi va blogdan havola olardi.
+
+**Qilingan:** "Применение" kartasi soha landingiga havola (butun karta bosiladi, nom — havola matni). Faqat landingi bor sohalar
+(`industryIds()` + mahsulot soni > 0 — `proxy.ts` sharti bilan bir xil); o'lik havola yo'q.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz) — o'zgarmagan;
+"Gulf Flavours Uzbekistan" brend so'rovida ham yo'q (US indeks).
+
 ## 2026-12-16 (kechki run)
 
 **Raqamlar (jonli):** sitemap **1510** (o'zgarmagan) · deploy jonli (`/version.txt` = main xeshi) · 60 ta tasodifiy URL: 0 muammo ·
