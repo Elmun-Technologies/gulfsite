@@ -26,7 +26,8 @@ import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import { LOCALES, makeT, normalizeLocale, type AppLocale } from '@/i18n';
 import { siteConfig } from '@/lib/config';
 import { buildMetadata, clipText, fitTitle, breadcrumbLd, faqLd, productLd } from '@/lib/seo';
-import { allProducts, getProductBySlug, relatedProducts } from '@/lib/catalog';
+import { allProducts, applicationCounts, getProductBySlug, relatedProducts } from '@/lib/catalog';
+import { industryIds } from '@/lib/industry-copy';
 import {
   ALL_GROUPS,
   APPLICATIONS,
@@ -173,6 +174,10 @@ export default async function ProductPage({ params }: Props) {
     productFacts(product.slug, L) ||
     productDescription(product.category, name, product.applications, product.copyVariant, L);
 
+  // Soha landingi bor bo'lsa karta unga havola beradi (proxy.ts dagi shart bilan bir xil) —
+  // tijoriy soha sahifalariga 418 × 3 mahsulot sahifasidan ichki havola.
+  const appCounts = applicationCounts();
+  const industryPages = new Set(industryIds().filter((id) => (appCounts[id] ?? 0) > 0));
   const apps = product.applications
     .map((id) => {
       const taxon = APPLICATIONS.find((a) => a.id === id);
@@ -180,6 +185,7 @@ export default async function ProductPage({ params }: Props) {
         id,
         label: taxon ? tr(taxon.name, L) : applicationLabel(id, L),
         blurb: t(`applicationBlurb.${id}` as never),
+        href: industryPages.has(id) ? `/${locale}/industries/${id}` : null,
       };
     })
     .filter((a) => a.label !== a.id);
@@ -360,12 +366,23 @@ export default async function ProductPage({ params }: Props) {
         {apps.length ? (
           <div className="grid gap-3 pt-[clamp(24px,3.1vw,40px)] [grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))]">
             {apps.slice(0, 6).map((a) => (
-              <Reveal key={a.id} y={20} className="flex flex-col gap-5 rounded-card bg-panel p-3 pb-7">
+              <Reveal key={a.id} y={20} className="group relative flex flex-col gap-5 rounded-card bg-panel p-3 pb-7">
                 <div className="media-frame relative aspect-16/10 overflow-hidden rounded-media">
                   <AppImage id={a.id} alt={a.label} />
                 </div>
                 <div className="flex flex-col gap-2 px-4">
-                  <span className="text-h5">{a.label}</span>
+                  {a.href ? (
+                    // butun karta bosiladi (after:inset-0), nom — ko'rinadigan havola matni (WCAG 2.5.3)
+                    <Link
+                      href={a.href}
+                      className="inline-flex items-center gap-2 text-h5 text-ink no-underline after:absolute after:inset-0 after:rounded-card after:content-[''] group-hover:underline"
+                    >
+                      {a.label}
+                      <ArrowUpRight size={18} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
+                    </Link>
+                  ) : (
+                    <span className="text-h5">{a.label}</span>
+                  )}
                   <span className="text-[15px] leading-snug text-muted">{a.blurb}</span>
                 </div>
               </Reveal>
