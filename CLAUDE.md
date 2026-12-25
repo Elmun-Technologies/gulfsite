@@ -430,6 +430,10 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
   `LEAD_TYPES` da yo'q, soha id'si `INTEREST_IDS` da yo'q, `quote` formada yo'q hududni talab qilardi). Endi `labels.types[].lead`
   server turini beradi, mavzu xabar boshida `[Narx so‘rovi] …`. Yangi forma/maydon qo'shsangiz — brauzerda yuborib **201** ni ko'ring.
 
+- **Conversions API (2026-12-25)**: server `Lead` — `lib/leads/meta-capi.ts`, token admin → Sozlamalar'da. Events Manager
+  tokeni faqat YUBORADI, `GET /{pixel}` ga "(#100) Missing Permission" beradi — tokenni o'qish so'rovi bilan tekshirmang
+  (`verifyCapiToken`: `/events` ga 30 kunlik hodisa, Meta uni yozmaydi).
+
 ### 4.14 SEO auditi: canonical `localhost` ga qarab qolgan (2026-11-17)
 
 - **Topilma (jonli sayt, curl):** `https://gulfflavours.uz/uz` HTML'ida `canonical`,
