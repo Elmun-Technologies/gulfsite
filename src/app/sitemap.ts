@@ -51,7 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const out: MetadataRoute.Sitemap = [];
 
   /* ---------- Asosiy sahifalar ---------- */
-  for (const p of ['', '/catalog', '/brochure', '/samples', '/quote', '/industries', '/about', '/contact']) {
+  for (const p of ['', '/catalog', '/brochure', '/samples', '/quote', '/industries', '/about', '/contact', '/namuna']) {
     out.push(...entry(p, p === '' ? 1 : 0.8, p === '' ? 'weekly' : 'weekly'));
   }
 
