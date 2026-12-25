@@ -655,7 +655,7 @@ export const uz = {
   'nav.samplesShort': 'Namuna olish',
   'home.hero.chip': 'Gulf Flavours & Fragrances (Dubay) rasmiy distributori',
   'home.hero.title': 'Ta’m va ifor —\nishlab chiqarishingiz uchun',
-  'home.hero.text': 'Oziq-ovqat aromatizatorlari va parfyumeriya kompozitsiyalari — Toshkentdagi ombordan. Avval bepul namunani sinab ko‘ring, keyin partiya buyurtma qiling.',
+  'home.hero.text': 'Oziq-ovqat aromatizatorlari va otdushkalar (atir kompozitsiyalari) — Toshkentdagi ombordan. Avval bepul namunani sinab ko‘ring, keyin partiya buyurtma qiling.',
   'home.hero.ctaSample': 'Bepul namuna olish',
   'home.hero.ctaCatalog': 'Katalog — {count} pozitsiya',
   'home.hero.since': '2002-yildan beri · Jebel Ali, Dubay',
@@ -1297,8 +1297,8 @@ export const uz = {
   'common.items': '{count} pozitsiya',
 
   /* ---- SEO meta (har sahifa uchun) ---- */
-  'seo.home.title': 'Aromatizatorlar ulgurji — Toshkent | GFF O‘zbekiston',
-  'seo.home.description': 'Gulf Flavours & Fragrances (Dubay) ning rasmiy distribyutori. {count} pozitsiya, Toshkentdagi ombor, bepul namuna qutisi va {raw}+ xomashyo bazasi.',
+  'seo.home.title': 'Aromatizator va otdushka ulgurji, Toshkent — GFF Uzbekistan',
+  'seo.home.description': 'Gulf Flavours & Fragrances (Dubay) rasmiy distribyutori: oziq-ovqat aromatizatorlari va otdushkalar. {count} pozitsiya, Toshkentda ombor, bepul namuna.',
   'seo.catalog.title': 'Aromatizator va otdushkalar katalogi',
   'seo.catalog.description': 'GFF katalogi: {positions} — oziq-ovqat aromatizatorlari va parfyumeriya otdushkalari ulgurji, Toshkent omboridan. Hujjatlar va {max} tagacha bepul namuna.',
   'seo.product.title': '{name} — Toshkentda ulgurji',

@@ -618,7 +618,7 @@ export const en: Dict = {
   'nav.samplesShort': 'Samples',
   'home.hero.chip': 'Official distributor of Gulf Flavours & Fragrances (Dubai)',
   'home.hero.title': 'Taste and fragrance —\nbuilt for your production',
-  'home.hero.text': 'Food flavours and fragrance compositions — from our Tashkent warehouse. Try a free sample first, then order the batch.',
+  'home.hero.text': 'Food flavours and fragrance oils for production — from our Tashkent warehouse. Try a free sample first, then order the batch.',
   'home.hero.ctaSample': 'Get a free sample',
   'home.hero.ctaCatalog': 'Catalogue — {count} items',
   'home.hero.since': 'Since 2002 · Jebel Ali, Dubai',
@@ -1259,8 +1259,8 @@ export const en: Dict = {
   'common.items': '{count} items',
 
   /* ---- SEO meta (har sahifa uchun) ---- */
-  'seo.home.title': 'Food Flavours Wholesale in Uzbekistan | GFF',
-  'seo.home.description': 'Official distributor of Gulf Flavours & Fragrances (Dubai). {count} items, Tashkent warehouse, free sample box and a {raw}+ raw-material base.',
+  'seo.home.title': 'Food Flavours & Fragrances Wholesale in Uzbekistan | GFF',
+  'seo.home.description': 'Official distributor of Gulf Flavours & Fragrances (Dubai): food flavours and fragrance oils. {count} items, Tashkent warehouse, free samples.',
   'seo.catalog.title': 'Wholesale flavour & fragrance catalogue',
   'seo.catalog.description': 'GFF catalogue: {positions} — food flavours and fragrance compositions wholesale from our Tashkent warehouse. Technical documents and up to {max} free samples.',
   'seo.product.title': '{name} wholesale in Tashkent',
