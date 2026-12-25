@@ -183,6 +183,14 @@ const sourceSchema = z.object({
   /** o'z analitikamiz identifikatorlari — arizani tashrif yo'li bilan bog'lash */
   visitorId: z.string().regex(/^[a-z0-9]{8,40}$/i).optional(),
   sessionId: z.string().regex(/^[a-z0-9]{8,40}$/i).optional(),
+  /** Meta reklama klik ID (`_fbc` yoki fbclid'dan) va brauzer ID (`_fbp`) — Conversions API uchun */
+  // Noto'g'ri qiymat arizani RAD ETMAYDI — shunchaki tashlab yuboriladi (.catch)
+  fbc: z.string().max(600).regex(/^fb\.\d\.\d{10,14}\.[\w-]{10,500}$/).optional().catch(undefined),
+  fbp: z.string().max(80).regex(/^fb\.\d\.\d{10,14}\.\d{5,25}$/).optional().catch(undefined),
+  /** Ariza yuborilgan sahifaning to'liq manzili */
+  url: z.string().max(1000).optional().catch(undefined),
+  /** Cookie banneridagi tanlov (sayt Vercel'da, API boshqa domenda — cookie kelmaydi) */
+  cookieConsent: z.enum(['all', 'necessary']).optional().catch(undefined),
 });
 
 /* ------------------------------------------------------------

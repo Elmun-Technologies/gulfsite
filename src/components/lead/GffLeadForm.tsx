@@ -30,6 +30,8 @@ import { isValidUzPhone, maskUzPhone, parseUtm } from '@/lib/utils';
 import { fillVars } from '@/i18n/translator';
 import { track } from '@/lib/analytics';
 import { fpIds } from '@/lib/fp-tracker';
+import { metaClickIds } from '@/lib/meta-click';
+import { getConsent } from '@/components/layout/CookieConsent';
 import { apiUrl } from '@/lib/api-base';
 import { useToast } from '@/components/ui/Overlay';
 import { cn } from '@/lib/utils';
@@ -260,6 +262,9 @@ export function GffLeadForm({
         utm: readUtm(),
         visitorId: fpIds()?.vid,
         sessionId: fpIds()?.sid,
+        ...(typeof window === 'undefined' ? {} : metaClickIds()),
+        url: typeof window === 'undefined' ? undefined : window.location.href.slice(0, 1000),
+        cookieConsent: getConsent() ?? undefined,
       },
       website_url: honeypot,
       formStartedAt: startedAt.current || Date.now(),

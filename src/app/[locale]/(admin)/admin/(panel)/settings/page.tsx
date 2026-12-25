@@ -17,6 +17,8 @@ import { getStats } from '@/lib/leads/store';
 import { AdminCard, PageTitle } from '@/components/admin/AdminUi';
 import { TelegramBotCard } from '@/components/admin/TelegramBotCard';
 import { TelegramCredentialsCard } from '@/components/admin/TelegramCredentialsCard';
+import { MetaCapiCard } from '@/components/admin/MetaCapiCard';
+import { capiConfig } from '@/lib/leads/meta-capi';
 import { secretSource } from '@/lib/runtime-secrets';
 import { botStatus, miniAppUrl } from '@/lib/telegram';
 import { effectiveIntegrations, getContent } from '@/lib/content';
@@ -100,6 +102,16 @@ export default async function AdminSettingsPage({ params }: { params: Promise<{ 
             token: secretSource('telegramBotToken', 'TELEGRAM_BOT_TOKEN'),
             chatId: secretSource('telegramChatId', 'TELEGRAM_CHAT_ID'),
             enabled: serverConfig.telegram.isEnabled,
+          }}
+        />
+
+        <MetaCapiCard
+          locale={locale}
+          initial={{
+            pixelId: capiConfig().pixelId,
+            token: secretSource('metaCapiToken', 'META_CAPI_TOKEN'),
+            testCode: secretSource('metaCapiTestCode', 'META_CAPI_TEST_CODE'),
+            enabled: capiConfig().enabled,
           }}
         />
 
