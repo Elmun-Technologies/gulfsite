@@ -154,3 +154,46 @@ export async function sendLeadToMeta(lead: LeadRecord, s: MetaClientSignals): Pr
     return { ok: false, detail: sanitizeLog(String(err).replace(/access_token=[^&\s]+/g, 'access_token=***')).slice(0, 200) };
   }
 }
+
+/**
+ * Tokenni saqlashdan oldin tekshirish.
+ * Events Manager bergan token faqat hodisa YUBORADI — `GET /{pixel}` unga "(#100) Missing Permission"
+ * qaytaradi. Shuning uchun aynan `/events` ga 30 kunlik hodisa yuboramiz: Meta 7 kundan eski hodisani
+ * butun so'rov bilan rad etadi va hech narsa yozmaydi, lekin ruxsatni oldin tekshiradi. Demak:
+ * ruxsat xatosi — token yaroqsiz; parametr (sana) xatosi — token yaroqli.
+ */
+export async function verifyCapiToken(pixelId: string, token: string): Promise<{ ok: boolean; detail?: string }> {
+  const probe = {
+    data: [
+      {
+        event_name: 'TokenCheck',
+        event_time: Math.floor(Date.now() / 1000) - 30 * 86400,
+        action_source: 'website',
+        event_source_url: SITE_URL,
+        user_data: { client_user_agent: 'gff-token-check' },
+      },
+    ],
+  };
+  try {
+    const res = await fetch(
+      `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(pixelId)}/events?access_token=${encodeURIComponent(token)}`,
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(probe),
+        signal: AbortSignal.timeout(8000),
+      },
+    );
+    if (res.ok) return { ok: true };
+    const json = (await res.json().catch(() => ({}))) as {
+      error?: { message?: string; code?: number; error_subcode?: number };
+    };
+    const e = json.error;
+    // subcode 33 — obyekt yo'q yoki ruxsat yo'q
+    const denied = e?.error_subcode === 33 || /permission|does not exist/i.test(e?.message ?? '');
+    if (e?.code === 100 && !denied) return { ok: true };
+    return { ok: false, detail: sanitizeLog(e?.message ?? `HTTP ${res.status}`).slice(0, 200) };
+  } catch (err) {
+    return { ok: false, detail: sanitizeLog(String(err).replace(/access_token=[^&\s]+/g, 'access_token=***')).slice(0, 200) };
+  }
+}
