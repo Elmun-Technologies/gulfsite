@@ -252,6 +252,8 @@ export interface LeadRecord {
     telegram?: boolean | string;
     email?: boolean | string;
     webhook?: boolean | string;
+    /** amoCRM: true — sdelka ochildi; matn — sabab (spam / xato) */
+    amocrm?: boolean | string;
   };
 }
 

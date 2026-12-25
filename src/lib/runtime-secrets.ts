@@ -18,7 +18,17 @@ import { chmodSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync
 import { join } from 'node:path';
 import { DATA_DIR } from './data-dir';
 
-export type RuntimeSecretKey = 'telegramBotToken' | 'telegramChatId' | 'telegramTopicId' | 'metaCapiToken' | 'metaCapiTestCode';
+export type RuntimeSecretKey =
+  | 'telegramBotToken'
+  | 'telegramChatId'
+  | 'telegramTopicId'
+  | 'metaCapiToken'
+  | 'metaCapiTestCode'
+  | 'amocrmSubdomain'
+  | 'amocrmToken'
+  | 'amocrmPipelineId'
+  | 'amocrmStatusId'
+  | 'amocrmResponsibleUserId';
 
 const DIR = join(DATA_DIR, 'secure');
 const FILE = join(DIR, 'settings.json');

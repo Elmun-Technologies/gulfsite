@@ -22,6 +22,7 @@ import { leadInputSchema, issuesToFieldErrors, scoreLead } from '@/lib/leads/sch
 import { createLead, discardUndelivered, findRecentDuplicate } from '@/lib/leads/store';
 import { notifyAll } from '@/lib/leads/notify';
 import { consentFromCookie, cookieValue, sendLeadToMeta } from '@/lib/leads/meta-capi';
+import { amoConfig, syncLeadToAmoInBackground } from '@/lib/leads/amocrm';
 import { checkRateLimit, clientCountry, clientIp, spamScore, verifyTurnstile } from '@/lib/leads/antispam';
 import { serverConfig, siteConfig } from '@/lib/config';
 import { makeT, normalizeLocale } from '@/i18n';
@@ -313,7 +314,10 @@ async function handlePost(req: NextRequest): Promise<Response> {
     );
   }
 
-  /* ---- 11c. Telegram mijoziga tasdiq (Mini App) ---- */
+  /* ---- 11c. amoCRM — sdelka + kontakt (fon rejimida: Telegram va javobni kutdirmaydi) ---- */
+  syncLeadToAmoInBackground(lead);
+
+  /* ---- 11d. Telegram mijoziga tasdiq (Mini App) ---- */
   if (tgUser) {
     const sent = await sendLeadReceived(tgUser, lead.ref, locale);
     if (!sent.ok) console.warn('[api/leads] mijozga Telegram tasdig‘i yuborilmadi:', sanitizeLog(sent.description ?? ''));
@@ -355,6 +359,7 @@ export async function GET() {
       telegram: serverConfig.telegram.isEnabled,
       email: serverConfig.smtp.isEnabled || Boolean(process.env.RESEND_API_KEY),
       webhook: serverConfig.webhook.isEnabled,
+      amocrm: amoConfig().enabled,
     },
   });
 }

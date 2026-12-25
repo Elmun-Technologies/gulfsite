@@ -18,6 +18,8 @@ import { AdminCard, PageTitle } from '@/components/admin/AdminUi';
 import { TelegramBotCard } from '@/components/admin/TelegramBotCard';
 import { TelegramCredentialsCard } from '@/components/admin/TelegramCredentialsCard';
 import { MetaCapiCard } from '@/components/admin/MetaCapiCard';
+import { AmoCrmCard } from '@/components/admin/AmoCrmCard';
+import { amoConfig } from '@/lib/leads/amocrm';
 import { capiConfig } from '@/lib/leads/meta-capi';
 import { secretSource } from '@/lib/runtime-secrets';
 import { botStatus, miniAppUrl } from '@/lib/telegram';
@@ -93,6 +95,7 @@ export default async function AdminSettingsPage({ params }: { params: Promise<{ 
             <Check ok={ch.telegram} label="Telegram bot (token + chat ID)" />
             <Check ok={ch.email} label="E-mail (SMTP_* / RESEND_API_KEY + LEAD_EMAIL_TO)" />
             <Check ok={ch.webhook} label="Webhook / CRM (LEAD_WEBHOOK_URL)" />
+            <Check ok={amoConfig().enabled} label="amoCRM (subdomen + token)" />
           </ul>
         </AdminCard>
 
@@ -112,6 +115,23 @@ export default async function AdminSettingsPage({ params }: { params: Promise<{ 
             token: secretSource('metaCapiToken', 'META_CAPI_TOKEN'),
             testCode: secretSource('metaCapiTestCode', 'META_CAPI_TEST_CODE'),
             enabled: capiConfig().enabled,
+          }}
+        />
+
+        <AmoCrmCard
+          locale={locale}
+          initial={{
+            host: amoConfig().host,
+            token: secretSource('amocrmToken', 'AMOCRM_TOKEN'),
+            pipelineId: amoConfig().pipelineId ?? null,
+            statusId: amoConfig().statusId ?? null,
+            responsibleUserId: amoConfig().responsibleUserId ?? null,
+            enabled: amoConfig().enabled,
+            pending: 0,
+            account: '',
+            pipelines: [],
+            users: [],
+            error: '',
           }}
         />
 

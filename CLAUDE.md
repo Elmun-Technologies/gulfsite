@@ -434,6 +434,13 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
   tokeni faqat YUBORADI, `GET /{pixel}` ga "(#100) Missing Permission" beradi — tokenni o'qish so'rovi bilan tekshirmang
   (`verifyCapiToken`: `/events` ga 30 kunlik hodisa, Meta uni yozmaydi).
 
+- **amoCRM (2026-12-25)**: har bir qabul qilingan ariza (spam < 50) amoCRM'da sdelka + kontakt (+ kompaniya) bo'lib ochiladi —
+  `lib/leads/amocrm.ts`. `/api/leads` uni **fon rejimida** ishga tushiradi (Telegram va javobni kutdirmaydi); natija
+  `notifications.amocrm` ga yoziladi. Ulanish admin → Sozlamalar → amoCRM (subdomen + uzoq muddatli token, voronka/bosqich/mas'ul;
+  env: `AMOCRM_SUBDOMAIN`, `AMOCRM_TOKEN`, `AMOCRM_PIPELINE_ID`, `AMOCRM_STATUS_ID`, `AMOCRM_RESPONSIBLE_USER_ID`).
+  Telefon bo'yicha mavjud kontakt topilsa — yangisi ochilmaydi. UTM amoCRM'ning `UTM_*` maydonlariga; hisobda ular bo'lmasa (400)
+  maydonlarsiz qayta yuboriladi, UTM eslatmada qoladi. Yiqilganlarini kartadagi "Qayta yuborish" (oxirgi 14 kun) tiklaydi.
+
 ### 4.14 SEO auditi: canonical `localhost` ga qarab qolgan (2026-11-17)
 
 - **Topilma (jonli sayt, curl):** `https://gulfflavours.uz/uz` HTML'ida `canonical`,
