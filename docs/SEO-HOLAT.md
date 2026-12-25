@@ -3,6 +3,21 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-25 (kechki run)
+
+**Raqamlar (jonli):** sitemap **1514** (o'zgarmagan) · deploy jonli (`/version.txt` = main xeshi, #108 jonli) · 60 ta tasodifiy URL:
+0 muammo · `/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 ·
+IndexNow kalit 200 · TTFB `/uz` ≈ 0.79–1.0 s · CI/IndexNow yashil (09:15 dagi IndexNow qizili keyingi run'da yashil).
+
+**Topilgan:** ikkita kategoriya landingi (eng kuchli hub sahifalar) H1'i kalit so'zsiz: "Пищевые ароматизаторы", "Atir kompozitsiyalari"
+(UZ'da "otdushka" yo'q, title bilan mos emas), "Fragrances & perfumery".
+
+**Qilingan:** kategoriya H1 so'rov shaklida (`catseo.<cat>.heading`, 2 × 3 til): "Пищевые ароматизаторы оптом", "Отдушки и парфюмерные
+композиции оптом", "Oziq-ovqat aromatizatorlari ulgurji", "Otdushka va atir kompozitsiyalari ulgurji", "Food flavours wholesale",
+"Fragrance oils & compounds wholesale". Kalitsiz (admin qo'shgan) kategoriya — eski nom.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz) — o'zgarmagan.
+
 ## 2026-12-25 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **1514** (+4: #104 maqolalari jonli) · deploy jonli (`/version.txt` = main xeshi) · 64 URL (60 tasodifiy +

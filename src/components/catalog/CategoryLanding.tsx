@@ -109,12 +109,16 @@ export function CategoryLanding({
 
   // H1 — so'rov shaklida ("Ароматизаторы «Хлеб и выпечка»"), title'ning qisqa shakli bilan bir xil.
   // Avval "Хлеб и выпечка · Пищевые ароматизаторы" edi. Matni yo'q (admin qo'shgan) kategoriya — eski shakl.
+  // Kategoriya H1 ham so'rov shaklida ("Пищевые ароматизаторы оптом"; avval faqat "Пищевые ароматизаторы").
   const shortKey = `catseo.${category}.groupTitleShort`;
+  const headingKey = `catseo.${category}.heading`;
   const heading = groupLabel
     ? t.raw(shortKey as never) !== shortKey
       ? t(shortKey as never, { group: groupLabel })
       : `${groupLabel} · ${catLabel}`
-    : catLabel;
+    : t.raw(headingKey as never) !== headingKey
+      ? t(headingKey as never)
+      : catLabel;
 
   const crumbs = [
     { label: t('nav.home'), href: `/${locale}` },
