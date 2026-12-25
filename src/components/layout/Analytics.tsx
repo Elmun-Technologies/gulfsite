@@ -15,6 +15,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { getConsent } from './CookieConsent';
+import { captureFbclid } from '@/lib/meta-click';
 
 declare global {
   interface Window {
@@ -135,6 +136,7 @@ export function Analytics({ ids, siteUrl }: { ids: AnalyticsIds; siteUrl: string
 
   /* dataLayer + rozilik — har doim; vositalar faqat roziligdan keyin */
   useEffect(() => {
+    captureFbclid();
     window.dataLayer = window.dataLayer ?? [];
     const grant = getConsent() === 'all';
     window.dataLayer.push({

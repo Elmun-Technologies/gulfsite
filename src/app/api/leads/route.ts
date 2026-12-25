@@ -21,6 +21,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { leadInputSchema, issuesToFieldErrors, scoreLead } from '@/lib/leads/schema';
 import { createLead, discardUndelivered, findRecentDuplicate } from '@/lib/leads/store';
 import { notifyAll } from '@/lib/leads/notify';
+import { consentFromCookie, cookieValue, sendLeadToMeta } from '@/lib/leads/meta-capi';
 import { checkRateLimit, clientCountry, clientIp, spamScore, verifyTurnstile } from '@/lib/leads/antispam';
 import { serverConfig, siteConfig } from '@/lib/config';
 import { makeT, normalizeLocale } from '@/i18n';
@@ -265,6 +266,19 @@ async function handlePost(req: NextRequest): Promise<Response> {
   const results = await notifyAll(lead);
   const notifyMap: Record<string, boolean | string> = {};
   for (const r of results) notifyMap[r.channel] = r.ok ? true : (r.detail ?? false);
+
+  /* ---- 11a. Meta Conversions API — server `Lead` (brauzer Pixel'i bilan event_id orqali birlashadi) ---- */
+  if (!tgUser) {
+    const cookies = req.headers.get('cookie');
+    const capi = await sendLeadToMeta(lead, {
+      fbc: data.source?.fbc || cookieValue(cookies, '_fbc'),
+      fbp: data.source?.fbp || cookieValue(cookies, '_fbp'),
+      eventSourceUrl: data.source?.url || referer || undefined,
+      consent: data.source?.cookieConsent ?? consentFromCookie(cookies),
+    });
+    notifyMap.meta_capi = capi.ok ? true : (capi.skipped ?? capi.detail ?? false);
+    if (!capi.ok && !capi.skipped) console.warn('[api/leads] Meta CAPI:', sanitizeLog(capi.detail ?? ''));
+  }
 
   // Bildirishnoma natijalarini leadga yozib qo'yamiz (admin panelda ko'rinadi)
   try {
