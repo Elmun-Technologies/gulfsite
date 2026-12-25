@@ -3,6 +3,25 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-25 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **1514** (+4: #104 maqolalari jonli) · deploy jonli (`/version.txt` = main xeshi) · 64 URL (60 tasodifiy +
+4 yangi maqola): 0 muammo · `/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`,
+`/foo.txt` → 404 · IndexNow kalit 200 · TTFB `/uz` ≈ 0.47–1.33 s · CI/IndexNow yashil. UZ sweep (522 URL): 0 dublikat title/description.
+
+**Topilgan:** bosh sahifa (eng kuchli sahifa) ikkinchi yo'nalishni nishonga olmasdi — UZ bosh sahifada "otdushka" **0** marta, RU'da 2;
+title/description faqat "aromatizator". `/uz/category/flavours/savoury` title/H1 da ASCII apostrof ("go'shtli") — manba kodda to'g'ri,
+admin katalog tuzatmasidan (overrides) keladi.
+
+**Qilingan:** bosh sahifa title/description/hero matni (3 til): "Aromatizator va otdushka ulgurji, Toshkent", "Пищевые ароматизаторы и
+отдушки оптом в Ташкенте", "Food Flavours & Fragrances Wholesale in Uzbekistan". Tavsifda "4000+ xomashyo" o'rniga mahsulot
+yo'nalishlari (155 belgi chegarasi; fakt sahifada qoladi).
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (prom.uz, goldenpages, yellowpages, glotr, uzum, olx, top.uz) — o'zgarmagan.
+GFF goldenpages "Ароматизаторы пищевые" rubrikasida 17 kompaniyadan **2-o'rinda** (GFF.UZ). prom.uz "Ароматизаторы": 56 taklif / 20 sotuvchi,
+**47 tasi "Нет в наличии"**; Grand Flavour — ~24 pozitsiya, hammasi "нет в наличии", narx "договорная", sayt yo'q; HERCULES — bitta umumiy
+"ароматизаторы и эмульсии" e'loni, ro'yxat/doza yo'q. GFF ustunligi: omborda mavjudlik + har pozitsiya sahifasi + bepul namuna.
+
 ## 2026-12-24 (kechki run)
 
 **Raqamlar (jonli):** sitemap **1510** (o'zgarmagan) · deploy jonli (`/version.txt` = main xeshi, #102 jonli) · 60 ta tasodifiy URL:

@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const count = productCount();
 
   const title = t('seo.home.title');
-  const description = t('seo.home.description', { count, raw: siteConfig.stats.rawMaterials });
+  const description = t('seo.home.description', { count });
 
   return {
     ...buildMetadata({
