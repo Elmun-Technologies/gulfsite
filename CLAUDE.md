@@ -502,6 +502,7 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
 - **Soha va guruh landinglarida H1 so'rov shaklida**: soha — `INDUSTRY_SEO_TITLE` (title bilan bir xil,
   "Ароматизаторы для выпечки оптом"; avval faqat "Хлебобулочные и выпечка"), guruh — `catseo.<cat>.groupTitleShort`
   ("Ароматизаторы «Хлеб и выпечка»"; avval "Хлеб и выпечка · Пищевые ароматизаторы").
+- **Kategoriya landingi H1** (2026-12-25): `catseo.<cat>.heading` ("Пищевые ароматизаторы оптом"); kalit yo'q bo'lsa taksonomiya nomi.
 - **Title noyobligi**: soha title'i blog maqolasi yoki guruh landingi title'i bilan AYNAN bir xil bo'lmasin (2026-12-14 sweep'da
   5 juft topildi). Soha — tijoriy ("… оптом"), maqola — ma'lumot beruvchi. Yangi soha/maqola/guruh title'idan keyin sitemap sweep'ida dublikatni tekshiring.
 - **TUZOQ: ildiz `app/not-found.tsx` da `headers()`/`cookies()` ISHLATMANG** — u har sahifa daraxtining
