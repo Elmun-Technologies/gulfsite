@@ -3,6 +3,23 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-26 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **1521** (+7: #110 `/namuna` × 3, #111 maqolalari × 2 × 2) · deploy jonli (`/version.txt` = main xeshi) ·
+66 URL (60 tasodifiy + 6 yangi): 0 muammo · `/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 ·
+`/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 · TTFB `/uz` ≈ 0.47–1.0 s · CI/IndexNow yashil.
+
+**Topilgan:** `/uz/category/flavours/savoury` title/H1/description va `/llms.txt` da hamon "Tuzli va go'shtli" (ASCII apostrof,
+admin tuzatmasidan). `/namuna` (reklama landingi, header/footer'siz) indekslanadi va `/samples` bilan bir xil niyatga ("бесплатные
+образцы ароматизаторов") da'vogar — egasining qarori, kuzatiladi.
+
+**Qilingan:** admin tuzatmalarining UZ matnida apostroflar o'qish va saqlashda §7 ga keltiriladi (`normalizeUzApostrophes`).
+
+**Raqobat/AI:** 7 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz) — o'zgarmagan.
+goldenpages "Отдушки для мыла" — 1 kompaniya (FIRSOV AND TRADE PARTNERS), "Отдушки" — 4 (FIRSOV, ASM-GRUP, EUROSNAB, FRAGRANCES);
+GFF ikkalasida ham yo'q. ASM GRUP (glotr) otdushkani narx bilan (≈414 ming so'm/kg) va hid notalari bilan beradi, doza/qadoq/MOQ yo'q.
+prom.uz "Эфирные масла": 113 taklif / 23 sotuvchi — hammasi chakana flakon, kg qadoqli B2B taklif yo'q.
+
 ## 2026-12-25 (kechki run)
 
 **Raqamlar (jonli):** sitemap **1514** (o'zgarmagan) · deploy jonli (`/version.txt` = main xeshi, #108 jonli) · 60 ta tasodifiy URL:

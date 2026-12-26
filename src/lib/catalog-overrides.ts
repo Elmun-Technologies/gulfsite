@@ -65,9 +65,21 @@ function str(v: unknown, max = 400): string {
   return typeof v === 'string' ? v.trim().slice(0, max) : '';
 }
 
+/**
+ * O‘zbek apostroflari (CLAUDE.md §7): harflar orasidagi `'`, `` ` ``, ʻ, ʼ, ‘, ’ →
+ * o/g dan keyin U+2018 (o‘, g‘), qolgan joyda tutuq U+2019 (ta’m).
+ * Admin klaviaturadan ASCII yozadi ("go'shtli") — u title/H1/llms.txt ga tushardi.
+ * So'z chetidagi qo'shtirnoq vazifasidagi `'` o'zgarmaydi.
+ */
+export function normalizeUzApostrophes(s: string): string {
+  return s.replace(/(\p{L})['`\u02BB\u02BC\u2018\u2019](?=\p{L})/gu, (_, prev: string) =>
+    prev + (/[oOgG]/.test(prev) ? '\u2018' : '\u2019'),
+  );
+}
+
 export function tri(v: unknown, max = 400): Trilingual {
   const o = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
-  return { uz: str(o.uz, max), ru: str(o.ru, max), en: str(o.en, max) };
+  return { uz: normalizeUzApostrophes(str(o.uz, max)), ru: str(o.ru, max), en: str(o.en, max) };
 }
 
 function hasText(t: Trilingual | undefined): t is Trilingual {

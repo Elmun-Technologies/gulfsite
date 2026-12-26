@@ -384,6 +384,9 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
   mahsulot/guruh slug'lari `proxy.ts` → `catalogPathMissing()` da tekshiriladi va mavjud
   bo'lmagan yo'lga rewrite qilinadi (router 404 → ildiz `not-found.tsx`, to'liq qobiq).
   Yangi dinamik ommaviy segment qo'shsangiz — shu ro'yxatga qo'shing.
+- **UZ apostroflari tuzatmalarda** (2026-12-26): `tri()` (o'qishda `sanitizeOverrides`, saqlashda admin route) UZ matnida
+  harflar orasidagi `'`/`` ` ``/ʻ/ʼ/‘/’ ni `normalizeUzApostrophes()` bilan §7 ga keltiradi (o/g dan keyin U+2018, aks holda U+2019).
+  Sabab: admin ASCII yozgan "Tuzli va go'shtli" guruh title/H1, breadcrumb va `/llms.txt` da ko'rinardi.
 - **Yangi kategoriya** landing sahifasiga ega emas (`catseo.*` matni yo'q) — havolalar
   `categoryHref()/groupHref()` orqali katalog filtriga ketadi. Kod `BENEFITS/STORAGE/BLURBS`
   uchun aromatizator matnini zaxira qiladi.
