@@ -55,6 +55,7 @@ export const ARTICLE_PRODUCTS: Readonly<Record<string, readonly string[]>> = {
   'asal-holva-va-zarang-aromatizatorlari': ['honey', 'halva', 'maple', 'sesame', 'peanut', 'toffee-and-pistachio'],
   'uzum-anor-va-tut-aromatizatorlari': ['grape', 'white-grape', 'black-grape', 'grape-concord', 'pomegranate', 'mulberry'],
   'pechene-tort-va-solod-aromatizatorlari': ['biscuit', 'lotus-biscuit', 'marie', 'red-velvet', 'malt', 'bread'],
+  'sirop-va-topping-uchun-aromatizator': ['salt-caramel', 'hazelnut', 'french-vanilla', 'irish-coffee', 'chocolate-hazelnut', 'grenadine'],
 };
 
 /** Maqola ko'rsatgan mahsulot yo'llari (`/catalog/<slug>`, til prefiksisiz) */
