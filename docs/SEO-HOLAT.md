@@ -3,6 +3,24 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-27 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **1521** (o'zgarmagan) · deploy jonli (`/version.txt` = main xeshi, #112 jonli) · 60 ta tasodifiy URL:
+0 muammo · `/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 ·
+IndexNow kalit 200 · TTFB `/uz` ≈ 0.52–1.0 s · CI/IndexNow yashil.
+
+**Topilgan:** sohalar indeksi (`/industries`, 16 soha landingiga hub) eng zaif hub: H1 faqat "Отрасли"/"Sohalar", title'da "отдушки" yo'q,
+~250 so'z, FAQ yo'q (soha va guruh landinglarida bor).
+
+**Qilingan:** H1 so'rov shaklida ("Ароматизаторы и отдушки для производства" / "Ishlab chiqarish uchun aromatizator va otdushkalar" /
+"Flavours and fragrances for manufacturers"), title "Ароматизаторы и отдушки для {count} отраслей" (3 til, ≤ 56 belgi), 5 savollik FAQ +
+FAQPage: tanlash, eng ko'p pozitsiyali 3 soha va otdushka sohalari (sonlar katalogdan), namuna (config), narx.
+
+**Raqobat/AI:** 7 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz) — o'zgarmagan.
+goldenpages "Ароматизаторы для безалкогольных напитков": 4 kompaniya (AROMA CLASSIC, BALERO, EUROSNAB, GFG GRAND FOOD GROUP) — GFF yo'q,
+garchi "Напитки" katalogdagi eng katta soha (210 pozitsiya). BEST AROMA-TECH (goldenpages): 2 rubrika, sayt/mahsulot yo'q. HERCULES (prom.uz):
+bitta umumiy "ароматизаторы и эмульсии" e'loni, ro'yxat/doza/MOQ yo'q.
+
 ## 2026-12-26 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **1521** (+7: #110 `/namuna` × 3, #111 maqolalari × 2 × 2) · deploy jonli (`/version.txt` = main xeshi) ·

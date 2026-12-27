@@ -5,6 +5,7 @@
  *          ("A sense of Bliss" — slogan tarjima qilinmaydi, §10.4)
  * GRID — "Qaysi soha uchun ishlaysiz?" + yo'nalishlar soni (MA'LUMOTDAN)
  *          va 14 ta kartochka: 0N · rasm (agar bor bo'lsa) · nom · chip'lar
+ * FAQ  — 4–5 savol (FAQPage JSON-LD): javoblar faqat katalog sonlari va config'dan
  * CTA  — 3 ta kapsula: "soha" · navy strelka · mis "Sohangiz yo'qmi?"
  *
  * Kartochka ohanglari (navy / copper / panel) `lib/design.ts →
@@ -17,7 +18,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { LOCALES, makeT, normalizeLocale, type AppLocale } from '@/i18n';
-import { buildMetadata, breadcrumbLd, linkListLd } from '@/lib/seo';
+import { buildMetadata, breadcrumbLd, faqLd, linkListLd } from '@/lib/seo';
 import { industriesWithData, monogramCopy, publicAssetExists } from '@/lib/design';
 import type { Locale } from '@/lib/taxonomy';
 import { JsonLdGroup } from '@/components/seo/JsonLd';
@@ -25,6 +26,9 @@ import { PageHead } from '@/components/ui/PageHead';
 import { Section, SectionHeader } from '@/components/ui/SectionHeader';
 import { MonogramPanel } from '@/components/ui/MonogramPanel';
 import { ButtonLink } from '@/components/ui/Button';
+import { Faq, type FaqItem } from '@/components/ui/Faq';
+import { siteConfig } from '@/lib/config';
+import { FRAGRANCE_INDUSTRIES } from '@/lib/industry-seo';
 import { Reveal } from '@/components/motion';
 import { cn } from '@/lib/utils';
 import { ensureCatalog } from '@/lib/catalog-live';
@@ -72,6 +76,28 @@ export default async function IndustriesPage({ params }: Props) {
   // Faqat haqiqatan mahsuloti bor yo'nalishlar (§7.1 — son ma'lumotdan)
   const industries = industriesWithData(L);
 
+  // FAQ (AI/GEO): javoblar faqat katalog sonlari va config'dan — to'qilgan da'vo yo'q
+  const [qo, qc] = locale === 'en' ? ['“', '”'] : ['«', '»'];
+  const fmt = (list: typeof industries) =>
+    list.map((i) => `${qo}${i.label}${qc} — ${t.tp('plural.positions', i.count)}`).join(', ');
+  const top = [...industries].sort((a, b) => b.count - a.count).slice(0, 3);
+  const fragrance = industries.filter((i) => FRAGRANCE_INDUSTRIES.has(i.id));
+  const faq: FaqItem[] = [
+    { q: t('industries.faqChooseQ'), a: t('industries.faqChooseA', { count: industries.length }) },
+    ...(top.length ? [{ q: t('industries.faqTopQ'), a: t('industries.faqTopA', { list: fmt(top) }) }] : []),
+    ...(fragrance.length
+      ? [{ q: t('industries.faqFragranceQ'), a: t('industries.faqFragranceA', { list: fmt(fragrance) }) }]
+      : []),
+    {
+      q: t('industries.faqSamplesQ'),
+      a: t('industries.faqSamplesA', {
+        max: siteConfig.business.sampleBoxMaxItems,
+        days: siteConfig.business.sampleDeliveryDays,
+      }),
+    },
+    { q: t('industries.faqPriceQ'), a: t('industry.faqPriceA') },
+  ];
+
   return (
     <>
       <JsonLdGroup
@@ -88,12 +114,14 @@ export default async function IndustriesPage({ params }: Props) {
             locale,
             t('nav.industries'),
           ),
+          faqLd(faq),
         ]}
       />
 
       {/* ============ HERO ============ */}
+      {/* H1 so'rov shaklida (title bilan mos, §4.16a); avval faqat "Sohalar"/"Отрасли" edi */}
       <PageHead
-        title={t('nav.industries')}
+        title={t('industries.heading')}
         text={t('industries.head.text')}
         crumbs={[{ label: t('nav.home'), href: `/${locale}` }, { label: t('nav.industries') }]}
         crumbLabel={t('nav.industries')}
@@ -207,6 +235,17 @@ export default async function IndustriesPage({ params }: Props) {
             </Reveal>
           ))}
         </div>
+      </Section>
+
+      {/* ============ FAQ ============ */}
+      <Section>
+        <Faq
+          title={t('faq.title')}
+          items={faq}
+          moreLabel={t('faq.more')}
+          moreHref={`/${locale}/contact`}
+          firstOpen={false}
+        />
       </Section>
 
       {/* ============ CTA — 3 ta kapsula ============ */}
