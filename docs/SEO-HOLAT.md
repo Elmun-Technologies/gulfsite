@@ -3,6 +3,24 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-28 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **1525** (+4: #114 maqolalari) · deploy jonli (`/version.txt` = main xeshi, #114 jonli) · 64 URL (60 tasodifiy +
+4 yangi maqola): 0 muammo · to'liq sweep (1525 URL): 0 dublikat title/description, title ≤ 60, description ≤ 155 · `/` → `/uz` 307 ·
+www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 ·
+TTFB `/uz` ≈ 0.51–1.16 s · CI/IndexNow yashil.
+
+**Topilgan:** `/catalog` (3 til, asosiy hub) birinchi HTML'da `<main>` ichida faqat `loading.tsx` skeleti (sweep: main'da **1 so'z**);
+H1, filtrlar va pozitsiyalar footer'dan keyin yashirin `<div hidden id="S:0">` da — Googlebot, bingbot va OAI-SearchBot UA bilan ham shunday.
+JS bajarmaydigan AI crawler'lar katalog sahifasini bo'sh ko'rardi. Skelet ichida RU/EN sahifada ham "Yuklanmoqda…".
+
+**Qilingan:** `catalog/(list)/loading.tsx` olib tashlandi — HTML to'liq (main'da 463 so'z, 24 pozitsiya havolasi, H1 footer'dan oldin);
+filtr o'zgarishida eski natija `useTransition` bilan xiralashadi (`aria-busy`). 404 holatlari o'zgarmadi.
+
+**Raqobat/AI:** 7 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz, liki.uz) — o'zgarmagan.
+goldenpages "Отдушки для жидких моющих средств": 2 kompaniya (FIRSOV AND TRADE PARTNERS, ASM-GRUP) — narx/namuna/MOQ yo'q, GFF yo'q.
+prom.uz "Ароматизаторы и ароматизирующие вещества": 56 taklif / 20 sotuvchi, Balero ~15 e'lon — hammasi "нет в наличии".
+
 ## 2026-12-27 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **1521** (o'zgarmagan) · deploy jonli (`/version.txt` = main xeshi, #112 jonli) · 60 ta tasodifiy URL:
