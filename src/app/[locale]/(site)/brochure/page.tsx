@@ -7,6 +7,7 @@
  */
 
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { LOCALES, makeT, normalizeLocale, type AppLocale } from '@/i18n';
 import { buildMetadata, breadcrumbLd } from '@/lib/seo';
@@ -17,6 +18,9 @@ import { Section } from '@/components/ui/SectionHeader';
 import { ButtonLink } from '@/components/ui/Button';
 import { Flipbook } from '@/components/brochure/Flipbook';
 import { ensureCatalog } from '@/lib/catalog-live';
+import { productCount } from '@/lib/catalog';
+import { categoryHref, categoryIdsWithData, groupHref, groupsFor } from '@/lib/category-pages';
+import type { Locale } from '@/lib/taxonomy';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -44,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata({
     locale,
     title: t('seo.brochure.title'),
-    description: t('seo.brochure.description'),
+    description: t('seo.brochure.description', { positions: t.tp('plural.positions', productCount()) }),
     path: '/brochure',
     image: brochure.pages[0]?.src,
   });
@@ -57,6 +61,12 @@ export default async function BrochurePage({ params }: Props) {
   const t = makeT(locale);
   const { brochure, fallback } = getBrochure(locale);
   const sizeMb = (brochure.pdfSizeKb / 1024).toFixed(1);
+  // Flipbook — rasmlar: JS'siz o'quvchi (AI crawler) uchun katalog assortimenti matn va
+  // ichki havolalar ko'rinishida (kategoriya/guruh landinglari, sonlar ma'lumotdan — §7.1).
+  const range = categoryIdsWithData().map((id) => {
+    const groups = groupsFor(id, locale as Locale);
+    return { id, groups, total: groups.reduce((n, g) => n + g.count, 0) };
+  });
 
   return (
     <>
@@ -113,6 +123,34 @@ export default async function BrochurePage({ params }: Props) {
           }}
         />
       </Section>
+
+      {range.length ? (
+        <Section gap={false} className="flex flex-col gap-6 pt-12">
+          <div className="flex max-w-[760px] flex-col gap-2">
+            <h2 className="m-0 text-[clamp(26px,2.6vw,36px)] font-normal tracking-[-0.02em]">{t('brochure.siteTitle')}</h2>
+            <p className="m-0 text-[16px] leading-[1.55] text-muted">
+              {t('brochure.siteLead', { positions: t.tp('plural.positions', productCount()) })}
+            </p>
+          </div>
+          {range.map((c) => (
+            <div key={c.id} className="flex flex-col gap-3">
+              <h3 className="m-0 text-[20px] font-normal">
+                <Link href={categoryHref(c.id, locale)} className="underline-offset-4 hover:underline">
+                  {t(`catseo.${c.id}.heading` as never)}
+                </Link>{' '}
+                <span className="text-muted">· {t.tp('plural.positions', c.total)}</span>
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {c.groups.map((g) => (
+                  <Link key={g.id} href={groupHref(c.id, g.id, locale)} className="cert-pill no-underline hover:border-ink">
+                    {g.label} <span className="opacity-60">· {g.count}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </Section>
+      ) : null}
 
       <Section>
         <div
