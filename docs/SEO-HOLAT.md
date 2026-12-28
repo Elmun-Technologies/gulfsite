@@ -3,6 +3,21 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-28 (kechki run)
+
+**Raqamlar (jonli):** sitemap **1525** (o'zgarmagan) · deploy jonli (`/version.txt` = main xeshi, #115 jonli; `/ru/catalog` da `id="S:0"` → 0) ·
+60 ta tasodifiy URL: 0 muammo · `/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`,
+`/foo.txt` → 404 · IndexNow kalit 200 · TTFB `/uz` ≈ 0.73–0.76 s · CI/IndexNow yashil.
+
+**Topilgan:** `/brochure` (3 til, sitemap'da) eng yupqa indekslanadigan sahifa — main'da ~103 so'z, kontent faqat flipbook rasmlari
+(JS'siz/AI o'quvchi uchun bo'sh), assortiment sahifalariga ichki havola yo'q; tavsif 101 belgi, UZ title'da "atirlar" (otdushka emas).
+
+**Qilingan:** flipbook ostida "Ассортимент каталога на сайте": 2 kategoriya landingi + 27 guruh landingi havolasi, sonlar ma'lumotdan
+(main ~250 so'z, 29 ichki havola); tavsif pozitsiyalar soni bilan (121–140 belgi); UZ title "Elektron katalog: aromatizator, otdushka".
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz) — o'zgarmagan.
+Eslatma: sayt efir moylarini sotmaydi (`/llms.txt`) — "эфирные масла оптом" so'rovi maqsadli emas.
+
 ## 2026-12-28 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **1525** (+4: #114 maqolalari) · deploy jonli (`/version.txt` = main xeshi, #114 jonli) · 64 URL (60 tasodifiy +
