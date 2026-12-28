@@ -15,7 +15,7 @@
  * Kategoriya tab'lari har doim BIRTA QATORDA, gorizontal scroll (§9).
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
@@ -111,6 +111,12 @@ export function CatalogExplorer({
   formLabels,
 }: CatalogExplorerProps) {
   const router = useRouter();
+  /**
+   * Filtr/sahifa o'zgarishi — transition: yangi natija kelguncha eski ro'yxat
+   * xira ko'rinadi (`aria-busy`). Avval bu vazifani `loading.tsx` skeleti
+   * bajarardi, lekin u birinchi HTML'ni ham skeletga aylantirardi (§4.13a).
+   */
+  const [pending, startTransition] = useTransition();
   const pathname = usePathname();
   const params = useSearchParams();
   const box = useSampleBox();
@@ -146,7 +152,9 @@ export function CatalogExplorer({
       mutate(next);
       if (!next.get('page') || next.get('page') === '1') next.delete('page');
       const qs = next.toString();
-      router[opts.shallow ? 'replace' : 'push'](qs ? `${pathname}?${qs}` : pathname, { scroll: opts.scroll ?? false });
+      startTransition(() => {
+        router[opts.shallow ? 'replace' : 'push'](qs ? `${pathname}?${qs}` : pathname, { scroll: opts.scroll ?? false });
+      });
     },
     [params, pathname, router],
   );
@@ -412,7 +420,11 @@ export function CatalogExplorer({
           id="panel-catalog-cat"
           role="tabpanel"
           aria-labelledby={`tab-catalog-cat-${activeCategory}`}
-          className="flex min-w-0 flex-[999_1_560px] flex-col gap-4"
+          aria-busy={pending || undefined}
+          className={cn(
+            'flex min-w-0 flex-[999_1_560px] flex-col gap-4 transition-opacity duration-200',
+            pending && 'opacity-60',
+          )}
         >
           {/* ---- Namuna qutisi paneli ---- */}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-pill bg-navy py-3.5 pl-[26px] pr-3.5 text-white max-tab:rounded-card max-tab:p-5">

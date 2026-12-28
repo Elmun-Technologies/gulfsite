@@ -76,8 +76,8 @@ const kindLabel = productKindLabel;
  *
  * Soft-404 xavfi (§4.3): avval `catalog/loading.tsx` shu segmentni ham
  * Suspense bilan o'rardi va noma'lum slug uchun `notFound()` 200 + skelet
- * qaytarardi. Endi ro'yxat sahifasi va uning skeleti `catalog/(list)/`
- * ichida — mahsulot sahifasining ustida loading chegarasi YO'Q, shuning
+ * qaytarardi. Endi ro'yxat sahifasi `catalog/(list)/` ichida va katalogda
+ * loading chegarasi umuman YO'Q (2026-12-28, §4.13a), shuning
  * uchun `notFound()` haqiqiy 404 beradi (production'da tekshirilgan).
  */
 export const dynamicParams = true;

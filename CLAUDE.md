@@ -375,9 +375,13 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
   funksiyalari sinxron qoldi; ro'yxat `__replaceProducts()` bilan almashtiriladi,
   taksonomiya massivlari JOYIDA (`splice`) yangilanadi, `byId()` keshi o'zi qayta quriladi.
 - **Mahsulot sahifasi `dynamicParams = true`** (admin qo'shgan mahsulot build'siz ochiladi).
-  Soft-404 bo'lmasligi uchun ro'yxat sahifasi va `loading.tsx` `catalog/(list)/` ichida —
-  `[slug]` ustida loading chegarasi YO'Q. Yangi loading.tsx qo'shayotganda shuni buzmang
+  Ro'yxat sahifasi `catalog/(list)/` ichida; `[slug]` ustida loading chegarasi YO'Q
   (`curl …/uz/catalog/yoq` → 404 bo'lishi shart). Guruh landingi ham `true`.
+- **Ommaviy sahifalarga `loading.tsx` QO'SHMANG (2026-12-28)**: `catalog/(list)/loading.tsx` birinchi
+  HTML'ni ham skeletga aylantirardi — `<main>` da faqat skelet (`aria-busy`), H1 va ro'yxat footer'dan KEYIN
+  yashirin `<div hidden id="S:0">` ichida keladi (Googlebot/bingbot/OAI-SearchBot uchun ham). JS'siz o'quvchi
+  (AI crawler'lar) katalogni ko'rmasdi. Endi skelet yo'q; filtr o'zgarishida `CatalogExplorer` `useTransition`
+  bilan eski natijani xiralashtiradi (`aria-busy`). Tekshirish: `curl -s …/ru/catalog | grep -c 'id="S:0"'` → `0`.
 - **MUHIM: sahifa ichidagi `notFound()` bu loyihada brend 404 ni CHIZMAYDI** — status 404,
   lekin HTML `<html id="__next_error__">` (header/footer yo'q; `[locale]/not-found.tsx`
   boundary ishlamaydi — admin'dagi noma'lum ariza ham shunday). Shuning uchun dinamik
