@@ -515,86 +515,215 @@ const ALL_ARTICLES: BlogArticle[] = [
   {
     slug: 'aromatizator-turlari-tabiiy-va-sun-iy',
     published: '2026-11-18',
+    updated: '2026-12-29',
     text: {
       uz: {
-        title: 'Aromatizator turlari: tabiiy va sun’iy',
+        title: 'Aromatizator turlari: tabiiy, tabiiyga o‘xshash va sun’iy',
         description:
-          'Oziq-ovqat aromatizatorlarining turlari: tabiiy, tabiatga o‘xshash va sun’iy. Shakllari (suyuq, emulsiya, kukun) va qaysi mahsulot uchun qaysi biri mos.',
+          'Aromatizator turlari: tabiiy, tabiiyga o‘xshash va sun’iy; reaksion va tutun aromatizatorlari; suyuq, emulsiya va kukun — qaysi mahsulotga qaysi biri.',
         intro:
-          'Aromatizator yorlig‘ida turli ifodalar uchraydi. Ularning ma’nosini bilish to‘g‘ri xomashyo tanlash va mahsulot yorlig‘ini to‘g‘ri yozish uchun kerak.',
+          'Oziq-ovqat aromatizatorlari to‘rt belgi bo‘yicha ajratiladi: kelib chiqishi (tabiiy, tabiiyga o‘xshash, sun’iy), olinish texnologiyasi (ekstrakt, kompozitsiya, reaksion va tutun aromatizatori), shakli (suvda yoki moyda eruvchan suyuqlik, emulsiya, pasta, kukun) va qo‘llanish sohasi. Ishlab chiqaruvchi uchun ulardan ikkitasi hal qiluvchi: shakl mahsulot texnologiyasiga mos kelishi kerak, kelib chiqish toifasi esa yorliqda qanday yozilishini belgilaydi. Quyida har bir tur nimani anglatadi, qaysi mahsulotga qaysi biri mos, yetkazib beruvchidan qaysi hujjatlarni so‘rash va namunalarni qanday solishtirish kerak.',
         blocks: [
-          { h2: 'Kelib chiqishi bo‘yicha turlari' },
+          { h2: 'Kelib chiqishi bo‘yicha: tabiiy, tabiiyga o‘xshash, sun’iy' },
           {
             ul: [
-              'Tabiiy: o‘simlik, hayvon yoki mikroorganizm manbasidan fizik yoki fermentativ usullar bilan olinadi.',
-              'Tabiatga o‘xshash: kimyoviy sintez bilan olinadi, lekin molekulasi tabiatda uchraydigan bilan bir xil.',
-              'Sun’iy: tabiatda uchramaydigan molekulalardan iborat.',
+              'Tabiiy aromatizator — o‘simlik, hayvon yoki mikroorganizm xomashyosidan fizik (ekstraksiya, distillyatsiya), fermentativ yoki mikrobiologik usulda olinadi. Misol: vanil qo‘zoqlaridan olingan ekstrakt, sitrus po‘stlog‘i moyi.',
+              'Tabiiyga o‘xshash (tabiatga identik) — kimyoviy sintez bilan olinadi, lekin molekulasi tabiatda uchraydigan modda bilan bir xil. Misol: sintetik vanilin — xuddi shu molekula vanil qo‘zog‘ida ham bor.',
+              'Sun’iy — tabiatda hozircha topilmagan molekulalardan iborat. Misol: etilvanilin; u vanilinga o‘xshash, lekin kuchliroq hid beradi.',
             ],
           },
           {
-            p: 'Bu tasnifning rasmiy ta’riflari va yorliqqa qo‘yiladigan talablar mamlakat va me’yoriy hujjatga qarab farq qiladi. Aniq talablar uchun ishlab chiqaruvchi hujjatlarini so‘rang va amaldagi me’yorlar bilan solishtiring.',
+            p: 'Bu tasnif hamma joyda bir xil emas. Masalan, Yevropa Ittifoqining 1334/2008 reglamentida "tabiiyga o‘xshash" toifasi alohida ajratilmaydi — faqat "tabiiy" va qolgan aromatizator moddalari. MDH mamlakatlarida esa yorliqlarda "идентичный натуральному" iborasi hamon uchraydi. Shuning uchun yorliq matnini mahsulot sotiladigan mamlakatning amaldagi me’yorlari va yetkazib beruvchining spetsifikatsiyasi bo‘yicha yozing.',
           },
-          { h2: 'Shakli bo‘yicha turlari' },
+          {
+            p: '"Tabiiy" degani avtomatik ravishda kuchliroq yoki barqarorroq degani emas. Tabiiy aromatizatorlar odatda qimmatroq, ta’mi xomashyo hosiliga qarab partiyadan partiyaga biroz farq qilishi mumkin va issiqlikka sezgirroq bo‘ladi. Sintez yo‘li bilan olingan moddalar tarkibi barqaror va arzonroq. Tanlov yorliq talabi, mahsulot pozitsiyasi va narx byudjetiga bog‘liq.',
+          },
+          { h2: 'Olinish texnologiyasi bo‘yicha' },
           {
             ul: [
-              'Suyuq: ichimlik, krem va sovuq massalar uchun qulay.',
-              'Emulsiya va pasta: issiqda pishadigan mahsulotlarda barqarorroq bo‘lishi mumkin.',
-              'Kukun: quruq aralashmalar va premikslar uchun.',
+              'Ekstrakt va aroma preparatlari — tabiiy xomashyodan to‘g‘ridan-to‘g‘ri olinadi (vanil ekstrakti, kofe yoki choy ekstrakti). Ta’mi "to‘liq", lekin kuchi va narxi xomashyoga bog‘liq.',
+              'Kompozitsion aromatizator — bir necha o‘nlab aroma moddalari erituvchi yoki tashuvchida aralashtirilgan tayyor profil: "qulupnay", "pechene", "qaymoqli karamel". Bozordagi oziq-ovqat aromatizatorlarining katta qismi shu turga kiradi.',
+              'Reaksion (termik ishlov) aromatizator — aminokislota va shakarlarni qizdirish (Mayyar reaksiyasi) natijasida hosil bo‘ladi: go‘sht, tovuq, qovurilgan, non va karamel notalari. Bulyon, lapsha, sneklar va souslarda ishlatiladi.',
+              'Tutun aromatizatori — yog‘och tutunidan olinadi va dudlangan ta’m beradi: kolbasa, pishloq, chips, souslar.',
             ],
           },
-          { h2: 'Qaysi sohada nima ishlatiladi' },
+          { h2: 'Shakli bo‘yicha: suyuq, emulsiya, pasta, kukun' },
           {
-            p: 'Nonvoyxona va qandolatda issiqqa chidamli shakllar, sut mahsulotlari va muzqaymoqda sut-qaymoq yo‘nalishlari, ichimliklarda suvda yaxshi eriydigan turlar tanlanadi. Aniq tanlov mahsulot texnologiyasiga bog‘liq.',
+            ul: [
+              'Suvda eruvchan suyuq aromatizator — ichimlik, sirop, sut mahsulotlari va kremlar uchun; suvli fazada tez taqsimlanadi.',
+              'Moyda eruvchan suyuq aromatizator — shokolad, glazur, yog‘li to‘ldirmalar, karamel va qovurilgan sneklar uchun. Shokoladga suvli aromatizator qo‘shilsa, massa quyuqlashib qoladi.',
+              'Emulsiya — xira (bulutli) ichimliklar va xamir uchun; moyda eriydigan aroma moddalarini suvli muhitda bir tekis ushlab turadi.',
+              'Pasta — qovushqoq massalar (xamir, to‘ldirma) uchun; massada bir tekis taqsimlanadi va oqib ketmaydi.',
+              'Kukun (purkab quritilgan yoki kapsulalangan) — quruq aralashmalar, premikslar, protein kukunlari, chips ziravorlari uchun. Kapsula uchuvchan komponentlarni saqlashda va issiqlikda yo‘qotishni kamaytiradi.',
+            ],
           },
-          { h2: 'Tanlashdan oldin' },
           {
-            p: 'Retseptura, qo‘llanish usuli va yorliq talablarini yozib oling. Shu asosda bir nechta namunani solishtiring, so‘ng eng mosini tanlang.',
+            p: 'Katalogimizdagi oziq-ovqat aromatizatorlarining deyarli hammasi suyuq shaklda; emulsiya va kukun pozitsiyalari ham bor. Har bir pozitsiyaning shakli, qadoq variantlari va tavsiya etilgan dozirovka oralig‘i uning kartochkasida ko‘rsatilgan. Boshqa shakl kerak bo‘lsa, buni narx so‘rovida yozing.',
+          },
+          { h2: 'Qaysi mahsulotga qaysi tur' },
+          {
+            ul: [
+              'Ichimliklar va siroplar — suvda eruvchan suyuq aromatizator; xira ichimlik uchun emulsiya.',
+              'Pishiriq — pech haroratiga chidaydigan profillar; xamirning yog‘li fazasiga yoki tuxum-shakar massasiga qo‘shiladi.',
+              'Shokolad, glazur va yog‘li to‘ldirmalar — faqat moyda eruvchan, suvsiz shakl.',
+              'Sut mahsulotlari va muzqaymoq — suyuq, sut-qaymoq, mevali va desert profillari.',
+              'Quruq aralashmalar, protein va BAA — kukun shakli.',
+              'Bulyon, lapsha, souslar va sneklar — reaksion, tutun va ziravor aromatizatorlari, ko‘pincha kukun ko‘rinishida.',
+            ],
+          },
+          { h2: 'Yetkazib beruvchidan nimani so‘rash kerak' },
+          {
+            ul: [
+              'Spetsifikatsiya: aromatizatorning kelib chiqish toifasi, shakli, erituvchi yoki tashuvchi.',
+              'Tavsiya etilgan dozirovka oralig‘i va qo‘llanish sohasi (masalan, issiqlik bilan ishlov berish uchun mosligi).',
+              'Yaroqlilik muddati va saqlash sharoiti.',
+              'Allergenlar haqida ma’lumot va kerak bo‘lsa halol sertifikati — bu hujjatlar mahsulotingiz yorlig‘i va sotuv kanali uchun kerak.',
+            ],
+          },
+          { h2: 'Tanlash tartibi' },
+          {
+            ul: [
+              'Mahsulot texnologiyasini yozing: suvli yoki yog‘li faza, issiqlik bilan ishlov, quruq yoki suyuq massa.',
+              'Shu asosda shaklni tanlang, keyin yorliq talabiga qarab kelib chiqish toifasini aniqlang.',
+              'Bir yo‘nalishdan 2–3 ta pozitsiyani tanlab, kartochkadagi dozirovka oralig‘ida nazorat namunasi bilan yonma-yon sinang.',
+              'Natijani tayyor, sovigan (yoki saqlangan) mahsulotda baholang va tanlangan dozani texnologik kartaga yozing.',
+            ],
+          },
+          { h2: 'Ko‘p beriladigan savollar' },
+          {
+            faq: [
+              {
+                q: 'Tabiiy va tabiiyga o‘xshash aromatizator farqi nimada?',
+                a: 'Tabiiy aromatizator tabiiy xomashyodan fizik, fermentativ yoki mikrobiologik usulda olinadi. Tabiiyga o‘xshash aromatizator sintez bilan olinadi, lekin uning molekulalari tabiatda uchraydigan moddalar bilan bir xil. Ta’mda farq har doim ham sezilmaydi; farq ko‘proq narx, barqarorlik va yorliqdagi yozuvda bo‘ladi.',
+              },
+              {
+                q: 'Sun’iy aromatizator zararlimi?',
+                a: 'Oziq-ovqatda ishlatishga ruxsat etilgan aroma moddalari me’yoriy hujjatlarda belgilanadi va tavsiya etilgan dozada qo‘llanadi. Xavfsizlik moddaning kelib chiqishiga emas, aynan qaysi modda ekaniga va dozasiga bog‘liq. Mahsulotingiz sotiladigan mamlakat talablarini tekshiring va yetkazib beruvchidan hujjat so‘rang.',
+              },
+              {
+                q: 'Qaysi biri yaxshiroq: suyuq yoki kukun aromatizator?',
+                a: 'Bu mahsulot texnologiyasiga bog‘liq. Suyuq aromatizator ichimlik, krem va xamirga oson qo‘shiladi; kukun quruq aralashmalar, protein va ziravorlar uchun qulay. Shokolad va yog‘li massalar uchun moyda eruvchan, suvsiz shakl kerak.',
+              },
+              {
+                q: 'Toshkentda oziq-ovqat aromatizatorini qayerdan ulgurji olish mumkin?',
+                a: 'GFF Uzbekistan — Gulf Flavours & Fragrances kompaniyasining O‘zbekistondagi rasmiy distribyutori. Narx so‘rov bo‘yicha — pozitsiya, qadoq va hajmga qarab hisoblanadi. Avval bepul namuna qutisi bilan bir nechta pozitsiyani o‘z retseptingizda solishtirish mumkin.',
+              },
+            ],
           },
         ],
         links: [
           { path: '/category/flavours', label: 'Oziq-ovqat aromatizatorlari katalogi' },
           { path: '/industries', label: 'Qo‘llanish sohalari' },
+          { path: '/blog/aromatizator-dozirovkasi-qanday-hisoblanadi', label: 'Aromatizator dozirovkasi qanday hisoblanadi' },
+          { path: '/blog/vanilin-va-vanil-ekstrakti-farqi', label: 'Vanilin, vanil ekstrakti va vanil aromatizatori' },
+          { path: '/blog/halol-aromatizator-tanlash', label: 'Halol aromatizator: tanlash va hujjatlar' },
+          { path: '/blog/tam-va-hid-aromatizator-va-atir-farqi', label: 'Ta’m va hid: aromatizator va atir farqi' },
+          { path: '/samples', label: 'Bepul namuna qutisi' },
           { path: '/quote', label: 'Narx so‘rash' },
         ],
       },
       ru: {
-        title: 'Виды пищевых ароматизаторов',
+        title: 'Виды пищевых ароматизаторов: натуральные и синтетические',
         description:
-          'Виды пищевых ароматизаторов: натуральные, идентичные натуральным и искусственные. Формы (жидкие, эмульсии, порошки) и что подходит для какого продукта.',
+          'Виды ароматизаторов: натуральные, идентичные натуральным и искусственные; реакционные и коптильные; жидкие, эмульсии, порошки — что для какого продукта.',
         intro:
-          'На этикетках ароматизаторов встречаются разные формулировки. Понимать их нужно для правильного выбора сырья и корректной маркировки вашего продукта.',
+          'Пищевые ароматизаторы делят по четырём признакам: происхождению (натуральные, идентичные натуральным, искусственные), технологии получения (экстракты, композиции, реакционные и коптильные ароматизаторы), форме (водо- или жирорастворимая жидкость, эмульсия, паста, порошок) и области применения. Для производителя решающих два: форма должна подходить к технологии продукта, а категория происхождения определяет, как ароматизатор указывается на этикетке. Ниже — что означает каждый вид, что подходит для какого продукта, какие документы запросить у поставщика и как сравнивать образцы.',
         blocks: [
-          { h2: 'Виды по происхождению' },
+          { h2: 'По происхождению: натуральные, идентичные натуральным, искусственные' },
           {
             ul: [
-              'Натуральные: получают из растительного, животного или микробного источника физическими или ферментативными методами.',
-              'Идентичные натуральным: получены химическим синтезом, но молекулы совпадают с существующими в природе.',
-              'Искусственные: состоят из молекул, которых нет в природе.',
+              'Натуральный ароматизатор — получают из растительного, животного или микробного сырья физическими (экстракция, дистилляция), ферментативными или микробиологическими методами. Пример: экстракт из стручков ванили, масло цитрусовой цедры.',
+              'Идентичный натуральному — получен химическим синтезом, но его молекулы совпадают с веществами, которые есть в природе. Пример: синтетический ванилин — та же молекула содержится в стручке ванили.',
+              'Искусственный — состоит из молекул, не обнаруженных в природе. Пример: этилванилин; он похож на ванилин, но даёт более сильный запах.',
             ],
           },
           {
-            p: 'Официальные определения и требования к маркировке зависят от страны и нормативного документа. Для точных требований запросите документы производителя и сверьтесь с действующими нормами.',
+            p: 'Эта классификация не везде одинакова. Например, в регламенте Евросоюза 1334/2008 категория «идентичные натуральным» отдельно не выделяется — есть «натуральные» и остальные ароматизирующие вещества. В странах СНГ формулировка «идентичный натуральному» по-прежнему встречается на этикетках. Поэтому текст маркировки составляйте по действующим нормам страны продажи и спецификации поставщика.',
           },
-          { h2: 'Виды по форме' },
+          {
+            p: '«Натуральный» не значит автоматически более сильный или стабильный. Натуральные ароматизаторы обычно дороже, их вкус может немного меняться от партии к партии в зависимости от урожая сырья, и они чувствительнее к нагреву. Вещества, полученные синтезом, стабильны по составу и дешевле. Выбор зависит от требований к этикетке, позиционирования продукта и бюджета.',
+          },
+          { h2: 'По технологии получения' },
           {
             ul: [
-              'Жидкие: удобны для напитков, кремов и холодных масс.',
-              'Эмульсии и пасты: могут быть стабильнее в изделиях, запекаемых при нагреве.',
-              'Порошки: для сухих смесей и премиксов.',
+              'Экстракты и ароматические препараты — получают непосредственно из натурального сырья (экстракт ванили, кофе или чая). Вкус «полный», но сила и цена зависят от сырья.',
+              'Композиционный ароматизатор — готовый профиль из десятков ароматических веществ в растворителе или на носителе: «клубника», «печенье», «сливочная карамель». К этому виду относится большая часть пищевых ароматизаторов на рынке.',
+              'Реакционный (технологический) ароматизатор — образуется при нагревании аминокислот и сахаров (реакция Майяра): ноты мяса, курицы, жареного, хлеба и карамели. Применяется в бульонах, лапше, снеках и соусах.',
+              'Коптильный ароматизатор — получают из древесного дыма, он даёт вкус копчения: колбасы, сыры, чипсы, соусы.',
             ],
           },
-          { h2: 'Что где применяют' },
+          { h2: 'По форме: жидкие, эмульсии, пасты, порошки' },
           {
-            p: 'В хлебопечении и кондитерском деле выбирают термостойкие формы, в молочной продукции и мороженом — сливочно-молочные направления, в напитках — хорошо растворимые в воде виды. Точный выбор зависит от технологии продукта.',
+            ul: [
+              'Водорастворимый жидкий ароматизатор — для напитков, сиропов, молочных продуктов и кремов; быстро распределяется в водной фазе.',
+              'Жирорастворимый жидкий ароматизатор — для шоколада, глазури, жировых начинок, карамели и жареных снеков. Если добавить в шоколад водный ароматизатор, масса загустеет.',
+              'Эмульсия — для мутных (облачных) напитков и теста; удерживает жирорастворимые ароматические вещества равномерно распределёнными в водной среде.',
+              'Паста — для вязких масс (тесто, начинки); равномерно распределяется в массе и не растекается.',
+              'Порошок (распылительной сушки или инкапсулированный) — для сухих смесей, премиксов, протеина, приправ для чипсов. Капсула защищает летучие компоненты и снижает потери при нагреве.',
+            ],
           },
-          { h2: 'Перед выбором' },
           {
-            p: 'Запишите рецептуру, способ применения и требования к маркировке. На этой основе сравните несколько образцов и выберите наиболее подходящий.',
+            p: 'Почти все пищевые ароматизаторы в нашем каталоге — жидкие; есть также позиции в форме эмульсии и порошка. Форма, варианты фасовки и рекомендуемый диапазон дозировки каждой позиции указаны в её карточке. Если нужна другая форма, укажите это в запросе цены.',
+          },
+          { h2: 'Что подходит для какого продукта' },
+          {
+            ul: [
+              'Напитки и сиропы — водорастворимый жидкий ароматизатор; для мутных напитков — эмульсия.',
+              'Выпечка — профили, выдерживающие температуру печи; вносят в жировую фазу теста или яично-сахарную массу.',
+              'Шоколад, глазурь и жировые начинки — только жирорастворимая безводная форма.',
+              'Молочные продукты и мороженое — жидкие сливочно-молочные, фруктовые и десертные профили.',
+              'Сухие смеси, протеин и БАД — порошковая форма.',
+              'Бульоны, лапша, соусы и снеки — реакционные, коптильные и пряные ароматизаторы, часто в виде порошка.',
+            ],
+          },
+          { h2: 'Что запросить у поставщика' },
+          {
+            ul: [
+              'Спецификацию: категория происхождения, форма, растворитель или носитель.',
+              'Рекомендуемый диапазон дозировки и область применения (например, пригодность для термообработки).',
+              'Срок годности и условия хранения.',
+              'Информацию об аллергенах и при необходимости сертификат халяль — эти документы нужны для этикетки вашего продукта и каналов продаж.',
+            ],
+          },
+          { h2: 'Порядок выбора' },
+          {
+            ul: [
+              'Опишите технологию продукта: водная или жировая фаза, термообработка, сухая или жидкая масса.',
+              'На этой основе выберите форму, затем по требованиям к этикетке — категорию происхождения.',
+              'Возьмите 2–3 позиции одного направления и сравните их в диапазоне дозировки из карточки рядом с контрольным образцом.',
+              'Оценивайте готовый остывший (или выдержанный) продукт и запишите выбранную дозировку в технологическую карту.',
+            ],
+          },
+          { h2: 'Часто задаваемые вопросы' },
+          {
+            faq: [
+              {
+                q: 'Чем натуральный ароматизатор отличается от идентичного натуральному?',
+                a: 'Натуральный ароматизатор получают из природного сырья физическими, ферментативными или микробиологическими методами. Идентичный натуральному получают синтезом, но его молекулы совпадают с веществами, которые есть в природе. По вкусу разница заметна не всегда; отличаются в основном цена, стабильность и формулировка на этикетке.',
+              },
+              {
+                q: 'Вреден ли искусственный ароматизатор?',
+                a: 'Ароматические вещества, разрешённые для пищевых продуктов, определяются нормативными документами и применяются в рекомендуемой дозировке. Безопасность зависит не от происхождения, а от конкретного вещества и его количества. Проверьте требования страны, где продаётся ваш продукт, и запросите документы у поставщика.',
+              },
+              {
+                q: 'Что лучше: жидкий или порошковый ароматизатор?',
+                a: 'Зависит от технологии продукта. Жидкий ароматизатор легко вносить в напитки, кремы и тесто; порошок удобен для сухих смесей, протеина и приправ. Для шоколада и жировых масс нужна жирорастворимая безводная форма.',
+              },
+              {
+                q: 'Где купить пищевые ароматизаторы оптом в Ташкенте?',
+                a: 'GFF Uzbekistan — официальный дистрибьютор Gulf Flavours & Fragrances в Узбекистане. Цена рассчитывается по запросу — по позиции, фасовке и объёму. Сначала можно сравнить несколько позиций на своей рецептуре с помощью бесплатного набора образцов.',
+              },
+            ],
           },
         ],
         links: [
           { path: '/category/flavours', label: 'Каталог пищевых ароматизаторов' },
           { path: '/industries', label: 'Отрасли применения' },
+          { path: '/blog/aromatizator-dozirovkasi-qanday-hisoblanadi', label: 'Как рассчитать дозировку ароматизатора' },
+          { path: '/blog/vanilin-va-vanil-ekstrakti-farqi', label: 'Ванилин, ванильный экстракт и ванильный ароматизатор' },
+          { path: '/blog/halol-aromatizator-tanlash', label: 'Халяльный ароматизатор: что проверить' },
+          { path: '/blog/tam-va-hid-aromatizator-va-atir-farqi', label: 'Вкус и запах: ароматизатор и отдушка' },
+          { path: '/samples', label: 'Бесплатный набор образцов' },
           { path: '/quote', label: 'Запросить цену' },
         ],
       },

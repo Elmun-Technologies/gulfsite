@@ -3,6 +3,19 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-29 (kechki run)
+
+**Raqamlar (jonli):** sitemap **1529** (o'zgarmagan) · deploy jonli (`/version.txt` = main xeshi, #118 jonli) · 60 ta tasodifiy URL: 0 muammo ·
+`/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 ·
+TTFB `/uz` ≈ 0.51–1.49 s · CI/IndexNow yashil.
+
+**Qilingan:** dastlabki 4 maqoladan uchinchisi — `aromatizator-turlari-tabiiy-va-sun-iy` (uz+ru, ~890 so'z, avval ~200) qayta yozildi: birinchi abzatsda
+qisqa javob (GEO), kelib chiqish toifalari misollar bilan (vanilin / etilvanilin), EI 1334/2008 da "tabiiyga o'xshash" toifasi yo'qligi, texnologiya
+(ekstrakt, kompozitsiya, reaksion, tutun), shakllar, mahsulot ↔ tur, yetkazib beruvchidan so'raladigan hujjatlar, 4 savollik FAQ + FAQPage, 6 ta ichki havola.
+Title so'rov shaklida ("Виды пищевых ароматизаторов: натуральные и синтетические"), `updated` → dateModified. Qoldi: `tam-va-hid-…` (~200 so'z).
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, liki.uz) — o'zgarmagan.
+
 ## 2026-12-29 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **1529** (+4: #117 maqolalari) · deploy jonli (`/version.txt` = main xeshi, #117 jonli) · 64 URL (60 tasodifiy +
