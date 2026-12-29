@@ -78,6 +78,8 @@ export interface BlogArticle {
   slug: string;
   /** YYYY-MM-DD — haqiqiy nashr sanasi */
   published: string;
+  /** YYYY-MM-DD — matn sezilarli qayta yozilgan sana (dateModified, sitemap lastmod) */
+  updated?: string;
   text: Record<BlogLocale, BlogText>;
 }
 
@@ -90,83 +92,210 @@ const ALL_ARTICLES: BlogArticle[] = [
   {
     slug: 'pishiriq-uchun-aromatizator-qanday-tanlanadi',
     published: '2026-11-18',
+    updated: '2026-12-29',
     text: {
       uz: {
         title: 'Pishiriq uchun aromatizator: qanday tanlash',
         description:
-          'Pishiriq uchun aromatizator tanlashda nimaga e’tibor berish kerak: issiqqa chidamlilik, shakl, dozirovka va ta’m profili. Sinov uchun namuna olish yo‘li.',
+          'Pishiriq uchun aromatizator tanlash: issiqqa chidamlilik, xamir, krem va glazurga qo‘shish bosqichi, dozani sinash tartibi, xatolar va bepul namuna.',
         intro:
-          'Xamir pishganda ta’m va hid o‘zgaradi: ba’zi aromatizatorlar pechdan chiqqach deyarli sezilmay qoladi. Quyida pishiriq uchun aromatizator tanlashda e’tibor beriladigan asosiy to‘rt narsa.',
+          'Pishiriq uchun aromatizatorni to‘rt savol bo‘yicha tanlang: mahsulot qanday issiqlik ko‘radi (pech, qovurish yoki umuman ko‘rmaydi), aromatizator qaysi massaga qo‘shiladi (xamir, to‘ldirma, krem yoki glazur), qanday ta’m profili kerak va qaysi miqdorda u tabiiy seziladi. Javoblarni faqat o‘z retseptingizda sinov beradi: 2–3 ta pozitsiyani mahsulot kartochkasidagi dozirovka oralig‘ida, nazorat namunasi bilan yonma-yon pishirib solishtiring. Quyida — pechda ta’m nega yo‘qoladi, qaysi massaga qanday qo‘shish kerak, shakllar farqi, katalogdagi pishiriq yo‘nalishlari, sinov tartibi va ko‘p uchraydigan xatolar.',
         blocks: [
-          { h2: '1. Issiqqa chidamlilik' },
+          { h2: 'Pechda ta’m nega yo‘qoladi' },
           {
-            p: 'Pishirish paytida aromatizatorning uchuvchan komponentlari bug‘lanib ketadi. Shuning uchun ishlab chiqaruvchi pishiriq yoki issiqlik bilan ishlov berish uchun mo‘ljallagan turlarni tanlang. Odatda suv-spirtli suyuq aromatizatorlar tez uchib ketadi, moy asosidagi, emulsiya yoki kapsulalangan (quruq) shakllar esa barqarorroq bo‘ladi. Aniq natijani o‘z retseptingizda sinab ko‘rish kerak.',
+            p: 'Aromatizator — uchuvchan moddalar aralashmasi. Xamir qizib, suv bug‘ga aylanganda eng yengil komponentlar u bilan birga chiqib ketadi: “yangi” mevali, gulli va spirtli notalar birinchi bo‘lib susayadi, og‘irroq vanil, karamel, sariyog‘ va yong‘oq notalari esa ko‘proq saqlanadi. Bunga qo‘shimcha ravishda pishirishning o‘zi qobiqda kuchli “pishgan non” ta’mini hosil qiladi va u yengil notalarni bosib ketadi. Shuning uchun xom xamirda yoqimli va yetarli tuyulgan miqdor tayyor mahsulotda sezilmay qolishi mumkin, ortiqchasi esa achchiq yoki kimyoviy ta’m beradi.',
           },
-          { h2: '2. Shakl: suyuq, emulsiya, pasta yoki kukun' },
+          {
+            p: 'Ta’mning saqlanishi uch narsaga bog‘liq: harorat va pishirish vaqti (yupqa pechene tez, katta keks uzoq pishadi), massaning namligi va yog‘liligi (yog‘ uchuvchan moddalarni yaxshiroq ushlaydi) hamda aromatizatorning tarkibi va shakli. Ishlab chiqaruvchi pishiriq yoki issiq ishlov uchun mos deb ko‘rsatgan pozitsiyalardan boshlang va natijani har doim tayyor, sovigan mahsulotda baholang.',
+          },
+          { h2: 'Qaysi massaga, qaysi bosqichda qo‘shiladi' },
           {
             ul: [
-              'Suyuq: krem, glazur va sovuq massalar uchun qulay.',
-              'Emulsiya va pasta: xamir va bisquit kabi issiqda pishadigan massalar uchun.',
-              'Kukun: quruq aralashmalar (premiks), un va shakar asosidagi aralashmalar uchun.',
+              'Bisquit va keks xamiri — aromatizatorni tuxum-shakar yoki yog‘-shakar massasiga qo‘shing, un kiritilishidan oldin: shunda u massa bo‘ylab bir tekis taqsimlanadi va qo‘shimcha aralashtirish kerak bo‘lmaydi.',
+              'Qumli xamir va pechene — sariyog‘ yoki margarinni shakar bilan ko‘pirtirish bosqichida; yog‘ fazasi notani ushlab turadi. Yupqa pechene tez pishadi, lekin yuzasi katta — ta’m tez uchadi, shuning uchun barqarorroq profillar ma’qul.',
+              'Non va bulochka — suyuq faza (suv, sut) bilan birga, xamir qorishning boshida. Xamirturushli xamirda achish va pishirish uzoq davom etadi, shu sababli yengil notalar ko‘proq yo‘qoladi.',
+              'Krem, to‘ldirma va qaymoqli massalar — tayyorlashning oxirida, massa sovigandan keyin. Bu yerda aromatizator issiqlik ko‘rmaydi, shuning uchun kamroq miqdor kerak bo‘ladi va har qanday profil ishlaydi.',
+              'Glazur va shakar pomadasi — iliq yoki sovuq massaga, quyishdan oldin. Qaynoq siropga qo‘shsangiz, nota bug‘ bilan chiqib ketadi.',
+              'Qovurilgan mahsulotlar (pishiriqlar, xvorost) — xamirga; qizigan yog‘ yuqori harorat beradi, shuning uchun sinovni haqiqiy qovurish rejimida o‘tkazing.',
             ],
           },
-          { h2: '3. Dozirovka' },
+          { h2: 'Shakl: suyuq, emulsiya, pasta yoki kukun' },
           {
-            p: 'Eng ko‘p uchraydigan xato — ortiqcha miqdor. Ko‘p aromatizator kimyoviy yoki achchiq ta’m qoldiradi. Katalogdagi har bir mahsulot kartochkasida tavsiya etilgan dozirovka oralig‘i ko‘rsatilgan. Past chegaradan boshlang va bir xil retseptda 2–3 xil miqdorni solishtiring.',
+            ul: [
+              'Suyuq aromatizator — dozalash va aralashtirish oson; krem, glazur, to‘ldirma va xamirning suyuq yoki yog‘ fazasi uchun qulay.',
+              'Emulsiya va pasta — qovushqoq massalarda (xamir, bisquit) yaxshi taqsimlanadi, ko‘pincha issiqlikda barqarorroq.',
+              'Kukun — quruq aralashmalar (premiks, un va shakar asosidagi aralashmalar) uchun; quruq komponentlar bilan birga aralashtiriladi.',
+            ],
           },
-          { h2: '4. Ta’m profili' },
           {
-            p: 'Vanil, sut-sariyog‘, shokolad, mevali va yong‘oqli yo‘nalishlar pishiriqda eng ko‘p ishlatiladi. Bir mahsulotda 2 ta yo‘nalishdan ortiq aralashtirmang: aks holda asosiy ta’m yo‘qoladi. Tayyor mahsulotni ishlab chiqarishdan oldin kichik partiyada sinab ko‘ring.',
+            p: 'Har bir pozitsiyaning shakli, qadoq variantlari va tavsiya etilgan dozirovka oralig‘i uning katalog kartochkasida ko‘rsatilgan. Boshqa shakl yoki qadoq kerak bo‘lsa, buni narx so‘rovida yozing.',
           },
-          { h2: 'Namuna bilan sinab ko‘ring' },
+          { h2: 'Ta’m yo‘nalishlari va katalogdagi pozitsiyalar' },
           {
-            p: 'To‘g‘ri tanlovning yagona ishonchli yo‘li — o‘z retseptingizda sinov. Bepul namuna qutisida bir nechta aromatizatorni solishtirib ko‘rishingiz mumkin.',
+            ul: [
+              'Vanil — pishiriqning asosiy ta’mi: vanil, premium vanil, burbon va fransuz vanili, vanilli zavarnoy krem, sariyog‘-vanil. Vanil turlari haqida alohida maqola bor.',
+              'Tayyor pishiriq obrazlari — pechenye, premium pechenye, Mari, Peti-ber va Lotus pechenyesi, tort, maffin, Red Velvet: tayyor mahsulot ta’mini to‘liq beradigan kompozitsiyalar.',
+              'Pirog va ziravorli yo‘nalish — olma pirogi, limonli pirog, dolchinli pirog: meva va ziravor bilan “uy pishirig‘i” obrazi.',
+              'Non va solod — non, malt (solod): non, krekker va galetlarda pishgan don va xamirturush notasini kuchaytirish uchun.',
+              'Sut, karamel, shokolad, yong‘oq va mevali yo‘nalishlar — bisquit, to‘ldirma va kremlar uchun; ular alohida guruhlarda.',
+            ],
+          },
+          {
+            p: 'Bitta mahsulotda ikkitadan ortiq yetakchi yo‘nalishni aralashtirmang: vanil + sariyog‘ yoki olma + dolchin kabi juftliklar yaxshi ishlaydi, uch-to‘rt teng nota esa “umumiy shirin” ta’mga aylanadi.',
+          },
+          { h2: 'Dozirovka va sinov tartibi' },
+          {
+            ul: [
+              'Aromatizatorsiz nazorat namunasini tayyorlang — farqni faqat u bilan solishtirib baholaysiz.',
+              'Har bir tanlangan pozitsiyani kartochkadagi oraliqning past, o‘rta va yuqori nuqtasida, bir xil retsept va bir xil pishirish rejimida sinang.',
+              'Baholashni mahsulot to‘liq sovigandan keyin o‘tkazing, keyin yana ertasi kuni: pishiriqda ta’m bir kun ichida o‘zgaradi.',
+              'Qobiq va mag‘izni alohida tatib ko‘ring — ta’m ularda turlicha saqlanadi.',
+              'Namunalarni raqamlar bilan belgilab, “ko‘r” usulda kamida 3–5 kishi bilan baholang.',
+              'Tanlangan miqdor va qo‘shish bosqichini texnologik kartaga yozing; un, yog‘ yoki pech almashganda sinovni takrorlang.',
+            ],
+          },
+          { h2: 'Ko‘p uchraydigan xatolar' },
+          {
+            ul: [
+              'Xom xamirni hidlab miqdor tanlash — pishgandan keyin ta’m boshqacha bo‘ladi.',
+              'Pechdagi yo‘qotishni “qoplash” uchun miqdorni keskin oshirish — natijada achchiq yoki kimyoviy ta’m qoladi; avval barqarorroq profil yoki boshqa qo‘shish bosqichini sinang.',
+              'Krem uchun tanlangan profilni o‘zgartirmasdan xamirga qo‘yish va aksincha.',
+              'Aromatizatorni qaynoq siropga yoki issiq massaga oxirgi daqiqada emas, qaynash paytida qo‘shish.',
+              'Bir partiyada sinab, to‘g‘ridan-to‘g‘ri katta ishlab chiqarishga o‘tish — avval kichik partiyada takrorlang.',
+            ],
+          },
+          { h2: 'Ko‘p beriladigan savollar' },
+          {
+            faq: [
+              {
+                q: 'Qaysi aromatizator pishirgandan keyin ham saqlanadi?',
+                a: 'Vanil, sariyog‘, karamel, yong‘oq va tayyor pishiriq obrazlari (pechenye, tort, maffin) pechda yengil mevali va gulli notalarga qaraganda yaxshiroq saqlanadi. Lekin natija retsept, harorat va pishirish vaqtiga bog‘liq, shuning uchun 2–3 ta pozitsiyani o‘z mahsulotingizda sinab ko‘ring.',
+              },
+              {
+                q: 'Pishiriq uchun aromatizator dozirovkasi qancha?',
+                a: 'Har bir mahsulot kartochkasida tavsiya etilgan oraliq ko‘rsatilgan. Past chegaradan boshlang, uch xil miqdorni bir xil retseptda solishtiring va tayyor, sovigan mahsulotda baholang. Hisoblash tartibi dozirovka haqidagi alohida maqolada.',
+              },
+              {
+                q: 'Aromatizatorni xamirga qachon qo‘shish kerak?',
+                a: 'Bisquit va keksda — tuxum-shakar yoki yog‘-shakar massasiga, un kiritilishidan oldin; qumli xamirda — sariyog‘ni shakar bilan ko‘pirtirishda; nonda — suyuq faza bilan birga. Krem va glazurga esa massa sovigandan keyin qo‘shiladi.',
+              },
+              {
+                q: 'Pishiriq aromatizatorini Toshkentda ulgurji qanday olish mumkin?',
+                a: 'GFF Uzbekistan — Gulf Flavours & Fragrances’ning O‘zbekistondagi rasmiy distribyutori. Narx har bir so‘rov bo‘yicha pozitsiya, qadoq va hajmga qarab hisoblanadi. Avval bepul namuna qutisida bir nechta pozitsiyani o‘z retseptingizda sinab ko‘rishingiz mumkin.',
+              },
+            ],
           },
         ],
         links: [
           { path: '/industries/bakery', label: 'Nonvoyxona va pishiriq uchun aromatizatorlar' },
           { path: '/category/flavours/bakery', label: 'Pishiriq aromatizatorlari: keks, pechene, non, solod' },
-          { path: '/category/flavours', label: 'Oziq-ovqat aromatizatorlari katalogi' },
+          { path: '/blog/pechene-tort-va-solod-aromatizatorlari', label: 'Pechene, tort va solod aromatizatorlari' },
+          { path: '/blog/vanilin-va-vanil-ekstrakti-farqi', label: 'Vanilin, vanil ekstrakti va vanil aromatizatori' },
+          { path: '/blog/aromatizator-dozirovkasi-qanday-hisoblanadi', label: 'Aromatizator dozirovkasi qanday hisoblanadi' },
           { path: '/samples', label: 'Bepul namuna qutisi' },
+          { path: '/quote', label: 'Narx so‘rash' },
         ],
       },
       ru: {
         title: 'Ароматизатор для выпечки: как выбрать',
         description:
-          'Как выбрать ароматизатор для выпечки: термостойкость, форма, дозировка и вкусовой профиль. Как проверить ароматизатор на своей рецептуре с образцом.',
+          'Как выбрать ароматизатор для выпечки: термостойкость, этап внесения в тесто, крем и глазурь, проверка дозировки, частые ошибки и бесплатные образцы.',
         intro:
-          'При выпечке вкус и аромат меняются: часть ароматизаторов после печи почти не ощущается. Ниже — четыре главных критерия выбора ароматизатора для выпечки.',
+          'Ароматизатор для выпечки выбирают по четырём вопросам: какую термообработку проходит изделие (печь, жарка или без нагрева), в какую массу его вносят (тесто, начинка, крем или глазурь), какой нужен вкусовой профиль и при какой дозировке он звучит естественно. Ответ даёт только тест на собственной рецептуре: 2–3 позиции в диапазоне дозировки из карточки продукта, выпеченные рядом с контрольным образцом. Ниже — почему вкус теряется в печи, куда и на каком этапе вносить ароматизатор, чем отличаются формы, какие направления для выпечки есть в каталоге, порядок теста и частые ошибки.',
         blocks: [
-          { h2: '1. Термостойкость' },
+          { h2: 'Почему вкус теряется в печи' },
           {
-            p: 'При выпечке летучие компоненты ароматизатора испаряются. Поэтому выбирайте позиции, которые производитель рекомендует для выпечки или термообработки. Обычно водно-спиртовые жидкие ароматизаторы улетучиваются быстрее, а масляные, эмульсионные или инкапсулированные (сухие) формы стабильнее. Точный результат нужно проверять на собственной рецептуре.',
+            p: 'Ароматизатор — смесь летучих веществ. Когда тесто нагревается и вода переходит в пар, самые лёгкие компоненты уходят вместе с ним: «свежие» фруктовые, цветочные и спиртовые ноты ослабевают первыми, а более тяжёлые ванильные, карамельные, сливочные и ореховые сохраняются лучше. Кроме того, сама выпечка создаёт в корке сильный вкус «печёного», который перекрывает лёгкие ноты. Поэтому дозировка, которая кажется достаточной в сыром тесте, в готовом изделии может не ощущаться, а избыток даёт горечь или химический привкус.',
           },
-          { h2: '2. Форма: жидкость, эмульсия, паста или порошок' },
+          {
+            p: 'Сохранность вкуса зависит от трёх факторов: температуры и времени выпечки (тонкое печенье печётся быстро, крупный кекс — долго), влажности и жирности массы (жир лучше удерживает летучие вещества) и состава и формы ароматизатора. Начинайте с позиций, которые производитель рекомендует для выпечки или термообработки, и всегда оценивайте результат на готовом остывшем изделии.',
+          },
+          { h2: 'В какую массу и на каком этапе вносить' },
           {
             ul: [
-              'Жидкие: удобны для кремов, глазурей и холодных масс.',
-              'Эмульсии и пасты: для теста и бисквита, которые запекаются.',
-              'Порошки: для сухих смесей (премиксов), муки и сахарных смесей.',
+              'Бисквитное и кексовое тесто — в яично-сахарную или масляно-сахарную массу до введения муки: так ароматизатор равномерно распределяется и не требует лишнего перемешивания.',
+              'Песочное тесто и печенье — на этапе взбивания сливочного масла или маргарина с сахаром; жировая фаза удерживает ноту. Тонкое печенье печётся быстро, но у него большая поверхность — аромат уходит быстрее, поэтому лучше более стабильные профили.',
+              'Хлеб и булочки — вместе с жидкой фазой (вода, молоко) в начале замеса. В дрожжевом тесте брожение и выпечка длятся дольше, поэтому лёгкие ноты теряются сильнее.',
+              'Кремы, начинки и сливочные массы — в конце приготовления, после остывания. Здесь ароматизатор не нагревается, поэтому нужна меньшая дозировка и подходит любой профиль.',
+              'Глазурь и помадка — в тёплую или холодную массу перед нанесением. При внесении в кипящий сироп нота уходит с паром.',
+              'Изделия во фритюре (хворост, пончики) — в тесто; горячее масло даёт высокую температуру, поэтому тестируйте в реальном режиме жарки.',
             ],
           },
-          { h2: '3. Дозировка' },
+          { h2: 'Форма: жидкость, эмульсия, паста или порошок' },
           {
-            p: 'Самая частая ошибка — избыток. Много ароматизатора оставляет химический или горький привкус. В карточке каждого продукта каталога указан рекомендуемый диапазон дозировки. Начните с нижней границы и сравните 2–3 уровня на одной рецептуре.',
+            ul: [
+              'Жидкий ароматизатор — легко дозировать и смешивать; удобен для кремов, глазурей, начинок и жидкой или жировой фазы теста.',
+              'Эмульсия и паста — хорошо распределяются в вязких массах (тесто, бисквит), часто стабильнее при нагреве.',
+              'Порошок — для сухих смесей (премиксов, смесей на основе муки и сахара); смешивается с сухими компонентами.',
+            ],
           },
-          { h2: '4. Вкусовой профиль' },
           {
-            p: 'В выпечке чаще всего используют ваниль, сливочно-молочные, шоколадные, фруктовые и ореховые направления. Не смешивайте в одном изделии больше двух направлений: основной вкус теряется. Перед запуском в производство проверьте изделие на небольшой партии.',
+            p: 'Форма, варианты фасовки и рекомендуемый диапазон дозировки каждой позиции указаны в её карточке в каталоге. Если нужна другая форма или фасовка, укажите это в запросе цены.',
           },
-          { h2: 'Проверьте на образцах' },
+          { h2: 'Вкусовые направления и позиции каталога' },
           {
-            p: 'Единственный надёжный способ выбора — тест на вашей рецептуре. В бесплатном наборе образцов можно сравнить несколько ароматизаторов.',
+            ul: [
+              'Ваниль — главный вкус выпечки: ваниль, ваниль премиум-класса, бурбонская и французская ваниль, ванильный заварной крем, сливочно-ванильный. Разнице видов ванили посвящена отдельная статья.',
+              'Готовые образы выпечки — печенье, печенье премиум-класса, «Мари», «Пети бёр» и «Лотус», торт, маффин, «Красный бархат»: композиции, которые дают вкус готового изделия целиком.',
+              'Пироги и пряности — яблочный пирог, лимонный пирог, пирог с корицей: образ «домашней выпечки» с фруктами и пряностями.',
+              'Хлеб и солод — хлеб, солод: усиливают ноту печёного зерна и дрожжей в хлебе, крекерах и галетах.',
+              'Молочные, карамельные, шоколадные, ореховые и фруктовые направления — для бисквитов, начинок и кремов; они в отдельных группах каталога.',
+            ],
+          },
+          {
+            p: 'Не смешивайте в одном изделии больше двух ведущих направлений: пары вроде «ваниль + сливки» или «яблоко + корица» работают хорошо, а три-четыре равные ноты превращаются в «общий сладкий» вкус.',
+          },
+          { h2: 'Дозировка и порядок теста' },
+          {
+            ul: [
+              'Приготовьте контрольный образец без ароматизатора — разницу оценивают только в сравнении с ним.',
+              'Каждую выбранную позицию проверьте в нижней, средней и верхней точке диапазона из карточки — на одной рецептуре и в одном режиме выпечки.',
+              'Оценивайте после полного остывания изделия и ещё раз на следующий день: вкус выпечки меняется в течение суток.',
+              'Пробуйте корку и мякиш отдельно — вкус в них сохраняется по-разному.',
+              'Пронумеруйте образцы и проведите слепую оценку минимум с 3–5 участниками.',
+              'Запишите выбранную дозировку и этап внесения в технологическую карту; при смене муки, жира или печи повторите тест.',
+            ],
+          },
+          { h2: 'Частые ошибки' },
+          {
+            ul: [
+              'Подбирать дозировку по запаху сырого теста — после выпечки вкус другой.',
+              'Резко увеличивать дозировку, чтобы «компенсировать» потери в печи, — остаётся горький или химический привкус; сначала попробуйте более стабильный профиль или другой этап внесения.',
+              'Ставить в тесто профиль, подобранный для крема, без проверки — и наоборот.',
+              'Вносить ароматизатор в кипящий сироп или горячую массу во время варки, а не в конце.',
+              'Переходить в большое производство после одной пробной партии — сначала повторите тест на небольшой партии.',
+            ],
+          },
+          { h2: 'Часто задаваемые вопросы' },
+          {
+            faq: [
+              {
+                q: 'Какой ароматизатор сохраняется после выпечки?',
+                a: 'Ванильные, сливочные, карамельные, ореховые и готовые образы выпечки (печенье, торт, маффин) сохраняются в печи лучше лёгких фруктовых и цветочных нот. Но результат зависит от рецептуры, температуры и времени выпечки, поэтому проверьте 2–3 позиции на своём изделии.',
+              },
+              {
+                q: 'Какая дозировка ароматизатора для выпечки?',
+                a: 'В карточке каждого продукта указан рекомендуемый диапазон. Начните с нижней границы, сравните три уровня на одной рецептуре и оценивайте готовое остывшее изделие. Порядок расчёта — в отдельной статье о дозировке.',
+              },
+              {
+                q: 'Когда добавлять ароматизатор в тесто?',
+                a: 'В бисквит и кекс — в яично-сахарную или масляно-сахарную массу до введения муки; в песочное тесто — при взбивании масла с сахаром; в хлеб — вместе с жидкой фазой. В кремы и глазури — после остывания массы.',
+              },
+              {
+                q: 'Где купить ароматизаторы для выпечки оптом в Ташкенте?',
+                a: 'GFF Uzbekistan — официальный дистрибьютор Gulf Flavours & Fragrances в Узбекистане. Цена рассчитывается по запросу — по позиции, фасовке и объёму. Сначала можно сравнить несколько позиций на своей рецептуре с помощью бесплатного набора образцов.',
+              },
+            ],
           },
         ],
         links: [
           { path: '/industries/bakery', label: 'Ароматизаторы для хлебобулочных изделий и выпечки' },
           { path: '/category/flavours/bakery', label: 'Ароматизаторы для выпечки: кекс, печенье, хлеб, солод' },
-          { path: '/category/flavours', label: 'Каталог пищевых ароматизаторов' },
+          { path: '/blog/pechene-tort-va-solod-aromatizatorlari', label: 'Ароматизаторы печенья, торта и солода' },
+          { path: '/blog/vanilin-va-vanil-ekstrakti-farqi', label: 'Ванилин, ванильный экстракт и ванильный ароматизатор' },
+          { path: '/blog/aromatizator-dozirovkasi-qanday-hisoblanadi', label: 'Как рассчитать дозировку ароматизатора' },
           { path: '/samples', label: 'Бесплатный набор образцов' },
+          { path: '/quote', label: 'Запросить цену' },
         ],
       },
     },
@@ -176,86 +305,212 @@ const ALL_ARTICLES: BlogArticle[] = [
   {
     slug: 'vanilin-va-vanil-ekstrakti-farqi',
     published: '2026-11-18',
+    updated: '2026-12-29',
     text: {
       uz: {
         title: 'Vanilin va vanil ekstrakti: farqi nimada',
         description:
-          'Vanilin va vanil ekstrakti o‘rtasidagi farq, qaysi biri pishiriq, krem va muzqaymoq uchun mos kelishi hamda ularni o‘z retseptingizda qanday solishtirish.',
+          'Vanilin, etilvanilin, vanil ekstrakti va tayyor vanil aromatizatori farqi: ta’m, issiqqa chidamlilik, narx barqarorligi va mahsulot bo‘yicha tanlov.',
         intro:
-          'Ikkalasi ham vanil ta’mini beradi, lekin kelib chiqishi, narxi va ta’mning chuqurligi farq qiladi. Qaysi biri sizning mahsulotingizga mos kelishini birga ko‘rib chiqamiz.',
+          'Qisqa javob: vanil ekstrakti vanil loviyasidan olinadi va yuzlab hid komponentlari hisobiga chuqur, murakkab ta’m beradi, lekin qimmat va narxi beqaror; vanilin — vanil ta’mining asosiy molekulasi, arzon va barqaror, lekin ta’mi soddaroq. Ishlab chiqarishda ko‘pincha uchinchi variant ishlatiladi — tayyor vanil aromatizatori: vanilin va qaymoqli, karamelli yoki yog‘ochli notalar bilan to‘ldirilgan kompozitsiya, u ta’mni bir xil ushlab turadi va dozalash oson. Quyida uch variant farqi, etilvanilin nima, qaysi mahsulotga qaysi biri mos va ularni o‘z retseptingizda qanday solishtirish.',
         blocks: [
           { h2: 'Vanil ekstrakti nima' },
           {
-            p: 'Vanil ekstrakti vanil loviyasidan olinadi va yuzlab hid komponentlarini o‘z ichiga oladi. Shuning uchun ta’mi murakkab va chuqur bo‘ladi. Tabiiy vanil xomashyosi qimmat, narxi esa yillar bo‘yicha o‘zgarib turadi.',
+            p: 'Vanil ekstrakti vanil orxideyasining fermentatsiya qilingan loviyalaridan spirtli eritma yordamida olinadi. Unda vanilindan tashqari yuzlab boshqa hid komponentlari bor — shuning uchun ta’mi murakkab, “iliq”, biroz yog‘ochli va qaymoqli bo‘ladi. Kamchiliklari: tabiiy vanil xomashyosi qimmat, hosil va narx yillar bo‘yicha keskin o‘zgaradi, ta’m esa loviyaning kelib chiqishi va partiyasiga qarab farq qiladi.',
           },
           { h2: 'Vanilin nima' },
           {
-            p: 'Vanilin — vanil ta’mining asosiy molekulasi. Uni vanil loviyasidan ham, kimyoviy sintez yo‘li bilan ham olish mumkin. Sintetik vanilin arzon, barqaror va dozalashga qulay, lekin ta’mi ekstraktga qaraganda sodda bo‘ladi.',
+            p: 'Vanilin — vanil hidining asosiy molekulasi. Uni vanil loviyasidan ham, boshqa xomashyodan sintez yo‘li bilan ham olish mumkin; oziq-ovqat sanoatida ishlatiladigan vanilinning katta qismi aynan sintetik. Sintetik vanilin arzon, barqaror va dozalashga qulay, lekin yolg‘iz o‘zi “tekis”, bir qatlamli vanil ta’mini beradi — ekstraktdagi chuqurlik bo‘lmaydi. Ko‘p miqdorda esa achchiq yoki “dorixonaga xos” nota qoldiradi.',
           },
-          { h2: 'Qaysi birini tanlash kerak' },
+          { h2: 'Etilvanilin nima' },
+          {
+            p: 'Etilvanilin — vanilinga yaqin, lekin tabiatda uchramaydigan sintetik molekula. Uning hidi vanilindan bir necha barobar kuchli va biroz shirinroq, shuning uchun u ancha kam miqdorda ishlatiladi. Ikkalasining nisbiy kuchi va yorliqdagi talablarni yetkazib beruvchi hujjatlari bo‘yicha tekshiring.',
+          },
+          { h2: 'Tayyor vanil aromatizatori — uchinchi variant' },
+          {
+            p: 'Vanil aromatizatori — vanilinni asos qilib, unga qaymoqli, karamelli, yog‘ochli yoki ziravorli notalarni qo‘shgan tayyor kompozitsiya. U sof vanilinga qaraganda to‘liqroq ta’m beradi, ekstraktga qaraganda esa narxi va ta’mi barqarorroq. Suyuq shakldagi aromatizatorni dozalash va massaga bir tekis aralashtirish oson, profil esa aniq mahsulotga moslab tanlanadi: pishiriq uchun boshqa, muzqaymoq uchun boshqa.',
+          },
+          { h2: 'Uch variantni solishtirish' },
           {
             ul: [
-              'Ommabop pishiriq, bisquit, vafli: odatda vanilin yoki vanilli aromatizator iqtisodiy jihatdan qulay.',
-              'Premium desert, krem, muzqaymoq: ekstrakt yoki tabiiy vanil aromatizatori chuqurroq ta’m beradi.',
-              'Aralash yondashuv: ba’zan vanilin va tabiiy komponent birga ishlatiladi.',
+              'Ta’m chuqurligi: ekstrakt — eng murakkab; vanil aromatizatori — o‘rta, profilga qarab boy; vanilin — eng sodda.',
+              'Narx va uning barqarorligi: vanilin va aromatizator — barqaror; ekstrakt — qimmat va hosilga bog‘liq.',
+              'Partiyadan partiyaga bir xillik: aromatizator va vanilin — yuqori; ekstrakt — xomashyoga bog‘liq.',
+              'Dozalash: suyuq aromatizator — oson; kristall vanilin — eritish yoki quruq aralashmada bir tekis taqsimlash kerak; ekstrakt — ko‘proq miqdor talab qiladi.',
+              'Yorliq: “tabiiy vanil ekstrakti”, “tabiiy aromatizator” va “aromatizator” turli tasnifni bildiradi — tarkibga mos yozing.',
             ],
           },
-          { h2: 'Etiketkada nimaga qarash kerak' },
+          { h2: 'Mahsulot bo‘yicha tanlov' },
           {
-            p: 'Yorliqdagi "tabiiy aromatizator", "tabiatga o‘xshash" va "sun’iy" ifodalari turli tasnifni bildiradi. Ularning farqi haqida alohida maqolada yozganmiz. Tasnif talablari mamlakatga qarab farq qiladi, shuning uchun yetkazib beruvchidan tegishli hujjat so‘rang.',
+            ul: [
+              'Ommabop pishiriq, bisquit, vafli, pechene — vanil aromatizatori yoki vanilin iqtisodiy jihatdan qulay; pechda barqarorroq, sariyog‘li yoki krem notali profillar yaxshi ishlaydi.',
+              'Muzqaymoq va sut desertlari — qaymoqli va muzqaymoq profilidagi vanil aromatizatori; sovuqda ta’m sustroq seziladi, baholashni iste’mol haroratida o‘tkazing.',
+              'Krem, zavarnoy krem va to‘ldirmalar — “krem” profilli vanil; issiqlik ko‘rmagani uchun nozik notalar ham saqlanadi.',
+              'Qandolat, iris va karamel — vanilli iris kabi karamelli vanil profillari.',
+              'Premium desertlar — ekstrakt yoki aromatizator bilan ekstraktning kombinatsiyasi chuqurroq ta’m beradi.',
+              'Ichimliklar va sutli kokteyllar — oson eriydigan suyuq vanil aromatizatori.',
+            ],
+          },
+          { h2: 'Katalogdagi vanil aromatizatorlari' },
+          {
+            ul: [
+              'Vanil va premium vanil — klassik, universal vanil obrazi pishiriq, sut mahsulotlari, muzqaymoq va qandolat uchun.',
+              'Burbon vanili va fransuz vanili — nomlari bilan tanilgan klassik vanil uslublari; desert, muzqaymoq va sut mahsulotlari uchun.',
+              'Vanil-qaymoqli, vanil kremi, vanilli sariyog‘li krem, vanilli zavarnoy krem — sut-qaymoqli notalar bilan; krem, to‘ldirma va muzqaymoq uchun.',
+              'Vanilli muzqaymoq — tayyor muzqaymoq obrazi.',
+              'Sariyog‘-vanil — pishiriq va sut mahsulotlarida sariyog‘ notasi bilan.',
+              'Vanilli iris — karamelli talqin qandolat va sut desertlari uchun.',
+              'Ziravorli vanil va vanil-yalpiz — o‘ziga xos kombinatsiyalar pishiriq va ichimliklar uchun.',
+            ],
+          },
+          {
+            p: 'Saytdagi katalog tayyor aromatizatorlarga ixtisoslashgan: sof kristall vanilin u yerda yo‘q, vanil ta’mi uchun esa yuqoridagi profillar mavjud. Har bir pozitsiyaning shakli, qadoq variantlari va dozirovka oralig‘i uning kartochkasida.',
           },
           { h2: 'O‘z retseptingizda solishtiring' },
           {
-            p: 'Bir xil retseptda uch variantni tayyorlang: vanilin, vanilli aromatizator va ekstrakt. Ularni bir xil sharoitda pishirib, ko‘r-ko‘rona tatib ko‘ring. Natijaga qarab narx va ta’m o‘rtasidagi muvozanatni tanlang.',
+            ul: [
+              'Bir xil retseptda nazorat namunasi va 2–3 ta variantni tayyorlang (masalan, hozirgi vanilin va ikkita vanil aromatizatori).',
+              'Har birini kartochkadagi oraliqning past va o‘rta nuqtasida sinang.',
+              'Bir xil sharoitda pishiring yoki muzlating va tayyor mahsulotda baholang.',
+              'Namunalarni raqamlab, “ko‘r” usulda tatib ko‘ring: ta’m chuqurligi, shirinlik taassuroti va ta’m qoldig‘ini alohida yozing.',
+              'Natijaga qarab ta’m va xarajat o‘rtasidagi muvozanatni tanlang.',
+            ],
+          },
+          { h2: 'Ko‘p beriladigan savollar' },
+          {
+            faq: [
+              {
+                q: 'Vanilin va vanil aromatizatori bir narsami?',
+                a: 'Yo‘q. Vanilin — bitta molekula, vanil aromatizatori esa vanilin asosidagi tayyor kompozitsiya bo‘lib, unga qaymoqli, karamelli yoki yog‘ochli notalar qo‘shilgan. Shuning uchun aromatizator to‘liqroq ta’m beradi va aniq mahsulotga moslab tanlanadi.',
+              },
+              {
+                q: 'Pishiriq uchun vanilin yaxshimi yoki vanil aromatizatori?',
+                a: 'Ikkalasi ham ishlatiladi. Vanilin arzon, lekin ta’mi sodda; vanil aromatizatori to‘liqroq va pechda barqaror profillari bor. Eng to‘g‘ri yo‘l — hozirgi vanilin bilan 2 ta vanil aromatizatorini bir xil retseptda solishtirish.',
+              },
+              {
+                q: 'Etilvanilin vanilindan nimasi bilan farq qiladi?',
+                a: 'Etilvanilin — sintetik molekula, hidi vanilindan bir necha barobar kuchli va shirinroq, shuning uchun kamroq miqdor kerak. Tabiatda uchramaydi, yorliqdagi talablarni yetkazib beruvchi hujjatlari bo‘yicha tekshiring.',
+              },
+              {
+                q: 'Toshkentda vanil aromatizatorini ulgurji qayerdan olish mumkin?',
+                a: 'GFF Uzbekistan — Gulf Flavours & Fragrances’ning O‘zbekistondagi rasmiy distribyutori, katalogda bir nechta vanil profili bor. Narx so‘rov bo‘yicha hisoblanadi; avval bepul namuna qutisida profillarni o‘z retseptingizda solishtirishingiz mumkin. Halol va boshqa hujjatlar aniq pozitsiya bo‘yicha so‘rovda tasdiqlanadi.',
+              },
+            ],
           },
         ],
         links: [
-          { path: '/category/flavours', label: 'Oziq-ovqat aromatizatorlari katalogi' },
+          { path: '/category/flavours/sweet', label: 'Shirin aromatizatorlar: vanil, karamel, shokolad' },
+          { path: '/industries/bakery', label: 'Pishiriq uchun aromatizatorlar' },
           { path: '/industries/confectionery', label: 'Konditer mahsulotlari uchun aromatizatorlar' },
+          { path: '/blog/pishiriq-uchun-aromatizator-qanday-tanlanadi', label: 'Pishiriq uchun aromatizator: qanday tanlash' },
+          { path: '/blog/aromatizator-turlari-tabiiy-va-sun-iy', label: 'Aromatizator turlari: tabiiy va sun’iy' },
           { path: '/samples', label: 'Bepul namuna qutisi' },
+          { path: '/quote', label: 'Narx so‘rash' },
         ],
       },
       ru: {
         title: 'Ванилин и ванильный экстракт: разница',
         description:
-          'Чем ванилин отличается от ванильного экстракта, что лучше подходит для выпечки, кремов и мороженого и как сравнить их на собственной рецептуре.',
+          'Чем отличаются ванилин, этилванилин, ванильный экстракт и готовый ванильный ароматизатор: вкус, термостойкость, стабильность цены и выбор под продукт.',
         intro:
-          'Оба дают ванильный вкус, но различаются происхождением, ценой и глубиной вкуса. Разберём, что подойдёт вашему продукту.',
+          'Коротко: ванильный экстракт получают из стручков ванили, за счёт сотен ароматических компонентов он даёт глубокий сложный вкус, но дорог и нестабилен в цене; ванилин — основная молекула ванильного вкуса, недорогой и стабильный, но вкус проще. В производстве часто используют третий вариант — готовый ванильный ароматизатор: композицию на основе ванилина, дополненную сливочными, карамельными или древесными нотами, которая держит вкус стабильным и легко дозируется. Ниже — разница трёх вариантов, что такое этилванилин, что подходит какому продукту и как сравнить их на своей рецептуре.',
         blocks: [
           { h2: 'Что такое ванильный экстракт' },
           {
-            p: 'Ванильный экстракт получают из стручков ванили, он содержит сотни ароматических компонентов, поэтому вкус сложный и глубокий. Натуральное ванильное сырьё дорогое, а его цена заметно меняется по годам.',
+            p: 'Ванильный экстракт получают из ферментированных стручков ванильной орхидеи с помощью спиртового раствора. Кроме ванилина, в нём сотни других ароматических компонентов — поэтому вкус сложный, «тёплый», с древесными и сливочными оттенками. Минусы: натуральное ванильное сырьё дорогое, урожай и цена заметно меняются по годам, а вкус зависит от происхождения и партии стручков.',
           },
           { h2: 'Что такое ванилин' },
           {
-            p: 'Ванилин — основная молекула ванильного вкуса. Его можно получать как из стручков ванили, так и химическим синтезом. Синтетический ванилин недорог, стабилен и удобен в дозировании, но вкус проще, чем у экстракта.',
+            p: 'Ванилин — основная молекула ванильного аромата. Его можно получать как из стручков ванили, так и синтезом из другого сырья; большая часть ванилина в пищевой промышленности — синтетическая. Синтетический ванилин недорог, стабилен и удобен в дозировании, но сам по себе даёт «плоский», однослойный ванильный вкус без глубины экстракта. В избытке он оставляет горьковатую или «аптечную» ноту.',
           },
-          { h2: 'Что выбрать' },
+          { h2: 'Что такое этилванилин' },
+          {
+            p: 'Этилванилин — синтетическая молекула, близкая к ванилину, но не встречающаяся в природе. Его аромат в несколько раз сильнее и немного слаще, поэтому его используют в гораздо меньшей дозировке. Относительную силу и требования к маркировке сверяйте по документам поставщика.',
+          },
+          { h2: 'Готовый ванильный ароматизатор — третий вариант' },
+          {
+            p: 'Ванильный ароматизатор — готовая композиция на основе ванилина с добавлением сливочных, карамельных, древесных или пряных нот. Он даёт более полный вкус, чем чистый ванилин, и более стабильные цену и вкус, чем экстракт. Жидкий ароматизатор легко дозировать и равномерно распределить в массе, а профиль подбирается под конкретный продукт: для выпечки один, для мороженого другой.',
+          },
+          { h2: 'Сравнение трёх вариантов' },
           {
             ul: [
-              'Массовая выпечка, бисквит, вафли: обычно экономически удобен ванилин или ванильный ароматизатор.',
-              'Премиальные десерты, кремы, мороженое: экстракт или натуральный ванильный ароматизатор даёт более глубокий вкус.',
-              'Комбинированный подход: иногда используют ванилин вместе с натуральным компонентом.',
+              'Глубина вкуса: экстракт — самый сложный; ванильный ароматизатор — средний, богатый в зависимости от профиля; ванилин — самый простой.',
+              'Цена и её стабильность: ванилин и ароматизатор — стабильны; экстракт — дорог и зависит от урожая.',
+              'Однородность от партии к партии: ароматизатор и ванилин — высокая; экстракт — зависит от сырья.',
+              'Дозирование: жидкий ароматизатор — просто; кристаллический ванилин нужно растворять или равномерно распределять в сухой смеси; экстракт требует большей дозировки.',
+              'Маркировка: «натуральный ванильный экстракт», «натуральный ароматизатор» и «ароматизатор» означают разные классы — указывайте в соответствии с составом.',
             ],
           },
-          { h2: 'На что смотреть в маркировке' },
+          { h2: 'Выбор под продукт' },
           {
-            p: 'Формулировки «натуральный ароматизатор», «идентичный натуральному» и «искусственный» означают разные классы. Их различиям посвящена отдельная статья. Требования к классификации отличаются по странам, поэтому запросите у поставщика подтверждающие документы.',
+            ul: [
+              'Массовая выпечка, бисквит, вафли, печенье — экономически удобны ванильный ароматизатор или ванилин; в печи лучше работают профили со сливочной или кремовой нотой.',
+              'Мороженое и молочные десерты — ванильный ароматизатор сливочного или «мороженого» профиля; на холоде вкус ощущается слабее, оценивайте при температуре употребления.',
+              'Кремы, заварной крем и начинки — ваниль с «кремовым» профилем; без нагрева сохраняются и тонкие ноты.',
+              'Кондитерские изделия, ириски и карамель — карамельные ванильные профили, например ванильная ириска.',
+              'Премиальные десерты — экстракт или сочетание ароматизатора с экстрактом дают более глубокий вкус.',
+              'Напитки и молочные коктейли — легко растворимый жидкий ванильный ароматизатор.',
+            ],
+          },
+          { h2: 'Ванильные ароматизаторы в каталоге' },
+          {
+            ul: [
+              'Ваниль и ваниль премиум-класса — классический универсальный ванильный образ для выпечки, молочных продуктов, мороженого и кондитерских изделий.',
+              'Бурбонская и французская ваниль — классические ванильные стили, известные по названию; для десертов, мороженого и молочных продуктов.',
+              'Ванильно-сливочный, ванильный крем, ванильный масляный крем, ванильный заварной крем — со сливочно-молочными нотами; для кремов, начинок и мороженого.',
+              'Ванильное мороженое — готовый образ мороженого.',
+              'Сливочно-ванильный — со сливочной нотой для выпечки и молочных продуктов.',
+              'Ванильная ириска — карамельная трактовка для кондитерских изделий и молочных десертов.',
+              'Пряная ваниль и ваниль-мята — необычные сочетания для выпечки и напитков.',
+            ],
+          },
+          {
+            p: 'Каталог на сайте специализируется на готовых ароматизаторах: чистого кристаллического ванилина в нём нет, а для ванильного вкуса есть перечисленные профили. Форма, фасовка и диапазон дозировки каждой позиции — в её карточке.',
           },
           { h2: 'Сравните на своей рецептуре' },
           {
-            p: 'Приготовьте на одной рецептуре три варианта: ванилин, ванильный ароматизатор и экстракт. Выпеките в одинаковых условиях и проведите слепую дегустацию. По результату выберите баланс между ценой и вкусом.',
+            ul: [
+              'Приготовьте на одной рецептуре контрольный образец и 2–3 варианта (например, текущий ванилин и два ванильных ароматизатора).',
+              'Проверьте каждый в нижней и средней точке диапазона из карточки.',
+              'Выпеките или заморозьте в одинаковых условиях и оценивайте готовый продукт.',
+              'Пронумеруйте образцы и проведите слепую дегустацию: отдельно отметьте глубину вкуса, ощущение сладости и послевкусие.',
+              'По результату выберите баланс между вкусом и затратами.',
+            ],
+          },
+          { h2: 'Часто задаваемые вопросы' },
+          {
+            faq: [
+              {
+                q: 'Ванилин и ванильный ароматизатор — это одно и то же?',
+                a: 'Нет. Ванилин — одна молекула, а ванильный ароматизатор — готовая композиция на основе ванилина с добавлением сливочных, карамельных или древесных нот. Поэтому ароматизатор даёт более полный вкус и подбирается под конкретный продукт.',
+              },
+              {
+                q: 'Что лучше для выпечки — ванилин или ванильный ароматизатор?',
+                a: 'Используют оба. Ванилин дешевле, но вкус у него простой; у ванильного ароматизатора вкус полнее и есть профили, стабильные в печи. Правильнее всего сравнить текущий ванилин с двумя ванильными ароматизаторами на одной рецептуре.',
+              },
+              {
+                q: 'Чем этилванилин отличается от ванилина?',
+                a: 'Этилванилин — синтетическая молекула, его аромат в несколько раз сильнее и слаще, чем у ванилина, поэтому нужна меньшая дозировка. В природе он не встречается; требования к маркировке сверяйте по документам поставщика.',
+              },
+              {
+                q: 'Где купить ванильный ароматизатор оптом в Ташкенте?',
+                a: 'GFF Uzbekistan — официальный дистрибьютор Gulf Flavours & Fragrances в Узбекистане, в каталоге несколько ванильных профилей. Цена рассчитывается по запросу; сначала можно сравнить профили на своей рецептуре с помощью бесплатного набора образцов. Халяль и другие документы подтверждаются по запросу на конкретную позицию.',
+              },
+            ],
           },
         ],
         links: [
-          { path: '/category/flavours', label: 'Каталог пищевых ароматизаторов' },
+          { path: '/category/flavours/sweet', label: 'Сладкие ароматизаторы: ваниль, карамель, шоколад' },
+          { path: '/industries/bakery', label: 'Ароматизаторы для выпечки' },
           { path: '/industries/confectionery', label: 'Ароматизаторы для кондитерских изделий' },
+          { path: '/blog/pishiriq-uchun-aromatizator-qanday-tanlanadi', label: 'Ароматизатор для выпечки: как выбрать' },
+          { path: '/blog/aromatizator-turlari-tabiiy-va-sun-iy', label: 'Виды пищевых ароматизаторов' },
           { path: '/samples', label: 'Бесплатный набор образцов' },
+          { path: '/quote', label: 'Запросить цену' },
         ],
       },
     },
   },
-
   /* ------------------------------------------------------------------ 3 */
   {
     slug: 'aromatizator-turlari-tabiiy-va-sun-iy',

@@ -3,6 +3,24 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-29 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **1529** (+4: #117 maqolalari) · deploy jonli (`/version.txt` = main xeshi, #117 jonli) · 64 URL (60 tasodifiy +
+4 yangi maqola): 0 muammo · `/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`,
+`/foo.txt` → 404 · IndexNow kalit 200 · TTFB `/uz` ≈ 0.50–1.29 s · CI/IndexNow yashil.
+
+**Topilgan:** sweep (275 katalogdan tashqari URL, `<main>` so'zlari): eng yupqa sahifalar — dastlabki 4 maqola (191–276 so'z; yangi
+maqolalar ~1000+). Ulardan ikkitasi asosiy tijoriy so'rovlarga mos: "ароматизатор для выпечки" (264 so'z) va "ванилин" (253 so'z), FAQ yo'q.
+
+**Qilingan:** `pishiriq-uchun-aromatizator…` va `vanilin-va-vanil-ekstrakti-farqi` (uz+ru) qayta yozildi: birinchi abzatsda qisqa javob (GEO),
+qaysi massaga/bosqichda qo'shish, etilvanilin va tayyor vanil aromatizatori, katalogdagi haqiqiy profillar, sinov tartibi, xatolar,
+4 savollik FAQ + FAQPage, maqolalararo havolalar (~925 so'z). Saytda sof kristall vanilin yo'qligi ochiq yozildi. `BlogArticle.updated` →
+`dateModified`, `article:modified_time`, sitemap `lastmod`.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz, liki.uz) — o'zgarmagan.
+goldenpages "Ароматизатор ванилин": 4 kompaniya (FOODS IMPEX GROUP, BALERO, EUROSNAB, LAZZATLI TAOM ZIRAVORLARI) — GFF yo'q, sayt havolasi yo'q.
+prom.uz "Отдушки косметические": 54 taklif / 5 sotuvchi (ELEPHANT GROUP, ASM GRUP, Shalimar/Iberchem…), deyarli hammasi "нет в наличии", kg qadoq yo'q.
+
 ## 2026-12-28 (kechki run)
 
 **Raqamlar (jonli):** sitemap **1525** (o'zgarmagan) · deploy jonli (`/version.txt` = main xeshi, #115 jonli; `/ru/catalog` da `id="S:0"` → 0) ·

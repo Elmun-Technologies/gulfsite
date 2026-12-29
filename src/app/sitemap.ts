@@ -93,10 +93,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   /* ---------- Blog (faqat uz/ru; lastmod = haqiqiy nashr sanasi) ---------- */
   const blogLocales = [...BLOG_LOCALES] as AppLocale[];
   const articles = blogArticles('uz');
-  const newest = articles.reduce((m, a) => (a.published > m ? a.published : m), '');
+  const lastmod = (a: (typeof articles)[number]) => a.updated ?? a.published;
+  const newest = articles.reduce((m, a) => (lastmod(a) > m ? lastmod(a) : m), '');
   if (newest) out.push(...entry('/blog', 0.7, 'weekly', new Date(newest), blogLocales));
   for (const a of articles) {
-    out.push(...entry(`/blog/${a.slug}`, 0.7, 'monthly', new Date(a.published), blogLocales));
+    out.push(...entry(`/blog/${a.slug}`, 0.7, 'monthly', new Date(lastmod(a)), blogLocales));
   }
 
   return out;
