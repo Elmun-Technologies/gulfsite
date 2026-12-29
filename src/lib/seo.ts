@@ -71,10 +71,11 @@ interface BuildMetadataOptions {
   languages?: AppLocale[];
   /** article uchun: ISO sana */
   publishedTime?: string;
+  modifiedTime?: string;
 }
 
 export function buildMetadata(opts: BuildMetadataOptions): Metadata {
-  const { locale, title, description = SITE.seo.defaultDescription, path = '', image, keywords, noIndex, type = 'website', languages, publishedTime } = opts;
+  const { locale, title, description = SITE.seo.defaultDescription, path = '', image, keywords, noIndex, type = 'website', languages, publishedTime, modifiedTime } = opts;
   const url = absoluteUrl(localizedPath(locale, path));
   const ogImage = absoluteUrl(image ?? SITE.seo.ogImage);
   const meta = LOCALE_META[locale];
@@ -101,6 +102,7 @@ export function buildMetadata(opts: BuildMetadataOptions): Metadata {
       // mahsulot sahifalari uchun schema.org Product JSON-LD ishlatiladi.
       type: type === 'article' ? 'article' : 'website',
       ...(type === 'article' && publishedTime ? { publishedTime } : {}),
+      ...(type === 'article' && modifiedTime ? { modifiedTime } : {}),
       // og:locale formati `uz_UZ` (meta.lang `uz-Latn-UZ` → replace `uz_Latn-UZ` beradi)
       locale: meta.tag,
       url,
@@ -355,6 +357,8 @@ export function articleLd(opts: {
   headline: string;
   description: string;
   published: string;
+  /** Matn qayta yozilgan sana (bo'lmasa — `published`) */
+  modified?: string;
   /** Maqola ko'rsatgan katalog pozitsiyalari (`blog-products.ts`) — Product @id bilan bog'lanadi */
   mentions?: { name: string; path: string }[];
 }) {
@@ -372,7 +376,7 @@ export function articleLd(opts: {
     description: opts.description,
     inLanguage: LOCALE_META[opts.locale].htmlLang,
     datePublished: opts.published,
-    dateModified: opts.published,
+    dateModified: opts.modified ?? opts.published,
     image: [absoluteUrl(SITE.seo.ogImage)],
     author: { '@id': `${SITE_URL}/#organization` },
     publisher: { '@id': `${SITE_URL}/#organization` },

@@ -45,6 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: `/blog/${article.slug}`,
     type: 'article',
     publishedTime: article.published,
+    modifiedTime: article.updated,
     languages: [...BLOG_LOCALES],
   });
   // Shablon " — GFF Uzbekistan" (17 belgi) bilan ≤ 60 sig‘masa — sarlavhani “…” bilan
@@ -95,6 +96,7 @@ export default async function BlogArticlePage({ params }: Props) {
             headline: x.title,
             description: x.description,
             published: article.published,
+            modified: article.updated,
             mentions: products,
           }),
           ...(faq.length ? [faqLd(faq)] : []),
