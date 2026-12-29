@@ -469,7 +469,7 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
 - **Blog**: `/[locale]/blog` va `/[locale]/blog/<slug>` — matnlar `src/lib/blog.ts` da
   (4 ta maqola, **faqat UZ va RU**; EN uchun sahifa YO'Q — `proxy.ts` `BLOG_RE` haqiqiy 404 beradi,
   hreflang faqat uz/ru + x-default). Maqola qo'shish: `ARTICLES` ga yozuv (haqiqiy `published` sana —
-  sitemap `lastmod` shundan). Matnda to'qilgan raqam/sertifikat da'vosi bo'lmasin.
+  sitemap `lastmod` shundan; matn sezilarli qayta yozilsa — `updated` → dateModified va `lastmod`). Matnda to'qilgan raqam/sertifikat da'vosi bo'lmasin.
   UI kalitlari `blog.*`, `nav.blog` (3 tilda). `articleLd()` (BlogPosting) `seo.ts` da;
   `buildMetadata({ languages, publishedTime })`. Footer (uz/ru), sitemap, `/llms.txt` ulangan.
 - **Mahsulot metadata**: tavsif har mahsulotga noyob (`seo.product.description` + shakl/doza),
