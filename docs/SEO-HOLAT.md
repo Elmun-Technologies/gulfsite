@@ -3,6 +3,23 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-30 (kechki run)
+
+**Raqamlar (jonli):** sitemap **1533** (o'zgarmagan) · deploy jonli (`/version.txt` = main xeshi, #121 jonli) · 60 ta tasodifiy URL: 0 muammo ·
+`/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`, `/foo.txt` → 404 · IndexNow kalit 200 ·
+TTFB `/uz` ≈ 0.56–1.17 s · CI/IndexNow yashil.
+
+**Topilgan:** katalogdan tashqari 279 URL sweep'i: eng yupqa tijoriy maqola — `sous-va-mayonez-uchun-aromatizator` (~340 so'z). Ziddiyat:
+`/industries/sauces` doza "0,1–0,5 % / 0,05–0,2 %" (`industry-copy.ts`), sous kartochkalari esa 0,05–0,3% — ochiq vazifa.
+
+**Qilingan:** sous/mayonez maqolasi (uz+ru, ~700 so'z) kengaytirildi: birinchi abzatsda qisqa javob (GEO), sous turi bo'yicha katalog pozitsiyalari
+(mayonez, ketchup, pishloqli, Sezar/Vustershir, BBQ, osiyocha), asosga qarab (tuz/shakar/sirka), 3 dozali sinov, xatolar, 5 savollik FAQ,
+pishloq va tutun maqolalariga havola, `updated` → dateModified. MOQ (5 kg — tasdiqlanmagan) va Halal da'vosi yozilmadi.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx) — o'zgarmagan. goldenpages
+"Ароматизаторы пищевые": 17 kompaniya, GFF ("GFF.UZ") bor, lekin tavsifsiz. ELEPHANT GROUP (prom.uz, 3 sahifa ~150 e'lon: zakvaska, ferment,
+aromatizator, otdushka) — hammasi "договорная" + "нет в наличии", doza/qadoq/namuna yo'q. LTZ (ltz.uz) — ziravor ishlab chiqaruvchi, 2 jumlali kartochka.
+
 ## 2026-12-30 (ertalabki run)
 
 **Raqamlar (jonli):** sitemap **1533** (+4: #120 maqolalari) · deploy jonli (`/version.txt` = main xeshi, #120 jonli) · 64 URL (60 tasodifiy +
