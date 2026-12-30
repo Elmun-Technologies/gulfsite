@@ -618,7 +618,7 @@ const ALL_ARTICLES: BlogArticle[] = [
           { path: '/blog/aromatizator-dozirovkasi-qanday-hisoblanadi', label: 'Aromatizator dozirovkasi qanday hisoblanadi' },
           { path: '/blog/vanilin-va-vanil-ekstrakti-farqi', label: 'Vanilin, vanil ekstrakti va vanil aromatizatori' },
           { path: '/blog/halol-aromatizator-tanlash', label: 'Halol aromatizator: tanlash va hujjatlar' },
-          { path: '/blog/tam-va-hid-aromatizator-va-atir-farqi', label: 'Ta’m va hid: aromatizator va atir farqi' },
+          { path: '/blog/tam-va-hid-aromatizator-va-atir-farqi', label: 'Aromatizator va otdushka farqi' },
           { path: '/samples', label: 'Bepul namuna qutisi' },
           { path: '/quote', label: 'Narx so‘rash' },
         ],
@@ -723,7 +723,7 @@ const ALL_ARTICLES: BlogArticle[] = [
           { path: '/blog/aromatizator-dozirovkasi-qanday-hisoblanadi', label: 'Как рассчитать дозировку ароматизатора' },
           { path: '/blog/vanilin-va-vanil-ekstrakti-farqi', label: 'Ванилин, ванильный экстракт и ванильный ароматизатор' },
           { path: '/blog/halol-aromatizator-tanlash', label: 'Халяльный ароматизатор: что проверить' },
-          { path: '/blog/tam-va-hid-aromatizator-va-atir-farqi', label: 'Вкус и запах: ароматизатор и отдушка' },
+          { path: '/blog/tam-va-hid-aromatizator-va-atir-farqi', label: 'Ароматизатор и отдушка: в чём разница' },
           { path: '/samples', label: 'Бесплатный набор образцов' },
           { path: '/quote', label: 'Запросить цену' },
         ],
@@ -735,73 +735,180 @@ const ALL_ARTICLES: BlogArticle[] = [
   {
     slug: 'tam-va-hid-aromatizator-va-atir-farqi',
     published: '2026-11-18',
+    updated: '2026-12-30',
     text: {
       uz: {
-        title: 'Ta’m va hid: aromatizator va atir farqi',
+        title: 'Aromatizator va otdushka farqi: ta’m va hid',
         description:
-          'Oziq-ovqat aromatizatori va atir kompozitsiyasi (hid) o‘rtasidagi farq: qayerda qo‘llanadi, nega ularni almashtirib bo‘lmaydi va qaysi birini tanlash kerak.',
+          'Oziq-ovqat aromatizatori va otdushka farqi: qayerda qo‘llanadi, nega almashtirib bo‘lmaydi va yetkazib beruvchidan qaysi hujjatlarni so‘rash kerak.',
         intro:
-          '"Aromatizator" so‘zi ikki xil mahsulotni bildirishi mumkin: ovqatga ta’m beruvchi va buyum yoki xonaga hid beruvchi. Ular bir-biriga mos kelmaydi.',
+          'Qisqa javob: oziq-ovqat aromatizatori ovqat va ichimlikka ta’m va hid beradi va oziq-ovqatda ruxsat etilgan moddalardan tayyorlanadi; otdushka (atir kompozitsiyasi) esa sovun, shampun, krem, yuvish vositalari, shamlar va xona hidlari kabi iste’mol qilinmaydigan mahsulotlarga hid beradi. Nomi bir xil bo‘lsa ham ("qulupnay", "limon") ular turli mahsulotlar va bir-birining o‘rnini bosmaydi: otdushkani ovqatga qo‘shib bo‘lmaydi, oziq-ovqat aromatizatori esa sovun yoki kukunda kutilgan natijani bermaydi. Quyida farqlar, chegaraviy holatlar va yetkazib beruvchidan so‘raladigan hujjatlar.',
         blocks: [
-          { h2: 'Oziq-ovqat aromatizatori (ta’m)' },
-          {
-            p: 'Ovqatga ta’m va hid beradi: pishiriq, qandolat, sut mahsulotlari, ichimlik. Bunday aromatizator oziq-ovqat xavfsizligi talablariga muvofiq tayyorlangan bo‘lishi kerak. Uni tanlashda issiqqa chidamlilik, shakl va dozirovka muhim.',
-          },
-          { h2: 'Atir kompozitsiyasi (hid)' },
-          {
-            p: 'Atir kompozitsiyasi parfyumeriya, maishiy kimyo, sovun, shamlar va xona hidlari uchun ishlatiladi. U iste’mol qilish uchun mo‘ljallanmagan. Atir kompozitsiyasini ovqatga qo‘shish mumkin emas.',
-          },
-          { h2: 'Qanday adashmaslik kerak' },
+          { h2: 'Asosiy farqlar' },
           {
             ul: [
-              'Ovqat yoki ichimlik uchun faqat oziq-ovqat aromatizatorini oling.',
-              'Sovun, shamlar, xona hidi va parfyumeriya uchun atir kompozitsiyasini oling.',
-              'Yetkazib beruvchidan mahsulotning aynan qaysi maqsadga mo‘ljallanganini yozma ravishda so‘rang.',
+              'Vazifasi: aromatizator — ovqat ta’mi va hidi; otdushka — buyum, tana yoki xona hidi.',
+              'Iste’mol: aromatizator iste’mol qilinadigan mahsulotga qo‘shiladi; otdushka iste’mol qilish uchun mo‘ljallanmagan.',
+              'Me’yorlar: aromatizator tarkibi oziq-ovqat qonunchiligi bilan cheklanadi (masalan, Yevropa Ittifoqida 1334/2008 reglamenti, YeOII mamlakatlarida TR TS 029/2012); otdushka uchun mahsulot turiga qarab xavfsiz konsentratsiyani IFRA standartlari belgilaydi.',
+              'Shakl: aromatizator suvda yoki moyda eruvchan suyuqlik, emulsiya yoki kukun bo‘ladi; otdushka odatda moyli (moyda eruvchan) suyuqlik.',
+              'Doza: katalog kartochkalarida oziq-ovqat aromatizatorlari uchun 0,05–0,3%, otdushkalar uchun 0,3–3% oraliq ko‘rsatilgan; aniq doza retseptda sinab tanlanadi.',
             ],
           },
-          { h2: 'Efir moylari va aroma kimyosi' },
+          { h2: 'Oziq-ovqat aromatizatori qayerda ishlatiladi' },
           {
-            p: 'Efir moylari va aroma kimyoviy moddalari ikkala sohada ham xomashyo sifatida ishlatilishi mumkin, lekin har bir aniq mahsulot uchun qo‘llanish sohasi alohida belgilanadi. Ishlatishdan oldin mahsulot hujjatlarini tekshiring.',
+            p: 'Pishiriq va qandolat, sut mahsulotlari va muzqaymoq, ichimlik va siroplar, souslar, sneklar, go‘sht mahsulotlari, sport ozuqasi va BAA. Tanlashda mahsulot texnologiyasi hal qiladi: issiqlik ishlovi bormi, aromatizator suvli yoki yog‘li fazaga qo‘shiladimi, massa quruqmi yoki suyuq. Shuning uchun bir xil "vanil" profili pishiriq uchun boshqa, krem yoki ichimlik uchun boshqa bo‘lishi mumkin.',
+          },
+          { h2: 'Otdushka qayerda ishlatiladi' },
+          {
+            p: 'Shaxsiy parvarish (suyuq va qattiq sovun, shampun, dush geli, krem), maishiy kimyo (idish yuvish vositasi, pol va yuzalarni tozalash vositalari, havo xushboylagichi, diffuzor, sham) va mato parvarishi (kir yuvish kukuni, gel, yumshatgich). Otdushka ishqoriy yoki kislotali muhitda, sirt faol moddalar orasida, yuqori haroratda (sham) hidini saqlashi kerak — bu talablar oziq-ovqat aromatizatoriga qo‘yilmaydi.',
+          },
+          { h2: 'Nega ularni almashtirib bo‘lmaydi' },
+          {
+            ul: [
+              'Otdushka → ovqat: tarkibida oziq-ovqatda ruxsat etilmagan moddalar bo‘lishi mumkin va u oziq-ovqat xavfsizligi bo‘yicha baholanmagan. Bu xavf va qonunbuzarlik.',
+              'Aromatizator → sovun yoki kukun: ovqat uchun yaratilgan kompozitsiya ishqoriy muhitda va sirt faol moddalar orasida o‘zgarishi, tez uchib ketishi yoki rangni o‘zgartirishi mumkin; IFRA bo‘yicha bahosi ham yo‘q.',
+              'Hid bir xil eshitilsa ham, xomashyo, erituvchi va hujjatlar to‘plami boshqa — ishlab chiqarishda tekshiruvdan o‘tishda aynan shu hujjatlar so‘raladi.',
+            ],
+          },
+          { h2: 'Nomi bir xil — mahsulot boshqa' },
+          {
+            p: 'Katalogda bir xil nomli juftliklar bor: "Qulupnay" oziq-ovqat aromatizatori va uy uchun "Qulupnay" otdushkasi, "Shaftoli" aromatizatori va parvarish vositalari uchun "Shaftoli" otdushkasi, "Limon" aromatizatori va maishiy kimyo uchun "Limon" otdushkasi. Buyurtmada nom bilan birga SKU va kategoriyani yozing — shunda adashish bo‘lmaydi.',
+          },
+          { h2: 'Chegaraviy holatlar' },
+          {
+            ul: [
+              'Tish pastasi, og‘iz chayish vositasi, lab balzami — mahsulot og‘izga tegadi: og‘iz bo‘shlig‘i parvarishi uchun ruxsat etilgan aromatizator kerak; yetkazib beruvchidan buni yozma tasdiqlashni so‘rang.',
+              'Kosmetikadagi "sut", "asal", "vanil" hidlari — bu otdushka, oziq-ovqat aromatizatori emas.',
+              'Kafe yoki do‘kon zalini hidlantirish — diffuzor uchun otdushka; ovqat hidini beruvchi aromatizator bunga mo‘ljallanmagan.',
+              'Ba’zi aroma moddalari (masalan, vanilin, limonen) ikkala sohada ham uchraydi, lekin tozalik va hujjatlarga talab har xil: oziq-ovqat uchun alohida, kosmetika uchun alohida sifat darajasi olinadi.',
+            ],
+          },
+          { h2: 'Yetkazib beruvchidan qaysi hujjatlarni so‘rash kerak' },
+          {
+            ul: [
+              'Aromatizator uchun: "oziq-ovqat aromatizatori" deb yozilgan spetsifikatsiya, shakl va erituvchi, tavsiya etilgan doza, saqlash muddati, allergenlar haqida ma’lumot, kerak bo‘lsa halol sertifikati.',
+              'Otdushka uchun: xavfsizlik ma’lumotlari varaqasi (SDS), mahsulot turlari bo‘yicha ruxsat etilgan maksimal konsentratsiya ko‘rsatilgan IFRA sertifikati, yorliq uchun allergenlar ro‘yxati, sham uchun — chaqnash harorati.',
+              'Ikkala holatda ham: aynan qaysi mahsulotga mo‘ljallangani yozma ko‘rinishda.',
+            ],
+          },
+          { h2: 'Ko‘p so‘raladigan savollar' },
+          {
+            faq: [
+              {
+                q: 'Otdushkani ovqat yoki ichimlikka qo‘shish mumkinmi?',
+                a: 'Yo‘q. Otdushka iste’mol qilish uchun mo‘ljallanmagan va oziq-ovqat xavfsizligi bo‘yicha baholanmagan. Ovqat va ichimlik uchun faqat oziq-ovqat aromatizatorini ishlating.',
+              },
+              {
+                q: 'Oziq-ovqat aromatizatorini sovun yoki shamga qo‘shsa bo‘ladimi?',
+                a: 'Tavsiya etilmaydi. U ishqoriy muhit, sirt faol moddalar va yuqori harorat uchun yaratilmagan: hid tez yo‘qoladi yoki o‘zgaradi, IFRA bo‘yicha xavfsizlik bahosi ham bo‘lmaydi. Sovun, sham va maishiy kimyo uchun otdushka oling.',
+              },
+              {
+                q: 'Tish pastasi va lab balzami uchun nima kerak?',
+                a: 'Og‘izga tegadigan mahsulotlar uchun og‘iz bo‘shlig‘i parvarishida ruxsat etilgan aromatizator kerak. Oddiy kosmetik otdushka bunga mos emas — yetkazib beruvchidan qo‘llanish sohasini yozma tasdiqlashni so‘rang.',
+              },
+              {
+                q: 'Aromatizator va otdushkani qanday bepul sinab ko‘rish mumkin?',
+                a: 'Bepul namuna qutisiga 8 tagacha pozitsiya (25, 50 yoki 100 g) qo‘shish mumkin, namunalar 3 ish kuni ichida bepul yetkaziladi. Buyurtmada har bir pozitsiyaning SKU raqami va kategoriyasini tekshiring.',
+              },
+            ],
           },
         ],
         links: [
           { path: '/category/flavours', label: 'Oziq-ovqat aromatizatorlari' },
-          { path: '/category/fragrances', label: 'Atir kompozitsiyalari' },
-          { path: '/contact', label: 'Mutaxassis bilan bog‘lanish' },
+          { path: '/category/fragrances', label: 'Otdushka va atir kompozitsiyalari' },
+          { path: '/category/fragrances/personal-care', label: 'Shaxsiy parvarish uchun otdushkalar' },
+          { path: '/category/fragrances/home-care', label: 'Maishiy kimyo uchun otdushkalar' },
+          { path: '/blog/aromatizator-turlari-tabiiy-va-sun-iy', label: 'Aromatizator turlari: tabiiy va sun’iy' },
+          { path: '/blog/sovun-uchun-atir-kompozitsiyasi', label: 'Sovun uchun otdushka' },
+          { path: '/blog/havo-xushboylagich-va-diffuzor-uchun-otdushka', label: 'Havo xushboylagichi va diffuzor uchun otdushka' },
+          { path: '/samples', label: 'Bepul namuna qutisi' },
         ],
       },
       ru: {
-        title: 'Вкус и запах: ароматизатор и отдушка',
+        title: 'Ароматизатор и отдушка: в чём разница',
         description:
-          'Чем пищевой ароматизатор отличается от парфюмерной композиции (отдушки): где применяют, почему их нельзя заменять друг другом и что выбрать.',
+          'Чем пищевой ароматизатор отличается от отдушки (парфюмерной композиции): где применяют, почему нельзя заменять, какие документы запросить у поставщика.',
         intro:
-          'Слово «ароматизатор» может означать два разных продукта: придающий вкус пище и придающий запах изделию или помещению. Они не взаимозаменяемы.',
+          'Коротко: пищевой ароматизатор придаёт вкус и аромат еде и напиткам и состоит из веществ, разрешённых для пищевых продуктов; отдушка (парфюмерная композиция) придаёт запах непищевым изделиям — мылу, шампуню, крему, моющим средствам, свечам и ароматам для дома. Даже при одинаковом названии («клубника», «лимон») это разные продукты, и они не взаимозаменяемы: отдушку нельзя добавлять в еду, а пищевой ароматизатор в мыле или порошке не даст нужного результата. Ниже — различия, пограничные случаи и документы, которые стоит запросить у поставщика.',
         blocks: [
-          { h2: 'Пищевой ароматизатор (вкус)' },
-          {
-            p: 'Придаёт вкус и аромат пище: выпечке, кондитерским изделиям, молочным продуктам, напиткам. Такой ароматизатор должен быть изготовлен с соблюдением требований пищевой безопасности. При выборе важны термостойкость, форма и дозировка.',
-          },
-          { h2: 'Парфюмерная композиция (запах)' },
-          {
-            p: 'Парфюмерная композиция применяется в парфюмерии, бытовой химии, мыле, свечах и ароматизации помещений. Она не предназначена для употребления в пищу. Добавлять её в еду нельзя.',
-          },
-          { h2: 'Как не ошибиться' },
+          { h2: 'Главные различия' },
           {
             ul: [
-              'Для еды и напитков берите только пищевой ароматизатор.',
-              'Для мыла, свечей, ароматов для дома и парфюмерии берите парфюмерную композицию.',
-              'Запросите у поставщика письменное подтверждение назначения конкретного продукта.',
+              'Назначение: ароматизатор — вкус и аромат пищи; отдушка — запах изделия, тела или помещения.',
+              'Употребление: ароматизатор входит в съедобный продукт; отдушка не предназначена для употребления в пищу.',
+              'Нормативы: состав ароматизатора ограничен пищевым законодательством (например, регламент ЕС 1334/2008, в странах ЕАЭС — ТР ТС 029/2012); для отдушки безопасную концентрацию в зависимости от типа изделия задают стандарты IFRA.',
+              'Форма: ароматизатор бывает водо- или жирорастворимой жидкостью, эмульсией или порошком; отдушка обычно масляная (жирорастворимая) жидкость.',
+              'Дозировка: в карточках каталога для пищевых ароматизаторов указан диапазон 0,05–0,3 %, для отдушек — 0,3–3 %; точную дозировку подбирают тестом на рецептуре.',
             ],
           },
-          { h2: 'Эфирные масла и аромахимия' },
+          { h2: 'Где применяют пищевой ароматизатор' },
           {
-            p: 'Эфирные масла и ароматические вещества могут использоваться как сырьё в обеих областях, но область применения определяется для каждого конкретного продукта отдельно. Перед использованием проверьте документацию на продукт.',
+            p: 'Выпечка и кондитерские изделия, молочные продукты и мороженое, напитки и сиропы, соусы, снеки, мясные изделия, спортивное питание и БАД. При выборе решает технология продукта: есть ли термообработка, вносится ароматизатор в водную или жировую фазу, сухая масса или жидкая. Поэтому один и тот же «ванильный» профиль для выпечки и для крема или напитка может быть разным.',
+          },
+          { h2: 'Где применяют отдушку' },
+          {
+            p: 'Личная гигиена и уход (жидкое и твёрдое мыло, шампунь, гель для душа, крем), бытовая химия (средства для посуды, пола и поверхностей, освежители воздуха, диффузоры, свечи) и уход за тканями (стиральный порошок, гель, кондиционер для белья). Отдушка должна сохранять запах в щелочной или кислой среде, среди ПАВ, при высокой температуре (свеча) — к пищевому ароматизатору таких требований не предъявляют.',
+          },
+          { h2: 'Почему их нельзя заменять друг другом' },
+          {
+            ul: [
+              'Отдушка → еда: в ней могут быть вещества, не разрешённые в пищевых продуктах, и она не оценивалась на пищевую безопасность. Это риск и нарушение требований.',
+              'Ароматизатор → мыло или порошок: композиция, созданная для пищи, в щелочной среде и среди ПАВ может разрушаться, быстро выветриваться или менять цвет; оценки по IFRA у неё нет.',
+              'Даже если запах похож, сырьё, растворитель и комплект документов разные — именно эти документы спрашивают при проверке производства.',
+            ],
+          },
+          { h2: 'Одно название — разные продукты' },
+          {
+            p: 'В каталоге есть пары с одинаковым названием: пищевой ароматизатор «Клубника» и отдушка «Клубника» для дома, ароматизатор «Персик» и отдушка «Персик» для средств ухода, ароматизатор «Лимон» и отдушка «Лимон» для бытовой химии. В заявке указывайте вместе с названием артикул (SKU) и категорию — так ошибки не будет.',
+          },
+          { h2: 'Пограничные случаи' },
+          {
+            ul: [
+              'Зубная паста, ополаскиватель, бальзам для губ — продукт контактирует с полостью рта: нужен ароматизатор, допущенный для средств ухода за полостью рта; попросите поставщика подтвердить это письменно.',
+              '«Молочные», «медовые», «ванильные» запахи в косметике — это отдушки, а не пищевые ароматизаторы.',
+              'Ароматизация зала кафе или магазина — отдушка для диффузора; пищевой ароматизатор для этого не предназначен.',
+              'Некоторые ароматические вещества (например, ванилин, лимонен) встречаются в обеих сферах, но требования к чистоте и документам разные: для пищи и для косметики берут разные квалификации.',
+            ],
+          },
+          { h2: 'Какие документы запросить у поставщика' },
+          {
+            ul: [
+              'Для ароматизатора: спецификацию с указанием «пищевой ароматизатор», форму и растворитель, рекомендуемую дозировку, срок годности, информацию об аллергенах, при необходимости — сертификат халяль.',
+              'Для отдушки: паспорт безопасности (SDS), сертификат IFRA с максимально допустимой концентрацией по типам изделий, перечень аллергенов для этикетки, для свечей — температуру вспышки.',
+              'В обоих случаях: письменное указание, для какого продукта предназначена позиция.',
+            ],
+          },
+          { h2: 'Часто задаваемые вопросы' },
+          {
+            faq: [
+              {
+                q: 'Можно ли добавить отдушку в еду или напиток?',
+                a: 'Нет. Отдушка не предназначена для употребления в пищу и не оценивалась на пищевую безопасность. Для еды и напитков используйте только пищевой ароматизатор.',
+              },
+              {
+                q: 'Можно ли использовать пищевой ароматизатор в мыле или свечах?',
+                a: 'Не рекомендуется. Он не рассчитан на щелочную среду, ПАВ и высокую температуру: запах быстро уходит или меняется, а оценки безопасности по IFRA нет. Для мыла, свечей и бытовой химии берите отдушку.',
+              },
+              {
+                q: 'Что нужно для зубной пасты и бальзама для губ?',
+                a: 'Для продуктов, контактирующих с полостью рта, нужен ароматизатор, допущенный для средств ухода за полостью рта. Обычная косметическая отдушка не подходит — попросите поставщика письменно подтвердить область применения.',
+              },
+              {
+                q: 'Как бесплатно протестировать ароматизатор и отдушку?',
+                a: 'В бесплатный набор образцов можно добавить до 8 позиций (25, 50 или 100 г), доставка — за 3 рабочих дня, бесплатно. В заявке проверьте артикул (SKU) и категорию каждой позиции.',
+              },
+            ],
           },
         ],
         links: [
           { path: '/category/flavours', label: 'Пищевые ароматизаторы' },
-          { path: '/category/fragrances', label: 'Парфюмерные композиции' },
-          { path: '/contact', label: 'Связаться со специалистом' },
+          { path: '/category/fragrances', label: 'Отдушки и парфюмерные композиции' },
+          { path: '/category/fragrances/personal-care', label: 'Отдушки для средств ухода' },
+          { path: '/category/fragrances/home-care', label: 'Отдушки для бытовой химии' },
+          { path: '/blog/aromatizator-turlari-tabiiy-va-sun-iy', label: 'Виды пищевых ароматизаторов' },
+          { path: '/blog/sovun-uchun-atir-kompozitsiyasi', label: 'Отдушка для мыла' },
+          { path: '/blog/havo-xushboylagich-va-diffuzor-uchun-otdushka', label: 'Отдушка для освежителя воздуха и диффузора' },
+          { path: '/samples', label: 'Бесплатный набор образцов' },
         ],
       },
     },

@@ -14,6 +14,7 @@
 
 export const ARTICLE_PRODUCTS: Readonly<Record<string, readonly string[]>> = {
   'pishiriq-uchun-aromatizator-qanday-tanlanadi': ['vanilla', 'biscuit', 'muffin', 'cake', 'cinnamon-pie', 'apple-pie'],
+  'tam-va-hid-aromatizator-va-atir-farqi': ['strawberry', 'strawberry-home', 'peach', 'peach-2', 'lemon', 'lemon-fresh'],
   'vanilin-va-vanil-ekstrakti-farqi': ['vanilla', 'vanilla-premium', 'bourbon-vanilla', 'french-vanilla', 'vanilla-creamy', 'vanilla-custard'],
   'ichimliklar-uchun-aromatizator': ['lemonade', 'cola', 'energy', 'mojito', 'tonic-water', 'orange'],
   'yuvish-vositalari-uchun-otdushka': ['freshness', 'ocean-breeze', 'cotton-soft', 'lavender-fabric', 'lemon-fresh', 'alpine-air'],
