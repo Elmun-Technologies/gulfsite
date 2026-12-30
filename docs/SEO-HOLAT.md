@@ -3,6 +3,22 @@
 Kundalik avtomatik SEO monitoring (gulfflavours.uz) qisqa jurnali. Faqat muhim o'zgarishlar.
 Search Console ma'lumotlari bu yerda YO'Q (sessiyada kirish yo'q) — faqat curl/qidiruv natijalari.
 
+## 2026-12-30 (ertalabki run)
+
+**Raqamlar (jonli):** sitemap **1533** (+4: #120 maqolalari) · deploy jonli (`/version.txt` = main xeshi, #120 jonli) · 64 URL (60 tasodifiy +
+4 yangi maqola): 0 muammo · `/` → `/uz` 307 · www/http → 301 · robots/sitemap/llms.txt/llms-full.txt 200 · `/uz/catalog/yoq-mahsulot`,
+`/foo.txt` → 404 · IndexNow kalit 200 · TTFB `/uz` ≈ 0.64–0.72 s · CI/IndexNow yashil.
+
+**Qilingan:** dastlabki 4 maqolaning oxirgisi — `tam-va-hid-aromatizator-va-atir-farqi` (uz+ru, ~700 so'z, avval ~200) qayta yozildi: birinchi
+abzatsda qisqa javob (GEO), farqlar (vazifa, me'yorlar: EI 1334/2008, TR TS 029/2012, IFRA; shakl; katalogdagi doza oralig'i), nega almashtirib
+bo'lmaydi, bir xil nomli juftliklar (Клубника/Персик/Лимон — aromatizator va otdushka, SKU bilan buyurtma), chegaraviy holatlar (tish pastasi,
+diffuzor), hujjatlar (SDS, IFRA sertifikati, allergenlar), 4 savollik FAQ + FAQPage. Title so'rov shaklida ("Ароматизатор и отдушка: в чём разница"),
+iste'foga chiqarilgan efir moylari bo'limi olib tashlandi, `ARTICLE_PRODUCTS` ga 6 pozitsiya (3 juftlik), `updated` → dateModified.
+
+**Raqobat/AI:** 6 so'rovda gulfflavours.uz SERP'da yo'q (yellowpages, prom.uz, goldenpages, glotr, uzum, olx, top.uz, liki.uz) — o'zgarmagan.
+ASM GRUP (glotr): 3 ta otdushka e'loni narx bilan (≈135–492 ming so'm), "SELUZ (Turkiya) 200+ tur" — doza, qadoq, MOQ, IFRA/SDS yo'q.
+GFF ustunligi: har pozitsiya sahifasi doza/qadoq bilan + bepul namuna + aromatizator/otdushka farqini tushuntiruvchi kontent.
+
 ## 2026-12-29 (kechki run)
 
 **Raqamlar (jonli):** sitemap **1529** (o'zgarmagan) · deploy jonli (`/version.txt` = main xeshi, #118 jonli) · 60 ta tasodifiy URL: 0 muammo ·
