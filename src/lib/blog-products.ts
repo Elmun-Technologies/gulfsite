@@ -60,6 +60,8 @@ export const ARTICLE_PRODUCTS: Readonly<Record<string, readonly string[]>> = {
   'otli-aromatizatorlar-ukrop-rayhon-oregano': ['dill', 'basil', 'oregano', 'rosemary', 'provence-herbs', 'cilantro'],
   'qulupnay-aromatizatori-tanlash': ['strawberry', 'ripe-strawberry', 'wild-strawberry', 'strawberry-cream', 'white-strawberry', 'strawberry-sweet'],
   'olcha-va-gilos-aromatizatorlari': ['cherry', 'sour-cherry', 'sweet-cherry', 'cherry-cheesecake', 'cherry-cola', 'cococherry'],
+  'olma-nok-va-behi-aromatizatorlari': ['apple', 'green-apple', 'red-apple', 'pear', 'pear-duchess', 'quince'],
+  'shaftoli-orik-va-olxori-aromatizatorlari': ['peach', 'white-peach', 'melba-peach', 'apricot', 'peach-apricot', 'plum'],
 };
 
 /** Maqola ko'rsatgan mahsulot yo'llari (`/catalog/<slug>`, til prefiksisiz) */
