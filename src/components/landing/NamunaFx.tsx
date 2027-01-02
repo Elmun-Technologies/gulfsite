@@ -20,18 +20,20 @@ import { useEffect } from 'react';
 import { track } from '@/lib/analytics';
 import { captureFbclid, metaClickIds, pageviewEventId } from '@/lib/meta-click';
 import { getConsent } from '@/components/layout/CookieConsent';
+import { apiUrl } from '@/lib/api-base';
 
 export function NamunaFx() {
   useEffect(() => {
-    if (getConsent() === 'necessary') return;
+    const consent = getConsent();
+    if (consent === 'necessary') return;
     captureFbclid();
     const { fbc, fbp } = metaClickIds();
     try {
-      void fetch('/api/meta/pv', {
+      void fetch(apiUrl('/api/meta/pv'), {
         method: 'POST',
         keepalive: true,
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ eventId: pageviewEventId(), url: window.location.href.split('#')[0], fbc, fbp }),
+        body: JSON.stringify({ eventId: pageviewEventId(), url: window.location.href.split('#')[0], fbc, fbp, consent }),
       }).catch(() => undefined);
     } catch {
       /* analitika sahifani buzmasin */

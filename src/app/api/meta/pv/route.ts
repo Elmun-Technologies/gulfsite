@@ -6,6 +6,7 @@
  * Batafsil: lib/leads/meta-capi.ts → sendPageViewToMeta.
  */
 
+import { preflight, withCors } from '@/lib/cors';
 import { clientIp } from '@/lib/leads/antispam';
 import { isBot } from '@/lib/analytics-store';
 import { SITE_URL } from '@/lib/config';
@@ -36,7 +37,7 @@ function str(v: unknown, max: number): string | undefined {
   return typeof v === 'string' && v.length <= max ? v : undefined;
 }
 
-export async function POST(req: Request): Promise<Response> {
+async function handlePost(req: Request): Promise<Response> {
   const ua = req.headers.get('user-agent') ?? '';
   if (isBot(ua)) return NO_CONTENT();
   const ip = clientIp(req.headers);
@@ -61,15 +62,25 @@ export async function POST(req: Request): Promise<Response> {
   if (!LANDING_RE.test(path)) return NO_CONTENT();
 
   const cookies = req.headers.get('cookie');
+  const bodyConsent = body.consent;
   const res = await sendPageViewToMeta({
     eventId: str(body.eventId, 60) ?? '',
     eventSourceUrl: url,
     fbc: str(body.fbc, 600) || cookieValue(cookies, '_fbc'),
     fbp: str(body.fbp, 100) || cookieValue(cookies, '_fbp'),
-    consent: consentFromCookie(cookies),
+    // split deploy'da (Vercel → fly) cookie kelmaydi — rozilik body'dan, bo'lmasa cookie'dan
+    consent: bodyConsent === 'all' || bodyConsent === 'necessary' ? bodyConsent : consentFromCookie(cookies),
     ip,
     userAgent: ua.slice(0, 500),
   });
   if (!res.ok && !res.skipped) console.warn('[api/meta/pv] Meta CAPI:', sanitizeLog(res.detail ?? ''));
   return NO_CONTENT();
+}
+
+export async function POST(req: Request): Promise<Response> {
+  return withCors(req, await handlePost(req));
+}
+
+export function OPTIONS(req: Request) {
+  return preflight(req);
 }
