@@ -197,3 +197,73 @@ export async function verifyCapiToken(pixelId: string, token: string): Promise<{
     return { ok: false, detail: sanitizeLog(String(err).replace(/access_token=[^&\s]+/g, 'access_token=***')).slice(0, 200) };
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* PageView — reklama lid sahifalari uchun server hodisasi             */
+/* ------------------------------------------------------------------ */
+
+export interface PageViewSignals extends MetaClientSignals {
+  /** Brauzer Pixel'i bilan bir xil ID (lib/meta-click.ts → pageviewEventId) */
+  eventId: string;
+  ip?: string;
+  userAgent?: string;
+}
+
+const PV_ID_RE = /^pv-[a-z0-9]{8,40}$/i;
+
+/**
+ * Lid sahifasi ko'rilganini Meta'ga server orqali yuborish.
+ * Nega: Pixel faqat "Qabul qilish"dan keyin yuklanadi — reklamadan kelganlarning
+ * ko'pi uni bosmaydi, Meta esa ularni ko'rmaydi (landing page view juda kam chiqadi).
+ * Shaxsiy ma'lumot yuborilmaydi: faqat IP, brauzer va reklama klik ID (fbc).
+ * "Faqat zaruriylar" tanlangan bo'lsa — umuman yuborilmaydi (Lead bilan bir xil qoida).
+ * Hech qachon xato tashlamaydi.
+ */
+export async function sendPageViewToMeta(s: PageViewSignals): Promise<CapiResult> {
+  const cfg = capiConfig();
+  if (!cfg.enabled) return { ok: false, skipped: 'not_configured' };
+  if (s.consent === 'necessary') return { ok: false, skipped: 'no_consent' };
+  if (!PV_ID_RE.test(s.eventId)) return { ok: false, skipped: 'bad_event_id' };
+  const url = s.eventSourceUrl?.startsWith(SITE_URL) ? s.eventSourceUrl.slice(0, 1000) : undefined;
+  if (!url) return { ok: false, skipped: 'bad_url' };
+
+  const user: Record<string, unknown> = {
+    client_ip_address: s.ip && s.ip !== 'unknown' ? s.ip : undefined,
+    client_user_agent: s.userAgent || undefined,
+    fbc: s.fbc && FBC_RE.test(s.fbc) ? s.fbc : undefined,
+    fbp: s.fbp && FBP_RE.test(s.fbp) ? s.fbp : undefined,
+  };
+  for (const k of Object.keys(user)) if (user[k] === undefined) delete user[k];
+  if (!user.client_user_agent) return { ok: false, skipped: 'no_user_agent' };
+
+  const body: Record<string, unknown> = {
+    data: [
+      {
+        event_name: 'PageView',
+        event_time: Math.floor(Date.now() / 1000),
+        event_id: s.eventId,
+        action_source: 'website',
+        event_source_url: url,
+        user_data: user,
+      },
+    ],
+  };
+  if (cfg.testCode) body.test_event_code = cfg.testCode;
+
+  try {
+    const res = await fetch(
+      `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(cfg.pixelId)}/events?access_token=${encodeURIComponent(cfg.token)}`,
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(5000),
+      },
+    );
+    const json = (await res.json().catch(() => ({}))) as { events_received?: number; error?: { message?: string } };
+    if (res.ok && (json.events_received ?? 0) > 0) return { ok: true };
+    return { ok: false, detail: sanitizeLog(json.error?.message ?? `HTTP ${res.status}`).slice(0, 200) };
+  } catch (err) {
+    return { ok: false, detail: sanitizeLog(String(err).replace(/access_token=[^&\s]+/g, 'access_token=***')).slice(0, 200) };
+  }
+}

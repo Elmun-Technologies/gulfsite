@@ -10,13 +10,36 @@
  *   · h1 dagi so'z: soha nomlari almashib turadi
  *   · `.nl-rv` bloklar: ekranga kirganda paydo bo'ladi
  *   · `data-call` havolalari: qo'ng'iroq hodisasi (analitika)
+ *   · Meta PageView serverdan (CAPI): piksel rozilikdan oldin yuklanmaydi,
+ *     shuning uchun reklamadan kelgan tashrifni server ham yuboradi
+ *     (eventID brauzer Pixel'i bilan bir xil — ikki marta sanalmaydi)
  * `prefers-reduced-motion` da so'z almashmaydi, bloklar darhol ko'rinadi.
  */
 
 import { useEffect } from 'react';
 import { track } from '@/lib/analytics';
+import { captureFbclid, metaClickIds, pageviewEventId } from '@/lib/meta-click';
+import { getConsent } from '@/components/layout/CookieConsent';
+import { apiUrl } from '@/lib/api-base';
 
 export function NamunaFx() {
+  useEffect(() => {
+    const consent = getConsent();
+    if (consent === 'necessary') return;
+    captureFbclid();
+    const { fbc, fbp } = metaClickIds();
+    try {
+      void fetch(apiUrl('/api/meta/pv'), {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ eventId: pageviewEventId(), url: window.location.href.split('#')[0], fbc, fbp, consent }),
+      }).catch(() => undefined);
+    } catch {
+      /* analitika sahifani buzmasin */
+    }
+  }, []);
+
   useEffect(() => {
     const root = document.getElementById('nl');
     if (!root) return;
