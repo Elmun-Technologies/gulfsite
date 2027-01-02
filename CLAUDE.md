@@ -441,6 +441,8 @@ ichida ref yozish → "Cannot access refs during render" (u yerda faqat
   tokeni faqat YUBORADI, `GET /{pixel}` ga "(#100) Missing Permission" beradi — tokenni o'qish so'rovi bilan tekshirmang
   (`verifyCapiToken`: `/events` ga 30 kunlik hodisa, Meta uni yozmaydi).
 
+- **CAPI PageView (2027-01-02)**: `/namuna` ochilganda `NamunaFx` → `POST /api/meta/pv` → `sendPageViewToMeta` (faqat `/(uz|ru|en)/namuna`, bot/rate-limit filtri, "Faqat zaruriylar" bo'lsa yuborilmaydi). Sabab: piksel rozilikdan keyin yuklanadi, Meta landing page view'ni kam ko'rardi. Brauzer `PageView` ham `pageviewEventId()` bilan yuboriladi — dedup.
+
 - **amoCRM (2026-12-25)**: har bir qabul qilingan ariza (spam < 50) amoCRM'da sdelka + kontakt (+ kompaniya) bo'lib ochiladi —
   `lib/leads/amocrm.ts`. `/api/leads` uni **fon rejimida** ishga tushiradi (Telegram va javobni kutdirmaydi); natija
   `notifications.amocrm` ga yoziladi. Ulanish admin → Sozlamalar → amoCRM (subdomen + uzoq muddatli token, voronka/bosqich/mas'ul;

@@ -41,3 +41,18 @@ export function metaClickIds(): { fbc?: string; fbp?: string } {
   }
   return { fbc: readCookie('_fbc') ?? stored, fbp: readCookie('_fbp') };
 }
+
+/**
+ * PageView uchun umumiy eventID — brauzer Pixel'i va server (CAPI) bitta
+ * sahifa ko'rishini ikki marta sanamasligi uchun. Har manzil uchun bitta ID.
+ */
+let pvCache: { path: string; id: string } | null = null;
+export function pageviewEventId(path: string = typeof window === 'undefined' ? '' : window.location.pathname): string {
+  if (pvCache && pvCache.path === path) return pvCache.id;
+  const rnd =
+    typeof crypto !== 'undefined' && 'randomUUID' in crypto
+      ? crypto.randomUUID().replace(/-/g, '')
+      : `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;
+  pvCache = { path, id: `pv-${rnd.slice(0, 24)}` };
+  return pvCache.id;
+}

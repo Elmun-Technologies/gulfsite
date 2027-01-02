@@ -15,7 +15,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { getConsent } from './CookieConsent';
-import { captureFbclid } from '@/lib/meta-click';
+import { captureFbclid, pageviewEventId } from '@/lib/meta-click';
 
 declare global {
   interface Window {
@@ -107,7 +107,7 @@ function loadAll(ids: AnalyticsIds) {
     addScript('gff-fbq', 'https://connect.facebook.net/en_US/fbevents.js');
     w.fbq('init', ids.metaPixel);
     // birinchi sahifa — keyingilarini trackPage() yuboradi (init o'zi PageView yubormaydi)
-    w.fbq('track', 'PageView');
+    w.fbq('track', 'PageView', {}, { eventID: pageviewEventId() });
   }
 
   if (ids.tiktok && !w.ttq && /^[A-Z0-9]+$/.test(ids.tiktok)) {
@@ -124,7 +124,7 @@ function trackPage(ids: AnalyticsIds, url: string) {
   const w = window;
   if (ids.ga4 && w.gtag) w.gtag('event', 'page_view', { page_location: url });
   if (ids.metrika && w.ym) w.ym(Number(ids.metrika), 'hit', url);
-  if (ids.metaPixel && w.fbq) w.fbq('track', 'PageView');
+  if (ids.metaPixel && w.fbq) w.fbq('track', 'PageView', {}, { eventID: pageviewEventId() });
   if (ids.tiktok && w.ttq) w.ttq.page();
 }
 
